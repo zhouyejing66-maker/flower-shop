@@ -1388,7 +1388,7 @@ button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-se
 .promFlowers .inspecting{background:#fae9c2;border-color:#c5974e}
 .promFlowers .suggested{background:#dfeddd;border-color:#68816b;color:#1d5336}
 .promFlowers button:disabled{opacity:.79}
-#strollWord{position:absolute;transform:translate(-50%,-100%);text-align:center;color:#433c2d;background:#fffdf4fa;border-radius:19px 17px 20px 16px;padding:10px 15px;box-shadow:0 2px 20px #30201435;font:15px/1.55 "Microsoft YaHei",sans-serif;white-space:nowrap;pointer-events:none;max-width:calc(100vw - 16px)}
+#strollWord{position:absolute;transform:translate(-50%,-100%);text-align:center;color:#433c2d;background:#fffdf4fa;border-radius:19px 17px 20px 16px;padding:10px 15px;box-shadow:0 2px 20px #30201435;font:15px/1.55 "Microsoft YaHei",sans-serif;white-space:normal;pointer-events:none;max-width:min(260px,100vw - 16px);width:max-content;text-wrap:balance;line-break:strict}
 #strollWord:after{position:absolute;content:'';left:calc(50% + var(--tip) - 7px);bottom:-7px;border:8px solid transparent;border-top-color:#fffdf4fa;border-bottom:none}
 .petalAir{position:absolute;inset:0;pointer-events:none;overflow:hidden;animation:lightPass 1.68s both}
 .petalAir.morning{background:linear-gradient(115deg,#ffedb3bf,transparent 63%,#fff4ba38)}
@@ -1465,6 +1465,92 @@ button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-se
  .gardenKeys{grid-template-columns:1fr}
  .gardenKeys .main{grid-row:1}
 }
+
+.dayRibbon{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;gap:3px;color:#645943;background:#f7f2e8}
+.dayRibbon>div{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;flex:1}
+.dayRibbon>div+div{border-left:1px solid #e3ddcf}
+.dayRibbon svg{width:20px;height:20px;flex:none}
+.dayRibbon .atWatch{color:#22533c}.dayRibbon b{white-space:nowrap;font-weight:600}
+.insideLot{display:flex;align-items:center;gap:11px;margin-top:9px;padding:7px 11px;background:linear-gradient(110deg,#f3ebdf,#fbf8f0);border:1px solid #e9dcca;border-radius:13px}
+.insideLot.feastLot{background:linear-gradient(125deg,#f4dbd0,#fff4e7);border-color:#d7ab93}
+.insideLot.reserved{border-color:#5f8568;background:#e4eedf}
+.insideLot>div{flex:1;display:grid;line-height:1.45}
+.insideLot b{font-size:15px;color:#374430}
+.insideLot .specPick{padding:0;border-radius:50%;border:1px solid #fff;box-shadow:0 2px 6px #66543122}
+.insideLot .specPick .bloom{width:54px;height:54px;display:block;object-fit:cover;border-radius:50%}
+.insideLot button.mini{min-height:41px}
+.insideLot small{font-size:12px;color:#725338}
+.limitedLook{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+.limitedLook .bloom{width:110px;height:110px;border-radius:24px}
+.limitedLook h3,.limitedLook p{margin:4px 0}
+.seasonAlmanac .dayRibbon{margin:8px 0;border-radius:12px}
+.feastCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.feastCards button{display:flex;gap:9px;align-items:center;text-align:left;padding:8px;font-size:14px;min-width:0}
+.feastCards button span{display:grid;gap:4px}
+.feastCards .inBloom{background:#f7e3d8;border-color:#ca855a}
+.yearList .bloom,.feastCards .bloom{border-radius:50%;display:block;width:44px;height:44px}
+.guestLimited{box-shadow:inset 0 0 0 1px #b47852!important;background:#ffe6d3!important}
+.promFlowers .guestLimited.suggested{background:#daecd8!important}
+#overlay .promFlowers:has([data-stem="7"]) button{font-size:11px}
+#overlay .promFlowers button span{max-width:100%}
+#overlay .title small{line-height:1.4}
+@media(min-width:841px){.biz .standCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .insideLot{margin-top:6px;gap:7px;padding:5px 8px}
+ .insideLot .specPick .bloom{width:44px;height:44px}.insideLot button.mini{padding:5px 8px;font-size:12px}
+ .insideLot b{font-size:14px}.insideLot small{font-size:11px}
+ .dayRibbon{padding:4px 0}.dayRibbon>div{font-size:11px;gap:3px}.dayRibbon svg{width:17px}
+ .feastCards button{padding:5px;font-size:12px;gap:6px;white-space:normal}
+ .feastCards button small{font-size:10px}
+ .yearList .bloom,.feastCards .bloom{width:34px;height:34px}
+ #overlay .promFlowers:has(button:nth-child(8)){grid-template-columns:repeat(4,1fr)}
+ #overlay .promFlowers:has(button:nth-child(8)) button{flex-direction:row;justify-content:center;min-height:42px;gap:2px}
+ #overlay .promFlowers:has(button:nth-child(8)) .bloom{width:25px;height:25px;flex:none}
+ .morningLots{max-height:clamp(144px,100dvh - 540px,315px)}
+}
+@media(max-width:360px){
+ .dayRibbon>div{font-size:10px}.dayRibbon svg{width:14px}
+ .feastCards .bloom{width:26px;height:26px}.feastCards button{gap:4px}
+ .insideLot .specPick .bloom{width:36px;height:36px}
+ .insideLot>div{line-height:1.3}.insideLot small{font-size:10px}.insideLot b{font-size:13px}
+}
+@media(max-height:470px){#overlay .promFlowers:has(button:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}#overlay .promFlowers button{padding:1px}}
+
+.seasonAlmanac .weatherLead h3{display:block;font-size:20px}
+.seasonAlmanac .weatherLead>b{margin-right:8px}
+.seasonAlmanac .weatherLead{line-height:1.55}
+#morning .insideLot.reserved{background:linear-gradient(115deg,#e6eddb,#f2f6ed)}
+#morning .insideLot small{line-height:1.42}
+@media(max-width:510px) and (orientation:portrait){
+ #heads:has(#ledgerBar) .title{min-width:0;flex:1;max-width:calc(100% - 145px)}
+ #heads:has(#ledgerBar) .title h1{font-size:14px;line-height:1.45}
+ #heads:has(#ledgerBar) .title small{display:block;white-space:normal;line-height:1.28}
+ #heads:has(#ledgerBar) .stats{flex:0 0 auto;max-width:140px}
+ #heads:has(#ledgerBar) .stats .cash{font-size:16px}
+ #heads:has(#ledgerBar) #ledgerBar{flex-basis:100%}
+}
+@media(max-width:370px) and (orientation:portrait){
+ #heads:has(#ledgerBar) .title h1{font-size:13px}
+ #heads:has(#ledgerBar) .title small{font-size:10px;letter-spacing:-.25px}
+ #heads:has(#ledgerBar) .stats{gap:5px;max-width:132px}
+ #heads:has(#ledgerBar) .stats small{font-size:10px}
+ #heads:has(#ledgerBar) .title{max-width:calc(100% - 138px)}
+ #overlay:has(#ledgerBar) #tools,#overlay:has(#ledgerBar) #side{top:calc(env(safe-area-inset-top) + 131px)}
+}
+@media(max-height:570px) and (orientation:portrait){
+ #modal:has(#morning) .marketActions{position:sticky;bottom:-1px;background:#fffcf2;padding:7px 0 4px;z-index:2}
+ #modal:has(#morning){padding:9px 10px}
+ #morning .morningLots{max-height:none}
+}
+
+@media(max-height:540px) and (min-width:701px){
+ #overlay:has(#ledgerBar) #tools,#overlay:has(#ledgerBar) #side{top:max(78px,env(safe-area-inset-top))}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #strollWord{max-width:calc(100vw - 185px);white-space:normal}
+}
+.tillSky{display:flex;align-items:center;gap:6px;font-size:12px;color:#365548;margin-top:6px;line-height:1.45;flex-wrap:wrap}
+.tillSky svg{width:18px;height:18px}
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -1480,10 +1566,18 @@ let trendStart=1
 let climateStart=1
 const seasons=['春','夏','秋','冬']
 const seasonalId=23
+const festivalId=36,specialSlot=7,indoorStand=4
+let feastStart=1
+const isFestive=id=>Number.isInteger(id)&&id>=festivalId&&id<festivalId+4
+const festivalTitle=id=>['告白日','母亲节','毕业季','婚礼季'][id-festivalId]
+function nextFeast(id,day=g.day){
+ for(let i=0;i<=28;i++)if(today(day+i).flower===id)return i
+ return 28
+}
 const skyNames=['晴','多云','小雨','阵雨','小雪','酷暑']
 const lightLevel=[1,.72,.53,.39,.63,.93]
 const weeklySkies=[[0,2,0,1,3,0,1],[0,5,1,3,0,5,2],[1,0,2,0,0,1,3],[1,4,0,1,4,0,2]]
-const salesChannels=['不开摊','店前花摊','街角花车','同城预订']
+const salesChannels=['不开摊','店前花摊','街角花车','同城预订','店内限定架']
 const standChoice=Symbol('todayStand')
 function seasonWeather(day,seed){
  const tick=(day-1)%28,season=Math.floor(tick/7),date=tick%7,year=Math.floor((day-1)/28)
@@ -1493,9 +1587,63 @@ function seasonWeather(day,seed){
  const degrees=Math.round([18,29,19,6][season]+[2,-1,-3,-4,-8,7][sky]+(Game.roll(seed,day,340)-.5)*4)
  return {season,date,year,sky,degrees,w:skyNames[sky],light:lightLevel[sky],flower:seasonalId+season}
 }
+
+// 开门、午后、傍晚三段天气随订单进度走。预测和结算共用一份预报，随时离开不损失营业时间。
+const watchNames=['清晨','午后','傍晚']
+const daySkies=[[0,1],[1,0,2],[2,1,3],[3,2,1],[4,1],[5,1,3]]
+function skySchedule(day,seed,d){
+ const a=d.sky
+ if(day<feastStart)return [a,a,a]
+ const midday=daySkies[a][Math.floor(Game.roll(seed,day,604)*daySkies[a].length)]
+ const late=midday===a?(a===1?0:1):daySkies[midday][Math.floor(Game.roll(seed,day,609)*daySkies[midday].length)]
+ return [a,midday,late]
+}
+function watchForecast(d,i){
+ if(!d.modern||!d.skies)return d
+ const sky=d.skies[i],rain=sky===2||sky===3
+ const degrees=Math.round(d.degrees+[0,3,-1][i]+[0,-1,-2,-3,-5,6][sky]-[0,-1,-2,-3,-5,6][d.sky])
+ return {...d,sky,w:skyNames[sky],rain,degrees,light:lightLevel[sky]*[.96,1,.79][i],watch:i}
+}
+function dayWatch(){
+ if(!shift||preparing())return 0
+ const n=shop().orders.length
+ if(!order())return 2
+ if(n===1)return shift.stage===AT_TILL||shift.stage===3?2:shift.stage===WAITING||shift.stage===0?0:1
+ if(n===2)return shift.at===1?2:shift.stage===WAITING||shift.stage===0?0:1
+ return Math.min(2,Math.floor(shift.at*3/n))
+}
+let windowSky=null
+function sceneClimate(){
+ const i=dayWatch()
+ if(windowSky?.day!==g.day||windowSky?.seed!==g.seed||windowSky?.i!==i)
+  windowSky={day:g.day,seed:g.seed,i,data:watchForecast(today(g.day),i)}
+ return windowSky.data
+}
+function dayRibbon(d){
+ if(!d.modern)return ''
+ return '<div class="dayRibbon">'+watchNames.map((name,i)=>{
+  const k=watchForecast(d,i)
+  return '<div class="'+(dayWatch()===i?'atWatch':'')+'">'+weatherIcon(k.sky)+'<span>'+name+' <b>'+k.w+' '+k.degrees+'°</b></span></div>'
+ }).join('')+'</div>'
+}
+let nowShowing=''
+function enterWatch(d){
+ if(!d.modern)return
+ const key=g.day+'/'+d.watch
+ if(key===nowShowing)return
+ const prev=nowShowing
+ nowShowing=key
+ if(typeof refreshClimateScene==='function')refreshClimateScene()
+ if(!shift||!prev||!d.watch)return
+ if(!$('modal').open&&!flowerDesk&&!studio&&order()&&d.sky!==d.skies[d.watch-1])note(watchNames[d.watch]+' · '+d.w+' '+d.degrees+'°')
+}
 function retailWeather(d,area){
  const exposure=[.64,.8,1,.42,.48,.33,.77,1.12,1.07,.45][area]
- return Math.round(100*exposure*[.10,0,-.16,-.31,-.21,-.14][d.sky])
+ return Math.round(100*exposure*skyDemand(d,[.10,0,-.16,-.31,-.21,-.14]))
+}
+function skyDemand(d,weights){
+ if(!d.skies||d.skies.every(k=>k===d.sky))return weights[d.sky]
+ return d.skies.reduce((a,k,i)=>a+weights[k]*[.4,.35,.25][i],0)
 }
 function seasonalOffer(game,s,d,mode){
  if(!mode||!d.modern)return null
@@ -1504,18 +1652,30 @@ function seasonalOffer(game,s,d,mode){
  const preorder=mode===3
  const expected=[9,6,4][t]*(.78+s.rep/320)*[1,.99,1.1,.96,1.03,1,1.12,1.18,.99,1.16][a]*
   (d.weekend?Math.sqrt(areas[a].week):1)*(d.festivalName?1.25:1)*(.81+.36*roll(seed,day,a,514))
- const footfall=[1.29,1,.82,.6,.83,.77][weather]
+ const footfall=skyDemand(d,[1.29,1,.82,.6,.83,.77])
  const quantity=preorder?Math.max(2,Math.round(expected*(wet?1.10:weather===5?.91:.55))):
    (mode===1?[7,5,3]:[13,9,6])[t]
  const demand=preorder?quantity:Math.max(1,Math.round(expected*footfall*(mode===2?1.14:.77)))
  const price=Math.round(f.price*[.76,1.25,2.14][t]*(preorder?.84:1))
  const cost=Math.round(f.cost*[.83,1.31,2.28][t]*(.91+.18*roll(seed,day,d.flower,67))*(d.festivalName?1.11:1))
  const fees=preorder?quantity*[6,10,16][t]:[19,25,34][t]*(mode===2?4:1)
+ if(mode===indoorStand){
+  const packs=[4,3,2][t],pull=(d.festivalName?1.34:1)*(1+retailWeather(d,s.area)/100)
+  return {mode,quantity:packs,demand:Math.max(1,Math.round((packs-.7)*pull)),price,cost,fees:0,spend:packs*cost,id:d.flower}
+ }
  return {mode,quantity,demand,price,cost,fees,spend:quantity*cost,id:d.flower}
 }
-function sellSeasonal(game,s,offer,rate){
+function sellSeasonal(game,s,offer,rate,orders=[]){
  const {mode,quantity,price,cost,demand}=offer
  const traffic=rate===null?.7+.60*Game.roll(game.seed,game.day,s.area,offer.id,610):rate
+ if(mode===indoorStand){
+  // 店员卖出的是剩余客流。已收银订单占用同一批花，只另计实际收取的手作费和酬谢。
+  const paid=orders.filter(o=>o.served)
+  const cap=Math.min(quantity,Math.max(1,Math.round(demand*traffic)))
+  const n=Math.min(quantity,Math.max(paid.length,cap-(orders.length-paid.length)))
+  const bad=quantity-n,rev=n*price+paid.reduce((a,o)=>a+o.tip,0)
+  return {n,bad,rev,remain:0,missed:0,cogs:n*cost,loss:bad*cost}
+ }
  const n=mode===3?quantity:Math.min(quantity,Math.round(demand*traffic))
  const bad=quantity-n
  return {n,bad,rev:n*price,remain:0,missed:0,cogs:n*cost,loss:bad*cost}
@@ -1526,7 +1686,7 @@ function stockIds(area,tier){return areas[area].mix?.[tier]||tiers[tier].ids}
 // 本店花架的数量由真实库存决定。前四个货位、两个工作台以及原有布局编号保持不变。
 const bayWidth=2.84
 const wingCount=s=>s.stock.length-4
-const rackPlace=i=>i<4?i:i+2
+const rackPlace=i=>i===specialSlot?4:i<4?i:i+2
 const rackSlot=p=>p<4?p:p>=6?p-2:-1
 const extensionCost=s=>[560,980,1680][s.tier]*[1,2,3][wingCount(s)]
 const bayRent=s=>[12,24,46][s.tier]
@@ -1534,7 +1694,7 @@ const buildingDays=[1,3,6]
 const wingNames=['街角花铺','晨光花廊','林间花房','四季花庭']
 const nextBloom=s=>27+3*s.tier+wingCount(s)
 const shelfIds=s=>stockIds(s.area,s.tier).concat(Array.from({length:wingCount(s)},(_,j)=>27+3*s.tier+j))
-const isLimited=id=>id>=seasonalId&&id<27
+const isLimited=id=>(id>=seasonalId&&id<27)||isFestive(id)
 const reportFlower=(r,i,day)=>i<4?stockIds(r.area,r.tier)[i]:i===4?today(day).flower:27+3*r.tier+i-5
 const nurseryKey='fleur3d.atelier.v1.care'
 let tended=null
@@ -1712,7 +1872,11 @@ const flowers=[
   ['铃兰',65,148,2,'#fafdf2','#94ae54','林间小铃'],
   ['鹤顶兰',116,209,4,'#b57141','#91163b','琥珀余晖'],
   ['睡莲',157,279,2,'#9c78ea','#fbc439','湖光入梦'],
-  ['嘉兰',216,389,3,'#f0382e','#ffca29','绽放如焰']
+  ['嘉兰',216,389,3,'#f0382e','#ffca29','绽放如焰'],
+  ['红心花毛茛',33,78,1,'#bc2346','#6d193a','满怀爱意'],
+  ['蜜桃芍药',39,88,1,'#f8aba5','#eb8b6f','温柔拥抱'],
+  ['金色非洲菊',26,62,1,'#f4ad31','#733724','前程似锦'],
+  ['白色洋桔梗',42,98,1,'#fffdf5','#bdd173','长长久久']
 ].map(([name,cost,price,life,color,core,gift])=>({name,cost,price,life,color,core,gift}))
 const tiers=[
  {name:'大众花铺',ids:[0,1,2,3],fit:4800,wage:160,color:'#35594e',awning:'#b56050',line:'日常小束 · 薄利多销'},
@@ -1726,6 +1890,9 @@ function today(day,seed=g.seed){
  let w=weather[(day-1)%weather.length],festivalName=festival[(day-1)%28+1], weekend=(day-1)%7>=5
  const modern=day>=climateStart
  const data=modern?seasonWeather(day,seed):{w,light:w.includes('雨')?.45:1,sky:w.includes('雨')?2:0}
+ if(modern&&festivalName&&day>=feastStart)data.flower=festivalId+data.season
+
+ if(modern)data.skies=skySchedule(day,seed,data)
  return {...data,modern,festivalName,weekend,rain:data.w.includes('雨'),week:'一二三四五六日'[(day-1)%7]}
 }
 function initial(seed=1){return {day:1,brand:'花间',cash:32000,shops:[],records:[],profit:0,seed,won:false}}
@@ -1792,7 +1959,7 @@ function settle(g,s,cared){
  const art=showcase(g.day,s.area)
  const points=scoreShop(s,sold,miss,waste,art)
  if(m.stand){
-  const {n,bad,rev,cogs:used,loss:lost}=sellSeasonal(g,s,m.stand,null)
+  const {n,bad,rev,cogs:used,loss:lost}=sellSeasonal(g,s,m.stand,null,(s.orders||[]).filter(o=>o.i===specialSlot))
   detail.splice(4,0,{n,bad,rev,remain:0,missed:0})
   sold+=n;waste+=bad;revenue+=rev;cogs+=used;loss+=lost
  }
@@ -2032,6 +2199,23 @@ void main(){
    }
   }
 
+  // 窗玻璃上的雨珠有独立的下滑周期，远处的雨丝从玻璃后面穿过。
+  if(weather>1.5&&weather<3.5){
+   vec2 pane=wall*vec2(7.5,2.41);
+   vec2 tile=floor(pane);
+   float drop=n(tile*5.16);
+   float phase=fract(clockS*(.18+.33*drop)+drop*13.6);
+   vec2 bead=fract(pane)-vec2(.19+.61*drop,.8-.61*phase*phase);
+   bead.y*=2.23;
+   float mask=(1.-smoothstep(.057,.118,length(bead)))*smoothstep(.12,.48,drop);
+   float tail=(1.-smoothstep(.0,.035,abs(bead.x)))*smoothstep(.0,.12,bead.y)*(1.-smoothstep(.16,.44,bead.y));
+   col+=mask*(.19-.16*sin(bead.y*32.))+.068*tail;
+  }else if(weather<1.5){
+   float cloud=n(vec2(wall.x*.51+clockS*.039,wall.y*1.45));
+   col=mix(col,vec3(.954,.963,.988),smoothstep(.3,.92,cloud)*fade*(weather>.5?.57:.23));
+  }else if(weather>4.5){
+   col+=vec3(.093,.047,.018)*(.5+.5*sin(wall.y*7.+clockS*1.82+leaf*3.))*fade;
+  }
   shadow=0.;bounce=.979;
  }else if(id>4.5&&id<5.5){
   vec2 g=vec2(wall.x,place.y);
@@ -2077,7 +2261,12 @@ void main(){
   }
   dist=min(dist,abs(place.x+6.));
   bounce*=1.-.32*exp(-dist*4.);
-  bounce+=.105*sunPatch*smoothstep(.23,.75,dapple);
+  bounce+=.114*sunPatch*smoothstep(.23,.75,dapple)*climate.w;
+  if(climate.y<1.5||climate.y>4.5){
+   float shaft=smoothstep(.15,.26,abs(fract((uv.x-.67*uv.y)*.29)-.5));
+   float clouds=n(q*.6+vec2(climate.z*.081,0.));
+   bounce+=shaft*(.031+.15*clouds)*(climate.y>4.5?1.22:climate.y<.5?.88:.29);
+  }
  }
  if(place.z< -3.56&&place.x> -6.1&&place.x<shopEdge&&height>0.&&id!=4.){
   bounce+=.25*exp(-1.8*abs(2.75-height));
@@ -2316,7 +2505,7 @@ function paint(scene,dusk){
  gl.bindFramebuffer(gl.FRAMEBUFFER,depthFb);gl.viewport(0,0,res,res);gl.clearColor(1,1,1,1)
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(depthP);gl.disableVertexAttribArray(1);draw(depthP)
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height)
- const sky=today(g.day)
+ const sky=sceneClimate()
  gl.clearColor(...(flowerDesk?[.86,.864,.766]:[[.86,.864,.766],[.79,.82,.79],[.65,.73,.77],[.54,.63,.7],[.86,.89,.91],[.92,.864,.716]][sky.sky]),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  gl.useProgram(mainP);gl.uniform4fv(gl.getUniformLocation(mainP,'hor'),X);gl.uniform4fv(gl.getUniformLocation(mainP,'ver'),Y);gl.uniform4fv(gl.getUniformLocation(mainP,'dep'),Z);gl.uniform1f(gl.getUniformLocation(mainP,'dusk'),dusk)
  gl.uniform1f(gl.getUniformLocation(mainP,'viewMode'),flowerDesk||closeup<0?0:1)
@@ -2675,7 +2864,7 @@ function plant(x,y,z,h,seed=1){
  })
 }
 // 花轴以花头为原点，花托位于局部负 Y 方向。
-const receptacle=[0,.30,0,.37,.622,.3,.37,.31,.04,.32,0,.363,.1,.37,0,.32,.627,.47,.61,.023,.095,.31,.38,.56,.37,.49,.35,.22,.15,.16,.17,.19,.72,.13,.2,.12]
+const receptacle=[0,.30,0,.37,.622,.3,.37,.31,.04,.32,0,.363,.1,.37,0,.32,.627,.47,.61,.023,.095,.31,.38,.56,.37,.49,.35,.22,.15,.16,.17,.19,.72,.13,.2,.12,.31,.366,.115,.42]
 function stemEnd(id,x,y,z,r,theta,tilt){
  const d=r*receptacle[id],w=d*sin(tilt)
  return [x-w*sin(theta),y-d*cos(tilt),z-w*cos(theta)]
@@ -2692,7 +2881,9 @@ const palette=[
  ['#ffced9','#ffe0e7','#ffbad0'],['#f499b7','#ffafc8','#ed7ca7'],['#f4ac27','#ffbe2c','#f49a19'],['#c62337','#da3348','#b71530'],
   ['#496ad6','#566ddb','#4d87eb'],['#fa6742','#f6574b','#f67c55'],['#fffef5','#fffdf2','#fff9de'],
   ['#af9fe2','#937ece','#b4acef'],['#d9234a','#be1837','#ed4658'],['#fffff9','#f9fcec','#fffee9'],
-  ['#b47242','#ac6537','#c68451'],['#9073e4','#9f88f6','#ae80ec'],['#f33925','#e21c31','#ea3429']
+  ['#b47242','#ac6537','#c68451'],['#9073e4','#9f88f6','#ae80ec'],['#f33925','#e21c31','#ea3429'],
+  ['#d61c40','#cb163e','#e42d48'],['#f9937f','#f49a76','#ffad8e'],
+  ['#ffc421','#ffb914','#fbbd2b'],['#fffcf2','#fffef9','#fffbee']
 ]
 function flowerHead(id,x,y,z,r,theta,tilt,seed,detail=0){
  const rand=rng(Math.imul(seed,1597334677)),color=palette[id][Math.floor(rand()*3)],off=TAU*rand(),gold=2.39996323
@@ -2930,6 +3121,79 @@ function flowerHead(id,x,y,z,r,theta,tilt,seed,detail=0){
     },'#ab5e19')
    }
    disc(.147,-.135,.107,'#e6ac37',9)
+  }else if(id===36){
+   // 红心花毛茛的圆瓣一层包一层，收口处透出深红的花心。
+   const rows=detail?7:5,n=detail?7:6
+   for(let row=0;row<rows;row++)for(let k=0;k<n;k++){
+    const f=row/(rows-1),a=off+TAU*k/n+.455*row,phase=rand()*TAU
+    const width=(.586+rand()*.119)*7/n,radius=(1-.862*f)*(.89+.107*rand())
+    const hue=mixer(color,.51*f+.15*rand(),'#670b29')
+    sheet(detail?6:3,detail?5:2,(u,t)=>{
+     const lip=t**3,flare=sin(PI*t),edge=u*u
+     const d=radius*(.091+.889*sin(t*(1.715+.42*f))-.06*edge*flare+.036*lip*(1+sin(phase+3*u))-.073*edge*t)
+     const h=-.235+.473*f+(.448+.093*f)*t-.23*edge*t+.055*lip*sin(4*u+phase)+.078*u*t
+     return arc(a+width*u*(.53+.49*t)+.14*t,d,h,0,.54+.457*t+.288*lip-.146*edge+.071*cos(6*u+phase))
+    },hue)
+   }
+   disc(.123,.692,.049,'#750d29',12)
+   for(let k=0;k<(detail?16:6);k++)stamen(k*gold,.047+.042*rand(),.701,.051+.036*rand(),.014,'#8a1725','#de5d32')
+  }else if(id===37){
+   // 蜜桃芍药的外层是浅色护瓣，内层收拢成褶皱细瓣。
+   const n=detail?34:23
+   for(let k=0;k<n;k++){
+    const f=k/(n-1),a=off+gold*k,p=rand()*TAU,q=rand()*TAU
+    const radius=(1-.77*f)*(.94+.13*rand()),height=.408+.635*f+.147*rand()
+    const hue=mixer(color,.46*(1-f),k%3?'#ffefe3':'#ffd3ba')
+    sheet(detail?8:3,detail?5:3,(u,t)=>{
+     const hem=t**3,bow=sin(t*PI),ripple=sin(8*u+p)+.43*cos(17*u+q),fold=sin(4*u+q)
+     const d=radius*(.073+.878*sin((1.323+.72*f)*t)+.08*hem+.052*ripple*hem)+.041*fold*bow
+     const h=-.296+.135*f+t*height-.186*u*u*t+.069*ripple*hem+.089*fold*bow+.082*u*t
+     return arc(a+.19*t+(1-.38*f)*u*(.36+.48*t),d,h,0,.662+.399*t+.082*hem+.098*fold+.045*ripple*t)
+    },hue)
+   }
+   for(let k=0;k<(detail?19:8);k++)stamen(k*gold,.044+.079*rand(),.184,.621+.076*rand(),.019,'#ffba71','#f39b35')
+  }else if(id===38){
+   // 金色非洲菊的长舌瓣中心凹陷，橙色内圈围住细小的管状花。
+   const count=detail?26:20
+   for(let row=0;row<2;row++)for(let k=0;k<count;k++){
+    const a=off+(k+.5*row)*TAU/count,reach=.961-.143*row+.087*rand()
+    const bend=.111*row+.114*(rand()-.5),w=(.104+.022*rand())*26/count
+    const hue=mixer(color,.19*rand()+row*.42,'#f75b0c')
+    sheet(detail?4:2,detail?5:2,(u,t)=>{
+     const bow=sin(t*PI),e=u*u
+     const d=.151+(reach-.151)*t-.069*e*t*t-.012*cos(u*7)*t**5
+     const h=-.04+.085*bow+.063*e*bow+bend*t+.037*sin(3*a)*u*t
+     return arc(a+.065*t,d,h,u*w*(.16+sin(2.69*t)),.625+.495*t+.085*e-.046*cos(12*u))
+    },hue)
+   }
+   disc(.296,.052,.126,'#9c3a0e',detail?24:14)
+   const seeds=detail?122:38
+   for(let k=0;k<seeds;k++){
+    const f=Math.sqrt((k+.5)/seeds),a=off+gold*k,d=.292*f,w=.306/Math.sqrt(seeds)
+    const h=.19-.121*f*f,tip=arc(a,d,h+.038,0,1.17)
+    const c=f>.67?(k%2?'#ffda4c':'#e89819'):k%3?'#653019':'#9d4212'
+    face(arc(a,d-w,h),arc(a,d,h,w),tip,arc(a,d,h,-w),c)
+    if(detail)face(arc(a,d+w,h),arc(a,d,h,w),tip,arc(a,d,h,-w),c)
+   }
+   for(let k=0;k<(detail?32:16);k++)stamen(k*gold,.319+.041*rand(),.01,.151+.053*rand(),.025,'#e56b13','#ffa306')
+  }else if(id===39){
+   // 白色洋桔梗的钟形花杯有起伏的薄边，花喉泛黄绿。
+   for(let row=0;row<3;row++)for(let k=0;k<5;k++){
+    const a=off+TAU*k/5+.59*row,p=TAU*rand()
+    const radius=.898-.212*row+.081*rand(),height=.743+.109*row+.146*rand()
+    const hue=mixer(color,.068*row,'#f2de99')
+    function petal(u,t){
+     const frill=t**4*(sin(8*u+p)+.36*sin(17*u-p)),edge=u*u
+     const d=.084+radius*(.91*t+.026*sin(PI*t)+.072*t**3-.158*edge*t*t+.061*frill)
+     const h=-.329+height*t+.116*sin(PI*t)-.088*edge*t+.059*frill+.093*t*u
+     return arc(a+.29*t+u*(.51+.356*sin(t*2.42)),d,h,0,.625+.415*t+.038*frill-.039*edge+.056*cos(5*u+p))
+    }
+    sheet(detail?12:5,detail?7:3,petal,hue)
+    if(detail)for(let v=-2;v<=2;v++)sheet(1,4,(u,t)=>petal(v*.223+.014*u,.54*t),'#e2d99a')
+   }
+   sheet(detail?18:9,4,(u,t)=>arc(PI*u,.043+.121*t,.32-.528*t,0,1.16-.43*t),'#acbb4d')
+   disc(.071,.32,.022,'#d4db75',9)
+   for(let k=0;k<7;k++)stamen(off+k*TAU/7,.194,-.165,.465+.067*rand(),.049,'#b4b953','#e8b01e')
   }
   return
  }
@@ -3419,7 +3683,7 @@ function spray(id,x,y,z,w,h,count,seed,detail=false){
     const b=a+2.4*k,t=.28+k*.245,l=(.43+rand()*.26)*w
     blade(x+u*t,y+(top-y)*t,z+v*t,cos(b)*l,(id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.235:.074)*rand(),sin(b)*l,l*(id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.124:.236),foliage[(j+k+seed)%7],.037,.018)
    }
-   let r=[.067,.093,.144,.097,.079,.087,.109,.14,.152,.141,.112,.125,.112,.096,.112,.123,.089,.108,.129,.096,.111,.128,.097,.126,.137,.126,.111,.079,.101,.106,.102,.11,.115,.119,.122,.121][id]*(.81+.25*rand())*(detail&&w<.2?.92:1)
+   let r=[.067,.093,.144,.097,.079,.087,.109,.14,.152,.141,.112,.125,.112,.096,.112,.123,.089,.108,.129,.096,.111,.128,.097,.126,.137,.126,.111,.079,.101,.106,.102,.11,.115,.119,.122,.121,.101,.131,.126,.106][id]*(.81+.25*rand())*(detail&&w<.2?.92:1)
    const theta=id===10?0:(rand()-.5)*(id===2||id===14||id===19||id===20||id===21||id===23||id===25||id===32||id===35?1.68:2.66),tilt=id===10?0:id===2||id===14||id===19||id===20||id===29||id===31||id===33?.86+rand()*.52:id===8?.28+rand()*.32:id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.21+rand()*.25:.29+rand()*.79
    rod(...p,...stemEnd(id,...q,r,theta,tilt),stem,'#61834a',5)
    material('petal',()=>{
@@ -3446,7 +3710,7 @@ function freeBouquet(q,part=null){
  // Separate cut ends converge under the binding, then fan towards each chosen head.
  stems.forEach(({id,x,y,z,turn=0},j)=>{
   if(part!==null&&part!==j)return
-  const a=j*2.39996+.49,b=Math.atan2(x,z+.093),r=[.054,.073,.101,.078,.064,.066,.083,.091,.096,.085,.079,.094,.084,.070,.082,.088,.064,.075,.081,.068,.078,.084,.065,.081,.092,.081,.078,.061,.077,.074,.076,.084,.089,.089,.093,.088][id]
+  const a=j*2.39996+.49,b=Math.atan2(x,z+.093),r=[.054,.073,.101,.078,.064,.066,.083,.091,.096,.085,.079,.094,.084,.070,.082,.088,.064,.075,.081,.068,.078,.084,.065,.081,.092,.081,.078,.061,.077,.074,.076,.084,.089,.089,.093,.088,.075,.093,.087,.079][id]
   const tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.21:id===2||id===14||id===19||id===20||id===10||id===29||id===31||id===33?.77:.46)+.54*Math.hypot(x,z)
   const theta=b+turn,axis=polar(theta,sin(tilt),cos(tilt))
   const neck=f=>[x-axis[0]*r*f,y-axis[1]*r*f,z-axis[2]*r*f]
@@ -3560,7 +3824,7 @@ function arrangedBouquet(id,recipe,detail=true){
  for(let j=0;j<(recipe.count??(n+(size>0?1:0)));j++){
   const center=j===n,a=phase+j*TAU/n,u=center?0:sin(a),v=center?0:cos(a)
   const x=u*rad,y=(center?.643:.573-v*.054)+.012*(rand()-.5),z=v*rad
-  const r=[.84,.97,1,.99,.88,.94,1,.98,.88,.89,.96,1.04,.99,.91,1,.96,.87,.89,.98,.92,.96,1,.88,.96,1.04,.95,.97,.81,.96,.94,.92,.98,1,.99,1.02,1][id]*(size===0?.104:center?.087:size===1?.088:.078)
+  const r=[.84,.97,1,.99,.88,.94,1,.98,.88,.89,.96,1.04,.99,.91,1,.96,.87,.89,.98,.92,.96,1,.88,.96,1.04,.95,.97,.81,.96,.94,.92,.98,1,.99,1.02,1,.92,1.05,.99,.94][id]*(size===0?.104:center?.087:size===1?.088:.078)
   const theta=Math.atan2(u,.46+v),tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.22:id===2||id===14||id===19||id===20||id===10||id===29||id===31||id===33?.81:.56)+(center?-.13:v*.09)
   material('leaf',()=>{
    const base=detail||id>=27?stemEnd(id,x,y,z,r,theta,tilt):[x,y,z]
@@ -4135,7 +4399,7 @@ function furniture(tier,index,area,annex=false){
     const bunches=rackQty(shop(),index)
     if(!bunches||bucketNo++>=Math.min(6,Math.ceil(bunches*.75)))return
    }
-   const count=[17,13,8,11,14,13,11,10,7,5,4,8,10,11,10,9,12,9,8,13,10,7,11,8,7,8,10,15,11,10,11,10,9,9,8,8][id]
+   const count=[17,13,8,11,14,13,11,10,7,5,4,8,10,11,10,9,12,9,8,13,10,7,11,8,7,8,10,15,11,10,11,10,9,9,8,8,11,8,9,11][id]
    spray(id,0,h-.042,0,r*1.48,id===10?.67:.43+.115*rnd(),count,seed,index===closeup)
    material('leaf',()=>{
     for(let i=0;i<13;i++){
@@ -4596,6 +4860,73 @@ function conservatory(){
  material('wood',()=>box(end,.257,0,.112,.52,8,wood))
  material('metal',()=>box(end,.53,0,.13,.028,8,brass))
 }
+// 两扇后窗内侧固定插枝。随换季重建，不参与货架碰撞，也不占用库存。
+function windowSprigs(season){
+ const r=rng(419)
+ const leaves=[
+  ['#77874c','#8b9d5d','#a7af6a'],['#286143','#507a3e','#8eaa5b'],
+  ['#a83e1f','#dc7e27','#edb944'],['#214f3e','#567765','#819983']
+ ][season]
+ const blossom=(x,y,z,w)=>{
+  const a=r()*TAU
+  for(let j=0;j<5;j++){
+   const t=a+j*TAU/5,dx=cos(t)*w,dy=sin(t)*w
+   const c=j%2?'#ef8f98':'#ffd6c8'
+   const p=point(x,y,z),q=point(x+dx*.89,y+dy*.89,z+w*.36)
+   face(p,point(x+.6*dx-.39*dy,y+.6*dy+.39*dx,z+w*.16),q,point(x+.6*dx+.39*dy,y+.6*dy-.39*dx,z+w*.21),c)
+  }
+  ball(x,y,z+.008,w*.22,w*.22,w*.23,'#dc904b',5)
+ }
+ function sprig(p,angle,w,k){
+  const [x,y,z]=p,dx=w*cos(angle),dy=w*sin(angle),c=leaves[k%3]
+  const tip=point(x+dx,y+dy,z+.034),mid=point(x+dx*.56,y+dy*.56,z+.065)
+  for(const s of [-1,1]){
+   const edge=point(x+dx*.47-dy*.304*s,y+dy*.47+dx*.304*s,z+.013)
+   face(point(x,y,z),mid,tip,edge,c)
+  }
+ }
+ for(const side of [-1,1])group(side*2.48,3.31,-3.80,0,1,()=>{
+  for(let b=0;b<3;b++){
+   const length=b===0?1.35:b===1?.96:.62
+   const angle=[.24,.69,1.33][b]+r()*.13
+   let last=[0,0,0]
+   for(let i=1;i<=6;i++){
+    const h=length*i/6
+    const p=[side*(h*cos(angle)+r()*.067),-h*sin(angle)+.135*sin(h*3.87)-r()*.047,.05*r()]
+    rod(...last,...p,.014-.0014*i,'#68503a',5)
+    last=p
+    const t=side===1?-angle:PI+angle
+    const offset=i%2?1:-1
+    const len=.122+r()*.14
+    const q=[p[0]+len*cos(t+offset*.84),Math.min(.014,p[1]+len*sin(t+offset*.84)),p[2]+r()*.059]
+    rod(...p,...q,.006,'#6d5a36',4)
+    material('leaf',()=>{
+     sprig(p,t-offset*.84,len*(season===0?.42:.86),i)
+     if(season!==0)sprig(q,t+offset*1.21,.091+r()*.109,b+i+1)
+     if(season===1||season===3)sprig(q,t-offset*.66,.116+r()*.085,b+i)
+    })
+    if(season===0)material('petal',()=>{
+     blossom(...q,.072+r()*.058)
+     if(i%2)blossom(...p,.054+r()*.041)
+    })
+    if(season===3||season===2&&i%3===1)for(let j=0;j<3;j++){
+     const a=j*2.4
+     ball(q[0]+.028*cos(a),q[1]+.028*sin(a),q[2]+.045,.023,.026,.023,season===3?'#c33827':'#da6821',5)
+    }
+   }
+  }
+ })
+ // 树下的落瓣只铺在路沿和花槽旁，台阶处留出通道。
+ if(season===0||season===2){
+  const colors=season===0?['#fff4e9','#f0b4b8','#e7a8a6']:leaves
+  for(let i=0;i<90;i++){
+   const s=i%2?1:-1,x=s*(3.95+r()*3.82)+(s>0?openBays()*bayWidth:0)
+   const z=4.16+r()*1.75,w=(season===0?.034:.079)*(.65+r()*.89)
+   const dx=w*cos(i*2.4),dz=w*sin(i*2.4)
+   face(point(x-dx,-.312,z-dz),point(x-dz*.56,-.306,z+dx*.56),point(x+dx,-.312,z+dz),point(x+dz*.56,-.311,z-dx*.56),colors[i%3])
+  }
+ }
+}
 function surroundings(tier,area){
  const rnd=rng(451)
  const t=tiers[tier],wood=['#865e42','#604738','#51372c'][tier],trim=['#bd966e','#a6835e','#937550'][tier]
@@ -4603,6 +4934,7 @@ function surroundings(tier,area){
  conservatory()
  venueArchitecture(areas[area].venue||0)
  wallTrim()
+ if(today(g.day).modern)windowSprigs(today(g.day).season)
  // 立体铜字
  const strokes=[[[0,0,0,6],[0,6,4,6],[0,3,3,3]],[[0,6,0,0],[0,0,4,0]],[[0,0,0,6],[0,6,4,6],[0,3,3,3],[0,0,4,0]],[[0,6,0,1],[0,1,1,0],[1,0,3,0],[3,0,4,1],[4,1,4,6]],[[0,0,0,6],[0,6,3,6],[3,6,4,5],[4,5,4,4],[4,4,3,3],[0,3,3,3],[2,3,4,0]]]
  strokes.forEach((st,k)=>st.forEach(([x,y,a,b])=>rod((k-2)*.457+(x-2)*.066,2.68+y*.067,-3.787,(k-2)*.457+(a-2)*.066,2.68+b*.067,-3.787,.023,'#ffdf9e',6)))
@@ -4663,12 +4995,17 @@ try{
  climateStart=Number.isInteger(first)&&first>=1&&first<=g.day+(shift?1:0)?first:g.day+(shift?1:0)
  for(const s of g.shops){
   const v=Number(localStorage.getItem(seasonKey()+'.'+s.area))
-  if(Number.isSafeInteger(v)&&Math.floor(v/10)===g.day&&v%10<=3)s[standChoice]=v%10
+  if(Number.isSafeInteger(v)&&Math.floor(v/10)===g.day&&v%10<=4)s[standChoice]=v%10
  }
 }catch{saved=false}
+try{
+ const opened=Number(localStorage.getItem(seasonKey()+'.festival'))
+ feastStart=Number.isSafeInteger(opened)&&opened>0&&opened<=g.day+1?opened:g.day+(shift?1:0)
+}catch{feastStart=g.day+(shift?1:0)}
 try{tended=JSON.parse(localStorage.getItem(nurseryKey))}catch{}
 function saveCounterChoices(){
  localStorage.setItem(seasonKey(),String(climateStart))
+ localStorage.setItem(seasonKey()+'.festival',String(feastStart))
  for(const s of g.shops)localStorage.setItem(seasonKey()+'.'+s.area,String(g.day*10+(s[standChoice]||0)))
 }
 // 复盘缓存只存最近 30 天的数值说明，不参与营业和财务结算。
@@ -4708,8 +5045,8 @@ let tx,mode=0,gameTime=0,pointer=null,depart=null,linger=0
 const hero={x:0,z:.12,rot:.25,phase:0,goal:null}
 
 const needs=()=>!order()||shift.stage===WAITING?-1:shift.stage===0?rackPlace(order().i):[1,2,AT_BENCH].includes(shift.stage)?4:5
-const names=()=>{const list=shelfIds(preview()).map(i=>flowers[i].name);list.splice(4,0,'包装台','收银台');return list}
-const tip=()=>['取'+names()[rackPlace(order().i)],'去扎花','系蝴蝶结','去收银台','查看订单','继续扎花','开门营业','核对小票'][shift.stage]
+const names=()=>{const list=shelfIds(preview()).map(i=>flowers[i].name);list.splice(4,0,order()?.i===specialSlot&&shift.stage===0?'限定花桶':'包装台','收银台');return list}
+const tip=()=>['取'+flowers[order().id].name,'去扎花','系蝴蝶结','去收银台','查看订单','继续扎花','开门营业','核对小票'][shift.stage]
 const button=(act,label,cl='',dis=false)=>'<button data-act="'+act+'" class="'+cl+'" '+(dis?'disabled':'')+'>'+label+'</button>'
 // 沿用本地 Web Audio 合成。两段原创配乐共用和声，切换场景时保留节拍。
 const floristAudio=(()=>{
@@ -4890,7 +5227,7 @@ const floristAudio=(()=>{
   if(Math.random()>.37)resonance(t+.303,base*.91,base*1.13,.157,volume*.45,pan,bus,.039)
  }
  function weatherVoice(){
-  const {sky}=today(g.day),rain=sky===2||sky===3,t=ac.currentTime+.018
+  const {sky}=sceneClimate(),rain=sky===2||sky===3,t=ac.currentTime+.018
   const hush=(quiet()?.58:1)*(rain?1.2:1.72)
   if(lastSky!==sky){lastSky=sky;nextWind=t;nextLife=t+(rain?.24:1.42)}
   if(t>=nextWind){
@@ -4988,7 +5325,7 @@ const floristAudio=(()=>{
    case 'newDay':
     brush(t,.346,1240,2980,.073,.117)
     brush(t+.081,.369,2040,520,.121,.125)
-    if(today(g.day).rain)resonance(t+.26,720,1450,.152,.086,.32)
+    if(sceneClimate().rain)resonance(t+.26,720,1450,.152,.086,.32)
     else bird(t+.167,-.26,.034,channels.fx)
     break
   }
@@ -5048,7 +5385,7 @@ const floristAudio=(()=>{
  }
  function panel(){
   const line=(k,label)=>'<label class="mixLine"><span>'+label+'</span><input type="range" min="0" max="100" step="1" data-mix="'+k+'" aria-label="'+label+'" value="'+levels[k]+'"><output id="mixValue'+k+'"></output></label>'
-  const w=today(g.day),words=w.rain?'檐下雨声与水滴':w.sky===4?'窗边轻风':'风吹树叶与远处的鸟鸣'
+  const w=sceneClimate(),words=w.rain?'檐下雨声与水滴':w.sky===4?'窗边轻风':'风吹树叶与远处的鸟鸣'
   popup('音乐与音效','<div class="mixBox"><b id="mixStatus"></b><p>'+w.w+' · '+words+'。进入花艺台时，环境声会轻下来。</p>'+
    line('music','背景音乐')+line('fx','操作音效')+line('ambient','环境音量')+'<div class="row">'+button('listen:0','试插花')+button('listen:1','试包装')+button('listen:2','试收银')+'</div>'+
    '<div class="row"><button data-sample="enterShop">听风铃</button><button data-sample="mist">听喷雾</button><button data-sample="waterDrop">听水滴</button></div></div>'+
@@ -5099,7 +5436,7 @@ function customSales(s,closing=false){
   if(o.served&&o.feedback)reviews.push({...o.feedback,id:o.id,index:index+1})
   if(!o.served&&closing)reviews.push({id:o.id,index:index+1,stars:1,missed:true})
  }
- return {area:s.area,tier:s.tier,paid:paid.length,base:paid.reduce((n,o)=>n+s.prices[o.i],0),
+ return {area:s.area,tier:s.tier,paid:paid.length,base:paid.reduce((n,o)=>n+visitorPrice(o.i,s),0),
   bonus:sumOf(paid,'tip'),unfilled:closing?queue.length-paid.length:0,reviews}
 }
 // 手作花束只改变定制服务奖励。每单仍消费一份主花，桌上的辅材包含在定制花包里。
@@ -5354,7 +5691,7 @@ function artEdit(fn,prev=clonePlan(flowerDesk.q)){
  }
  showArt()
 }
-function inSupply(id){return !!flowers[id]&&(id<seasonalId||today(g.day).flower===id||id>=27&&g.shops.some(s=>shelfIds(s).includes(id)))}
+function inSupply(id){return !!flowers[id]&&(id<seasonalId||today(g.day).flower===id||today(g.day).modern&&id===seasonalId+today(g.day).season||id>=27&&id<festivalId&&g.shops.some(s=>shelfIds(s).includes(id)))}
 const outOfSeason=q=>q.stems.some(s=>!inSupply(s.id))
 function addStem(id){
  if(!inSupply(id))return note('这枝花还没到花季')
@@ -5374,7 +5711,7 @@ function addStem(id){
 function artPicker(){
  const d=flowerDesk,q=d.q,s=q.stems[d.selected]
  const now=today(g.day)
- const flowersList=[...flowers.slice(27).map((_,i)=>27+i),now.flower,...flowers.slice(0,seasonalId).keys()].filter(inSupply).map(id=>button('stem:'+id,'<i style="background:'+flowers[id].color+'"></i>'+flowers[id].name+'<small>'+(id>=27?'花廊 ':isLimited(id)?seasons[now.season]+'限定 ':'＋ ')+yen(artPrice(id))+' / 枝</small>',id>=seasonalId?'inBloom':'',q.stems.length>=15)).join('')
+ const flowersList=[now.flower,...(isFestive(now.flower)?[seasonalId+now.season]:[]),...flowers.slice(27,festivalId).map((_,i)=>27+i),...flowers.slice(0,seasonalId).keys()].filter(inSupply).map(id=>button('stem:'+id,'<i style="background:'+flowers[id].color+'"></i>'+flowers[id].name+'<small>'+(isFestive(id)?now.festivalName+'限定 ':id>=27?'花廊 ':isLimited(id)?seasons[now.season]+'限定 ':'＋ ')+yen(artPrice(id))+' / 枝</small>',id>=seasonalId?'inBloom':'',q.stems.length>=15)).join('')
  const pick=s?'<div class="artPick"><div class="between"><select aria-label="选择花枝" id="stemPick">'+q.stems.map((p,i)=>'<option value="'+i+'" '+(i===d.selected?'selected':'')+'>'+(i+1)+' · '+flowers[p.id].name+'</option>').join('')+'</select>'+button('pluck','取下','mini')+'</div>'+
   '<label>高度<input id="artHeight" type="range" min="47" max="72" value="'+Math.round(s.y*100)+'"></label><label>朝向<input id="artTurn" type="range" min="-180" max="180" value="'+Math.round(s.turn*180/PI)+'"></label></div>':''
  return '<div class="between"><b>花材 · '+q.stems.length+' / 15 枝</b><small class="trayHint">横滑选花 ›</small><div>'+button('artUndo','撤销','mini',!d.undo.length)+' '+button('emptyArt','清空','mini',!s)+'</div></div>'+
@@ -5876,7 +6213,7 @@ function updateBundle(key,v){
 }
 function showFlowerDesk(){
  flowerDesk.renderKey=null
- const {job,q,locked}=flowerDesk,f=flowers[job.id],price=shop().prices[order().i]
+ const {job,q,locked}=flowerDesk,f=flowers[job.id],price=visitorPrice(order().i)
  const count=locked?3+q.size*2:q.count,want=requestedCount(job),fee=studioFee(job.wish,job.tier)
  const errors=locked?[]:missingParts(job,q)
  const requirementLine=requirement(job).join(' · ')
@@ -6004,7 +6341,7 @@ function sampleVase(id,markRestStem=null){
    face(point(r*cos(a),y-.0018,r*sin(a)),point(r*cos(a),y+.0018,r*sin(a)),point(r*cos(b),y+.0018,r*sin(b)),point(r*cos(b),y-.0018,r*sin(b)),'#c59a5b')
   }
  })
- const size=[.108,.141,.176,.148,.122,.149,.148,.151,.183,.177,.126,.156,.151,.153,.15,.164,.119,.148,.152,.146,.149,.149,.133,.15,.161,.154,.152,.134,.15,.149,.149,.163,.157,.16,.17,.16][id]
+ const size=[.108,.141,.176,.148,.122,.149,.148,.151,.183,.177,.126,.156,.151,.153,.15,.164,.119,.148,.152,.146,.149,.149,.133,.15,.161,.154,.152,.134,.15,.149,.149,.163,.157,.16,.17,.16,.145,.179,.163,.154][id]
  const tall=[4,9,16,17,18,21,23,25,32,35].includes(id)
  ;[[0,.565,.116,1,0,tall?.52:1.03],[-.184,.633,-.02,.83,-.71,tall?.26:.87],[.17,.539,-.045,.86,.83,tall?.39:.95]].forEach(([x,y,z,k,a,tilt],j)=>{
   if(markRestStem)markRestStem(x,y,z,size*k)
@@ -6031,7 +6368,7 @@ function showSpecimen(id){
  const f=flowers[id],s=preview(),d=flowerDesk
  d.job.id=id;d.q={sample:id}
  const where=areas.flatMap((a,j)=>tiers.flatMap((t,k)=>stockIds(j,k).includes(id)?[a.name+' · '+t.name]:[]))
- const location=id>=27?(shelfIds(s).includes(id)?'本店花廊 · 可进货及定制':tiers[Math.floor((id-27)/3)].name+'第 '+(1+(id-27)%3)+' 次扩建解锁'+(inSupply(id)?' · 已可自由插花':'')):isLimited(id)?seasons[id-seasonalId]+'季限定 · '+(inSupply(id)?'今日可在限定花摊售卖或自由插花':'未到花季，可先欣赏'):stockIds(s.area,s.tier).includes(id)?(choose?'该店可进货':'本店可进货'):'可在 '+where[0]+' 进货'
+ const location=isFestive(id)?festivalTitle(id)+'限定 · '+(inSupply(id)?'今天可以进货、定制和自由插花':'距下一次上市还有 '+nextFeast(id)+' 天'):id>=27?(shelfIds(s).includes(id)?'本店花廊 · 可进货及定制':tiers[Math.floor((id-27)/3)].name+'第 '+(1+(id-27)%3)+' 次扩建解锁'+(inSupply(id)?' · 已可自由插花':'')):isLimited(id)?seasons[id-seasonalId]+'季限定 · '+(inSupply(id)?(isFestive(today(g.day).flower)?'花市今日改售节日花，仍可自由插花':'可店内备货、摆摊或自由插花'):'未到花季，可先欣赏'):stockIds(s.area,s.tier).includes(id)?(choose?'该店可进货':'本店可进货'):'可在 '+where[0]+' 进货'
  const options=flowers.map((b,i)=>button('specimen:'+i,'<i style="background:'+b.color+'"></i>'+b.name,i===id?'chosen':'')).join('')
  const top=$('flowerBench').querySelector('.benchScroll')?.scrollTop||0
  $('flowerBench').innerHTML='<div class="benchScene"><div class="benchTitle"><small>FLEUR　 /　 BOTANIQUE</small><h2>'+f.name+'</h2></div>'+
@@ -6039,7 +6376,7 @@ function showSpecimen(id){
  '<section class="benchPanel specimen"><div class="between"><h2>花材图鉴</h2><small>'+String(id+1).padStart(2,'0')+'　/　'+flowers.length+'</small></div>'+
  '<div class="benchScroll"><div class="sampleGrid">'+options+'</div></div>'+
  '<div class="benchPay"><div class="between"><b>'+f.name+'</b><small>常规花期 '+f.life+' 天 · 参考价 '+yen(f.price)+' / 束</small></div><small>'+location+'</small>'+
- '<div class="row">'+button('backDesk','回花架')+button('useSample',inSupply(id)?'插一枝　'+yen(artPrice(id)):id>=27?'扩店解锁':seasons[id-seasonalId]+'季开放','main',!inSupply(id))+'</div></div></section>'
+ '<div class="row">'+button('backDesk','回花架')+button('useSample',inSupply(id)?'插一枝　'+yen(artPrice(id)):isFestive(id)?festivalTitle(id)+'开放':id>=27?'扩店解锁':seasons[id-seasonalId]+'季开放','main',!inSupply(id))+'</div></div></section>'
  const box=$('flowerBench').querySelector('.benchScroll'),active=box.querySelector('.chosen')
  box.scrollTop=top
  if(active.offsetTop<box.scrollTop||active.offsetTop+active.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=active.offsetTop-box.clientHeight/2
@@ -6300,7 +6637,7 @@ function guestDialog(warning=''){
  const status=craftResult(job)
  const first='<section class="storyPage"'+tintGuest(v.p)+'><div class="invitation">'+stamp(v.p)+'<div><small>'+(v.event||'第 '+g.day+' 天')+'　/　'+v.p.role+' · '+v.rank+'</small><h3>'+v.title+'</h3></div></div>'+
   (v.memory?'<div class="oldVisit">'+v.memory+'</div>':'')+
-  '<p>“'+v.line+'”</p><div class="storyOrder"><b>'+name+'　'+yen(shop().prices[order().i])+'</b><small>'+need+'</small></div>'
+  '<p>“'+v.line+'”</p><div class="storyOrder"><b>'+name+'　'+yen(visitorPrice(order().i))+'</b><small>'+need+'</small></div>'
  let actions=''
  if(v.choice){
   const card=v.choice==='card'
@@ -6485,7 +6822,7 @@ function closingReport(day,care=[]){
  const before=g.records.find(r=>r.day===day-1),deltaProfit=before?rec.profit-before.profit:0
  const salesCost=sumOf(rec.shops,'cogs'),fees=sumOf(rec.shops,'fees'),loss=sumOf(rec.shops,'loss')
  const canBuy=day+1===g.day&&!shift&&!choose
- const subtitle=rec.shops.length+' 家店 · '+(d.festivalName||'周'+d.week)+' · '+d.w+(d.modern?' '+d.degrees+'℃':'')
+ const subtitle=rec.shops.length+' 家店 · '+(d.festivalName||'周'+d.week)+' · '+(d.modern?seasons[d.season]+'季　'+d.skies.map(k=>skyNames[k]).filter((v,i,a)=>v!==a[i-1]).join(' → '):d.w)
  const statistic=(name,value)=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>'
  const focus='<div class="closeHead"><div class="closeCaption">'+subtitle+'</div><div class="closeStats">'+
   statistic('营业收入',yen(rec.revenue))+statistic('经营成本',yen(salesCost+fees+loss))+statistic('经营利润',delta(rec.profit))+'</div>'+
@@ -6522,6 +6859,11 @@ const preparing=()=>sorting()||shift?.stage===DELIVERED
 const inCrate=i=>sorting()&&!!(-shift.stage&(1<<i))
 let selectedBatch=0,dragBatch=null
 function rackQty(s,i){
+ if(i===specialSlot){
+  const stock=indoorLot(s)?.quantity||0
+  const taken=order()?.i===specialSlot&&[1,2,3,AT_BENCH,AT_TILL].includes(shift.stage)?1:0
+  return Math.max(0,stock-(s.orders||[]).filter(o=>o.i===specialSlot&&o.served).length-taken)
+ }
  if(!shift)return qty(s.stock[i])
  const waiting=shift.stage===DELIVERED||inCrate(i)
  const taken=order()?.i===i&&[1,2,3,AT_BENCH,AT_TILL].includes(shift.stage)?1:0
@@ -6557,9 +6899,7 @@ function bouquetThumb(q,id){
  return '<img alt="'+flowers[id].name+' 花束参考" src="'+canvas.toDataURL('image/jpeg',.9)+'">'
 }
 function thankYou(q,stars){
- const j=q.bill.job,w=requirement(j)
- const words=stars<4?'这束花很美，下回能早点来取就好了。':q.bill.thanks?'我说过的小心愿，你真的记住了。':
-  ['是我想要的'+w[2]+'，和'+flowers[j.id].name+'好配。','连'+w[1]+'也放进去了，正好可以摆在窗边。','就喜欢这种'+w[2]+'。谢谢你替我把心意包好。','这束'+flowers[j.id].name+'拿在手里刚刚好。'][(j.id+q.no+g.day)%4]
+ const words=visitorThanks(q,stars)
  return '<div class="thankLine">“'+words+'”</div>'
 }
 function openDoors(){
@@ -6797,10 +7137,10 @@ function prepView(s){
  if(!delivery&&!inCrate(selectedBatch))selectedBatch=left[0]
  const i=selectedBatch
  const item=m.lines[i]
- const amount=s.buy.reduce((t,n)=>t+n,0)
+ const amount=s.buy.reduce((t,n)=>t+n,0)+(m.stand?.quantity||0)
  $('labels').innerHTML=m.lines.map((k,j)=>'<button id="pin'+rackPlace(j)+'" data-act="walk:'+rackPlace(j)+'" class="shelfPin'+(!delivery&&inCrate(j)?' emptyRack':'')+(j===i&&!delivery?' hot':'')+'">'+k.name+(delivery?'':inCrate(j)?' ↑':s.buy[j]?' ✓':'')+'</button>').join('')
  $('side').innerHTML='<div class="panel shiftSide"><div class="badge">'+(delivery?'花市送达 · 已进货':'整理花材 · '+(all.length-left.length)+' / '+all.length)+'</div><h3>'+(delivery?amount+' 束到店':item.name+' × '+s.buy[i])+'</h3><small>'+
- (delivery?'本店已扣 '+yen(m.total)+'<br>花款 '+yen(m.spend)+' · 费用 '+yen(m.total-m.spend)+(m.stand?'<br>限定花另备 '+m.stand.quantity+' 束':''):
+ (delivery?'本店已扣 '+yen(m.total)+'<br>花款 '+yen(m.spend)+' · 费用 '+yen(m.total-m.spend)+(m.stand?'<br>'+flowers[m.stand.id].name+' × '+m.stand.quantity+' · '+(m.stand.mode===indoorStand?'已放包装台':salesChannels[m.stand.mode]):''):
  '花期 '+(item.life+(s.cool?1:0))+' 天'+(item.expired?' · 临期 '+item.expired+' 束优先卖':'')+(s.deal&&item.dealQ?'<br>团购预留 '+item.dealQ+' 束':'')+'<br>把选好的花放到同名花架')+'</small></div>'
  if(delivery){
   $('bottom').innerHTML='<div class="panel openCounter">'+counterSteps(1)+'<div class="paceTabs">'+button('pace:slow','舒心经营',gentleDay?'main':'')+button('pace:timed','计时挑战',gentleDay?'':'main')+'</div><div class="actions openSign"><div><b>'+amount+' 份新花到店</b><small>'+(gentleDay?'只算走动时间，随时停下歇一歇':'接单后开始计时，插花与系结时暂停')+'</small></div>'+button('doors','开门营业','gold')+'</div></div>'
@@ -6890,31 +7230,116 @@ const pedestrianEntrance=[1.25,3.57]
 const guestTill=()=>[places[5][2],places[5][4]+1.12]
 const visitorStops=i=>places[rackPlace(i)].slice(0,2)
 const visitorMap=()=>floorMap(plan,openBays(),3.68)
+// 限定花装在包装台的当日花筒里，花廊扩建仍只统计常设货架。
+function indoorLot(s){
+ return s?.[standChoice]===indoorStand?seasonalOffer(g,s,today(g.day),indoorStand):null
+}
+function visitorIds(s){
+ const ids=shelfIds(s),offer=indoorLot(s)
+ if(offer)ids[specialSlot]=offer.id
+ return ids
+}
+const visitorPrice=(i,s=shop())=>i===specialSlot?indoorLot(s)?.price:s.prices[i]
 // 锁定团购和已付款的花。若剩余可售量已被排队客人占满，交换两人的主花意向。
 function availableForVisitor(){
  const s=shop(),sales=market(g,s)
- return sales.lines.map((k,i)=>Math.max(0,Math.min(k.have+s.buy[i]-(s.deal?k.dealQ:0),customerCount(g,s,k))-
+ const left=sales.lines.map((k,i)=>Math.max(0,Math.min(k.have+s.buy[i]-(s.deal?k.dealQ:0),customerCount(g,s,k))-
   s.orders.filter(o=>o.served&&o.i===i).length))
+ if(sales.stand?.mode===indoorStand)left[specialSlot]=Math.max(0,sellSeasonal(g,s,sales.stand,null).n-s.orders.filter(o=>o.served&&o.i===specialSlot).length)
+ return left
 }
 function reserveSelection(i){
  const s=shop(),o=order(),left=availableForVisitor()[i]
  if(o.i===i||!left)return
  const later=s.orders.slice(shift.at+1).filter(v=>!v.served&&v.i===i)
  if(later.length>=left)Object.assign(later[0],{i:o.i,id:o.id})
- Object.assign(o,{i,id:shelfIds(s)[i]})
+ Object.assign(o,{i,id:visitorIds(s)[i]})
 }
+// 每位客人的选花偏好和说话习惯跟着姓名走。订单要求仍由原来的委托单生成。
+const visitorVoices={
+ 阿梨:{wish:2,role:'面包师',title:'橱窗旁的花',enter:'刚出炉，围裙都没来得及摘！',chat:'发酵的空当，来闻点别的香。',look:'像奶油卷一圈圈的纹路。',pick:'嗯，今天就要@啦。',ask:'给我包一束@吧。',thanks:'好香！下回给你带个热可颂。',rain:'伞借给顾客了，跑两步就到。',snow:'雪落在窗台，像筛了一层糖粉。',heat:'面团发得快，我得早些回去。'},
+ 沈砚:{wish:0,role:'植物画师',title:'写生的花',enter:'我带着铅笔，能多看一会儿吗？',chat:'我画花，总是从背面画起。',look:'这道叶脉，细得像铅笔线。',pick:'@。我记住这条线了。',ask:'@的轮廓很美，就它吧。',thanks:'等一下，我得把你打结的手势也画下来。',rain:'湿玻璃把街景晕成了水彩。',snow:'雪地的白，和画纸的白不一样。',heat:'太阳太晒，颜料干得真快。'},
+ 夏遥:{wish:1,role:'车站广播员',title:'站台的花',enter:'下一站，花店。咳，又顺口了。',chat:'下了班，说话总算不用看秒针了。',look:'站远一点也认得出它。',pick:'决定了，@！',ask:'麻烦把@扎成一束。',thanks:'正好赶上慢车。下回到站，换我迎你。',rain:'站台都是伞，得把花举高点。',snow:'道岔旁的雪，扫完又积了一层。',heat:'站台太烫，连鸽子都进候车室了。'},
+ 林芮:{wish:0,role:'图书管理员',title:'借阅台旁',enter:'借阅台缺一束耐看的花。',chat:'上次有人把书签忘在花瓶下。',look:'想把花影夹进书页里。',pick:'给@留个靠窗的位子。',ask:'请给借阅台包一束@。',thanks:'这束花不设归还日期，谢谢你。',rain:'还书箱上全是雨点。',snow:'今天有好多人来借雪景画册。',heat:'馆里乘凉的读者坐满了。'},
+ 周姨:{wish:3,role:'早市熟客',title:'家里的小饭桌',enter:'菜买齐啦，挑点实惠的花。',chat:'我家老头说葱花也算花，你听听！',look:'摆在饭桌上，吃饭都香。',pick:'行，就这把@！',ask:'来束@，我拎着回去。',thanks:'这下老头可不敢拿葱花糊弄我喽。',rain:'雨天提两兜菜，伞还老往下滑。',snow:'雪把菜摊子都盖白喽。',heat:'这么热，我把西瓜镇水里了。'},
+ 陈星:{wish:1,role:'街头摄影师',title:'胶卷的最后一格',enter:'还剩一格胶卷，想拍点亮色。',chat:'我用的老相机，比我岁数还大。',look:'别动，花影刚好落在这里。',pick:'@，就拍它。',ask:'镜头里还缺一束@。',thanks:'拍好了，冲出来给你留一张。',rain:'雨后的倒影，拍一张像两张。',snow:'雪地就是天然的反光板。',heat:'镜头盖晒得烫手。'},
+ 阿棠:{wish:2,role:'陶艺师',title:'新出窑的花器',enter:'新烧了个瓶子，想试试浅色。',chat:'瓶口有点歪，我倒越看越喜欢。',look:'衬着青釉一定有意思。',pick:'@和那只瓶子合得来。',ask:'我想让@配那只青釉瓶。',thanks:'瓶子等了半个月，今天可算有伴了。',rain:'雨落在陶罐里，叮叮咚咚。',snow:'雪盖在陶坯上，倒像白釉。',heat:'今天连陶泥也得多盖块湿布。'},
+ 叶女士:{wish:2,role:'茶室主人',title:'午后的茶席',enter:'想给茶席添点柔和的颜色。',chat:'我习惯先摆好花，再选茶具。',look:'留一点空，花影也能入席。',pick:'还是@最合适。',ask:'劳烦您替我包好@。',thanks:'下回路过，进来坐坐，我请你喝茶。',rain:'雨声配一壶热茶，正好。',snow:'茶室的竹帘上挂了雪。',heat:'早上做了一壶冷泡茶。'},
+ 夏晴:{wish:1,role:'骑行爱好者',title:'车筐里的风景',enter:'车筐空着呢，想带点亮色回去。',chat:'为了看花，我特地绕了两条街。',look:'迎着风一定很好看！',pick:'@，跟我兜风去！',ask:'来束@，刚好放进车筐。',thanks:'回去骑慢点，让这束花也看看风景。',rain:'车留在屋檐下，先等雨小点。',snow:'车座上有层雪，像个小坐垫。',heat:'骑到这儿，水壶都空啦。'},
+ 宋先生:{wish:0,role:'退休教师',title:'两个人的早餐',enter:'想找开得久些的，给我爱人。',chat:'她爱猜花名，我先来做做功课。',look:'她会先看花，再看我。',pick:'这回考考她，选@。',ask:'请把@包起来，替我保密。',thanks:'这回她要是猜对，明早的碗也归我洗。',rain:'她说下雨，别忘了带两把伞。',snow:'她在窗边数着雪花等我呢。',heat:'出门前她往我兜里塞了把扇子。'},
+ 黎嘉:{wish:3,role:'合租室友',title:'新家的第一束花',enter:'刚交完房租，想省着点买。',chat:'新家没花瓶，牛奶瓶倒有两个。',look:'刚好填上窗台那块空。',pick:'@，一起搬家吧。',ask:'这束@就算我们的乔迁礼！',thanks:'室友负责拆箱，我负责把新家变漂亮。',rain:'纸箱险些淋了雨，好险。',snow:'从新家窗台能看见一片雪。',heat:'新家第一件家具是电扇！'},
+ 沈知予:{wish:1,role:'舞者',title:'谢幕以后',enter:'舞台离得远，得挑一眼能看见的。',chat:'谢幕时台下安静的一秒，最动人。',look:'花瓣展开，像一条舞裙。',pick:'让@陪我们谢幕。',ask:'谢幕那束，想用@。',thanks:'拎着这束花，连回去的路都想踮脚走。',rain:'雨点在打拍子，听见了吗？',snow:'雪花转圈，比我轻巧。',heat:'刚排完舞，进来凉快一下。'},
+ 许然:{wish:0,role:'修琴师',title:'琴房的老窗台',enter:'想让花开到那把老琴修好。',chat:'琴房很安静，听得见剪花的声音。',look:'叶子一碰，沙沙的。',pick:'就让@陪我修琴。',ask:'给琴房来一束@吧。',thanks:'谢谢，连包纸的声音都这么好听。',rain:'雨天的琴弦，总得再调一调。',snow:'落雪时，琴房格外静。',heat:'琴房朝西，中午晒得很。'},
+ 小乔:{wish:2,role:'裁缝学徒',title:'一块新布样',enter:'找个柔和的花色，回去配布样。',chat:'我兜里装的全是零零碎碎的线头。',look:'好想把这层花边缝下来。',pick:'选@，我有灵感啦！',ask:'这次想带一束@去师傅那儿。',thanks:'我得先看看你这个结是怎么系的！',rain:'布样都藏在外套里，没淋湿。',snow:'袖口沾的雪，像白色小绣点。',heat:'今天裁的全是薄棉布。'},
+ 徐宁:{wish:3,role:'夜班护士',title:'下班给自己的礼物',enter:'下夜班了，想挑一束犒劳自己。',chat:'有人接班，我终于能慢慢选了。',look:'看着看着，肩膀都松了。',pick:'今天的奖励是@。',ask:'麻烦给我包一束@，送自己的。',thanks:'醒来第一眼就能看到花，真好。',rain:'雨声很轻，回家准能睡个好觉。',snow:'交班时窗外已经白了。',heat:'从空调房出来，眼镜起雾啦。'}
+}
+const festivalVoices={
+ 告白日:{enter:'两张电影票，还差一束花。',chat:'七点的电影，我想提早去等。',ask:'把我的答复藏进@里吧。',thanks:'谢谢，我去电影院门口等他啦。'},
+ 母亲节:{enter:'画展第一排，我想给妈妈留束花。',chat:'今天，轮到我为妈妈擦亮画框。',ask:'画框旁那束花，就用@。',thanks:'妈妈还以为我是来买颜料的呢。'},
+ 毕业季:{enter:'替毕业生们跑一趟，挑束花。',chat:'车快开了，她们还在练告别词。',ask:'送站老师那束，请用@。',thanks:'赶得上！我替那几个孩子谢谢你。'},
+ 婚礼季:{enter:'那对分奶油卷的客人要结婚了！',chat:'两个人订了好大一盘奶油卷。',ask:'签到桌上放一束@吧。',thanks:'我把花和奶油卷一起送去。'}
+}
+
+function visitorWish(fallback){
+ return visitorVoices[clientName()]?.wish??fallback
+}
+function customerWords(field,name=clientName(),flower='',event=shift?.at===0?today(g.day).festivalName:''){
+ const p=visitorVoices[name]
+ const line=festivalVoices[event]?.[field]||p?.[field]||''
+ return line.replace('@',flower)
+}
+function visitorMemory(name){
+ for(const r of g.records){
+  const sales=r.service
+  if(!sales)continue
+  const last=sales.reviews?.find(v=>!v.missed&&!v.art&&buyerName(r.day,sales.area,v)===name)
+  if(!last||!flowers[last.id])continue
+  if(last.stars<4)return '上回有点小遗憾，今天再来看看。'
+  const f=flowers[last.id].name
+  if(name==='阿梨')return '上次的'+f+'，进店的人都问呢。'
+  if(name==='沈砚')return '你上次扎的'+f+'，我画了两遍。'
+  if(name==='夏遥')return '上次的'+f+'，车窗里都看得清。'
+  return '记得我吗？上回我选了'+f+'。'
+ }
+ return ''
+}
+function visitorHello(v){
+ const d=sceneClimate(),name=clientName(),p=visitorVoices[name]
+ const memory=visitorMemory(name)
+ const special=shift.at===0&&festivalVoices[d.festivalName]
+ const season=[
+  '街角的枝条，又冒出新叶了。','树荫底下，蝉已经唱起来了。','路上捡了片叶子，像一把小扇。','呼，手捂热了，慢慢选。'
+ ][d.season??0]
+ const sky=d.rain?p.rain:d.sky===4?p.snow:d.sky===5?p.heat:''
+ const lines=[special?.chat,sky,memory,p.chat,season].filter(Boolean)
+ return lines[(v.visitsMade||0)%lines.length]
+}
+function visitorLook(v,f){
+ const p=visitorVoices[clientName()]
+ if(v.pointed)return '你说的'+f.name+'，原来长这样。'
+ if(!v.visits.length)return p.look
+ if(v.wish===3)return f.name+'是'+yen(visitorPrice(v.i))+'一束呀。'
+ return ['这几朵花苞还有得开呢。','隔着花架，我就注意到它了。','花瓣边上像透着光。'][v.wish]
+}
+function visitorThanks(q,stars){
+ if(stars<4)return '花我收下了，下次能再快点就好。'
+ const p=q.bill.guest,f=flowers[q.bill.job.id].name
+ if(q.bill.thanks&&p&&!p.event&&p.choice==='card')return ['这张卡我要仔细收着，别沾上面粉。','这张花卡，刚好可以当书签。','这张卡片，我来念给爸爸听。'][p.p.style-1]
+ return customerWords('thanks',q.who,f,p?.event||'')||'谢谢，这束'+f+'很合心意。'
+}
+
 const browseWishes=['想买一束能多开几天的花。','想给书桌添点明亮的颜色。','想找一束轻柔的浅色花。','今天想挑点实惠的鲜花。']
 function beginBrowse(){
  if(!order()||shift.stage!==WAITING||order().served||littleDay().ticket===ticketKey())return
- const s=shop(),map=visitorMap(),ids=shelfIds(s),left=availableForVisitor()
+ const s=shop(),map=visitorMap(),ids=visitorIds(s),left=availableForVisitor()
  const random=k=>Game.roll(g.seed,g.day,s.area,shift.at,k,497)
- const wish=(shift.at+g.day+s.area+Math.floor(Game.roll(g.seed,g.day,s.area,531)*4))%4
+ const wish=visitorWish((shift.at+g.day+s.area+Math.floor(Game.roll(g.seed,g.day,s.area,531)*4))%4)
  const candidates=[]
  left.forEach((count,i)=>{
   if(!count||!route(map,pedestrianEntrance,visitorStops(i)))return
   const f=flowers[ids[i]],hex=parseInt(f.color.slice(1),16)
   const rgb=[hex>>16,hex>>8&255,hex&255]
-  const attraction=[f.life/4,(Math.max(...rgb)-Math.min(...rgb))/255,Math.min(...rgb)/255,Math.min(...s.prices)/s.prices[i]][wish]
+  const attraction=[f.life/4,(Math.max(...rgb)-Math.min(...rgb))/255,Math.min(...rgb)/255,Math.min(...s.prices)/visitorPrice(i)][wish]
   const repeats=s.orders.filter(o=>o.i===i&&o.served).length
   candidates.push({i,score:attraction+random(i+11)*.42+(order().i===i?.19:0)-repeats*.35})
  })
@@ -6925,7 +7350,7 @@ function beginBrowse(){
  const visits=alternatives.slice(0,shift.at&&random(7)>.72?2:1).reverse().concat(pick)
  stroll={o:order(),nav,map,ids,liked,pick,wish,visits,hello:0,wave:0,x:1.25,z:4.96,rot:PI,step:0,feet:0,
   phase:'arrival',age:0,paths:[],i:-1,hold:-1,reach:0,pointed:false,
-  words:shift.at?browseWishes[wish]:'今天的主推是'+flowers[ids[pick]].name+'吗？'}
+  words:customerWords('enter')||browseWishes[wish]}
  hero.goal=null;keys.clear()
 }
 function sealChoice(){
@@ -6950,7 +7375,7 @@ function nextDisplay(v){
  v.i=v.visits.shift()
  const f=flowers[v.ids[v.i]]
  v.hold=-1;v.reach=0
- guestPath(v,visitorStops(v.i),'wander',v.pointed?'你推荐的'+f.name+'在哪儿？':v.seen?'再看看那边的'+f.name+'。':v.words)
+ guestPath(v,visitorStops(v.i),'wander',v.pointed?'听你的，去看看'+f.name+'。':v.seen?'咦，那边还有'+f.name+'。':v.words)
 }
 function suggestStem(i){
  const v=stroll
@@ -6992,7 +7417,7 @@ function visitTick(dt){
   v.reach=clamp(Math.min((t-.18)/.55,(1.68-t)/.39),0,1)
   if(t>=.96&&deciding&&!v.picked){
    v.picked=true;sound('pickBloom')
-   v.words=(v.pointed?'听你的，':'')+'就选这枝'+flowers[v.ids[v.i]].name+'！'
+   v.words=customerWords('pick',clientName(),flowers[v.ids[v.i]].name)
    showVisitText();petalAir('choice')
   }
   if(t>(deciding?1.84:1.58)){
@@ -7021,24 +7446,20 @@ function visitTick(dt){
  if(v.paths.length)return
  v.step=0;v.age=0
  if(v.phase==='counter'){
-  v.phase='ask';v.words='麻烦帮我包成一束。'
+  v.phase='ask';v.words=customerWords('ask',clientName(),flowers[v.ids[v.pick]].name)
  }else{
   v.phase='inspect';v.picked=false
   const f=flowers[v.ids[v.i]]
-  v.words=v.pointed?'这就是你说的'+f.name+'呀。':[
-   f.name+'能摆上好几天呢。',f.name+'的颜色真好看。','光照着花瓣，真好看。',f.name+'是'+yen(shop().prices[v.i])+'一束。'
-  ][v.wish]
+  v.words=visitorLook(v,f)
  }
  showVisitText()
 }
 function greetVisitor(){
  const v=stroll
  if(!v||!v.bell||v.hello||v.phase==='ask')return
- const d=today(g.day)
- const greetings=[d.rain?'外头雨正大，店里好暖和。':d.festivalName?'节日快乐，今天好热闹。':'你好，店里花开得真好。','闻到花香，心情就好起来了。','想给自己买束花。','想把春天带回家。','这儿真舒服，我慢慢挑。']
- v.reply=greetings[(shift.at+(v.visitsMade||0))%greetings.length]
+ v.reply=visitorHello(v)
  v.visitsMade=(v.visitsMade||0)+1
- v.hello=1.7;showVisitText();sound('leaf')
+ v.hello=2.1;showVisitText();sound('leaf')
 }
 function showVisitText(){
  const v=stroll,info=$('strollLine'),bubble=$('strollWord')
@@ -7050,7 +7471,7 @@ function showVisitText(){
  $('strollSub').textContent=counter?'选好了，正准备下单':v.pointed?'推荐了'+flowers[v.ids[v.pick]].name+' · 可重新选':'点下方推荐，或让客人自己挑'
  bubble.textContent=v.hello?v.reply:v.words
  const greet=$('tools').querySelector('[data-act="greet"]')
- if(greet){greet.disabled=!v.bell||v.phase==='ask'||v.hello>0;greet.textContent=v.hello?'听客人说':'打个招呼'}
+ if(greet){greet.disabled=!v.bell||v.phase==='ask'||v.hello>0;greet.textContent=v.hello?'听客人说':v.visitsMade?'再聊一句':'打个招呼'}
  for(const chip of $('bottom').querySelectorAll('[data-stem]')){
   const i=Number(chip.dataset.stem)
   chip.classList.toggle('inspecting',v.i===i)
@@ -7069,7 +7490,7 @@ function browseHUD(s){
   '<div class="promCopy"><b id="strollLine"></b><small id="strollSub"></small></div>'+
   button('interact','快速接单','gold')+'</div><div class="promFlowers" style="--columns:'+rows.length+'">'+rows.map(i=>{
     const id=v.ids[i],f=flowers[id]
-    return '<button data-stem="'+i+'" data-act="recommend:'+i+'" aria-label="推荐'+f.name+'">'+flowerTile({...f,id})+'<span>'+f.name+'</span></button>'
+    return '<button '+(i===specialSlot?'class="guestLimited" ':'')+'data-stem="'+i+'" data-act="recommend:'+i+'" aria-label="推荐'+f.name+'">'+flowerTile({...f,id})+'<span>'+f.name+'</span></button>'
   }).join('')+'</div></section>'
  showVisitText()
 }
@@ -7087,7 +7508,7 @@ function placeBubble(){
 }
 function gardenBreak(){
  if(!shop()||choose||closeup>=0||heldCash||preparing())return
- const ids=shelfIds(shop())
+ const ids=visitorIds(shop())
  const i=stroll&&stroll.i>=0?stroll.i:order()?.i??((g.day-1)%ids.length)
  showGardenPause(ids[i])
 }
@@ -7126,10 +7547,10 @@ function petalAir(type){
 function showRequest(){
  if(!order()||shift.stage!==WAITING)return
  sealChoice();sound("rustle")
- const job=currentCommission(),v=guestJob(),s=shop(),price=s.prices[order().i],w=requirement(job),f=flowers[job.id]
+ const job=currentCommission(),v=guestJob(),s=shop(),price=visitorPrice(order().i,s),w=requirement(job),f=flowers[job.id]
  popup('顾客订单　'+(shift.at+1)+' / '+s.orders.length,
-  counterSteps(3)+'<div class="slip"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||v?.rank||'到店定制')+'</small><h3>'+(v?.title||occasions[job.id]||f.gift)+'</h3></div></div>'+
-  '<p>“想要一束'+f.name+'，'+job.brief+'”</p><div class="billLines">'+pair('主花',w[0])+pair('配花',w[1])+pair('包装纸',w[2])+'</div>'+
+  counterSteps(3)+'<div class="slip"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||v?.rank||visitorVoices[clientName()]?.role||'到店定制')+'</small><h3>'+(v?.title||visitorVoices[clientName()]?.title||occasions[job.id]||f.gift)+'</h3></div></div>'+
+  '<p>“'+customerWords('ask',clientName(),f.name)+job.brief+'”</p><div class="billLines">'+pair('主花',w[0])+pair('配花',w[1])+pair('包装纸',w[2])+'</div>'+
   pair('花款 ＋ 设计费上限',yen(price+job.limit))+'<small>'+(gentleDay?'慢慢来，手作不限时。':'接单后开始计时。')+'每束用一包主花，含配花和包装。</small></div>'+
   '<div class="row">'+button('close','先看看')+button('acceptOrder:'+shift.at,'接下订单','main')+'</div>')
 }
@@ -7143,20 +7564,21 @@ function serviceHUD(s,o){
  const step=shift.stage,job=currentCommission(),w=requirement(job),waiting=step===WAITING
  const stepName=waiting?'待接单':step===0?'取花':step===3||step===AT_TILL?'结账':'扎花'
  const inStock=rackQty(s,o.i)
- const amount=s.prices[o.i]+studioFee(job.wish,job.tier)
+ const amount=visitorPrice(o.i,s)+studioFee(job.wish,job.tier)
  const ribbon='<div class="goal"><b>最后一道手工</b><br><small>拉动缎带，给花束系个蝴蝶结</small></div>'
  $('side').innerHTML='<section class="panel orderNote"><div class="badge guestBadge">'+stepName+'　'+(shift.at+1)+' / '+s.orders.length+' · '+clientName()+'</div>'+
   '<h3>'+w[0]+'</h3><div>'+w[1]+' · '+w[2]+'</div><small>'+(step===0?'架上 '+inStock+' 包 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
   (!waiting?(gentleDay?'':'<div class="time"><div id="patience" class="fill"></div></div>')+guestTicket():'')+
   (step===3||step===AT_TILL?button('craft','查看成品','mini wide'):'')+'</section>'
  $('bottom').innerHTML='<div class="panel workRoute">'+counterSteps(step===3||step===AT_TILL?5:waiting||step===0?3:4)+'<div class="actions">'+(step===2?ribbon:
-  '<div class="goal"><b>'+stepName+'　·　'+w[0]+'</b><br><small id="how">'+(hero.goal?'店主正在移动…':waiting?'查看顾客的花材和包装要求':step===0?'点花架取一包主花':step===1||step===AT_BENCH?'按订单插花，再包好花束':'到收银台核对小票并收款')+'</small></div>')+
+  '<div class="goal"><b>'+stepName+'　·　'+w[0]+'</b><br><small id="how">'+(hero.goal?'店主正在移动…':waiting?'查看顾客的花材和包装要求':step===0?(o.i===specialSlot?'去包装台取限定花':'点花架取一包主花'):step===1||step===AT_BENCH?'按订单插花，再包好花束':'到收银台核对小票并收款')+'</small></div>')+
   button('interact',tip()+'　›','gold')+'</div></div>'
 }
 function hud(){
- const s=preview(),a=areas[s.area],t=tiers[s.tier],d=today(g.day),o=order()
+ const s=preview(),a=areas[s.area],t=tiers[s.tier],d=sceneClimate(),o=order()
+ enterWatch(d)
  const balance=liveCash()
- $('heads').innerHTML='<div class="title panel"><div class="flower">✿</div><div><h1>'+(choose?'花间日记 3D':a.name+' · '+t.name)+'</h1><small>'+(choose?'选择店址和经营路线':'第 '+g.day+' 天 '+(d.modern?seasons[d.season]+' · '+d.w+' '+d.degrees+'°':'周'+d.week+' · '+d.w)+(d.festivalName?' · '+d.festivalName:''))+'</small></div></div>'+ledgerBar()+'<div class="stats panel"><span class="coin">¥</span><div><small>'+(shift?'开支扣除后现金':'可用现金')+'</small><div class="cash">'+yen(balance)+'</div></div>'+button('menu','☰','mini')+'</div>'
+ $('heads').innerHTML='<div class="title panel"><div class="flower">✿</div><div><h1>'+(choose?'花间日记 3D':a.name+' · '+t.name)+'</h1><small>'+(choose?'选择店址和经营路线':'第 '+g.day+' 天 '+(d.modern?seasons[d.season]+' · '+watchNames[d.watch]+d.w+' '+d.degrees+'°':'周'+d.week+' · '+d.w)+(d.festivalName?' · '+d.festivalName:''))+'</small></div></div>'+ledgerBar()+'<div class="stats panel"><span class="coin">¥</span><div><small>'+(shift?'开支扣除后现金':'可用现金')+'</small><div class="cash">'+yen(balance)+'</div></div>'+button('menu','☰','mini')+'</div>'
  $('tools').innerHTML=(closeup<0?(choose?button('compare','选址测算','main'):'')+button('design','设计花店',choose?'':'main')+button('openArt','自由插花')+button('letters','花店手记')+(d.modern?button('forecast','四季花历'):''):button('catalogue','花材图鉴','main'))+button('near',closeup<0?'近看花材':'回到全景')+button('home','重置视角')+button('help','？ 玩法')+(shift?button('finish','交班 / 打烊'):'')+(!saved?'<span class="pill red">存档不可用</span>':'')
  if(!choose&&closeup<0&&!preparing())$('tools').insertAdjacentHTML('afterbegin',button('pauseGarden','花房小憩'))
  $('tools').classList.remove('expanded')
@@ -7193,8 +7615,9 @@ function start(preferred){
  const s=shop()
  const m=market(g,s)
  const candidates=m.lines.map((k,i)=>Math.min(Math.max(0,k.have+s.buy[i]-(s.deal?k.dealQ:0)),customerCount(g,s,k)))
- const orders=[],n=m.lines.length
- const front=candidates[preferred]?preferred:today(g.day).festivalName?m.trend.pick:n>4?n-1:(g.day+1+s.area)%n
+ if(m.stand?.mode===indoorStand)candidates[specialSlot]=sellSeasonal(g,s,m.stand,null).n
+ const orders=[],n=candidates.length
+ const front=candidates[preferred]?preferred:candidates[specialSlot]?specialSlot:today(g.day).festivalName?m.trend.pick:n>4?n-1:(g.day+1+s.area)%n
  for(let j=0;j<5;j++){
   let i=(front+j+(j&&n>5?g.day%(n-1):0))%n
   if(j&&i===front)i=(i+1)%n
@@ -7204,7 +7627,7 @@ function start(preferred){
   candidates[i]--
   let style=j?1+(g.day+j*5+s.area)%6:guestFor(g.day,s).style
   while(orders.some(o=>o.style===style))style=style%6+1
-  orders.push({i,id:m.lines[i].id,style,served:false,tip:0})
+  orders.push({i,id:i===specialSlot?m.stand.id:m.lines[i].id,style,served:false,tip:0})
  }
  if(!orders.length)return popup('还不能接单','扣除团购预留后，没有可接单的主花。这次还没扣款，请补货或调整定价。也可以交给店员结算。<div class="row">'+button('start','重新进货')+button('skip','店员结算','main')+'</div>')
  sound('cash')
@@ -7219,7 +7642,7 @@ function settleDay(){
  if(!rec)return manage()
  rec.service=service
  sound('sunset');petalAir('dusk')
- shift=null;resetHero();if(today(g.day).date===0||g.day===climateStart)furnishRoom();else revealStock();hud();save()
+ shift=null;resetHero();if(today(g.day).flower!==today(g.day-1).flower||today(g.day).date===0||g.day===climateStart)furnishRoom();else revealStock();hud();save()
  rememberRecaps()
  closingReport(rec.day,care)
 }
@@ -7228,8 +7651,8 @@ function visit(i){
  if(sorting())return putBatchAt(rackSlot(i))
  if(closeup>=0)return
  if(!order())return
- if(shift.stage===WAITING)return stroll&&i>=0&&rackSlot(i)>=0?suggestStem(rackSlot(i)):showRequest()
- if(i!==needs()){note('这位客人需要'+names()[rackPlace(order().i)]+'，请'+tip());return}
+ if(shift.stage===WAITING)return stroll&&i===4&&stroll.liked.includes(specialSlot)?suggestStem(specialSlot):stroll&&i>=0&&rackSlot(i)>=0?suggestStem(rackSlot(i)):showRequest()
+ if(i!==needs()){note('这位客人需要'+flowers[order().id].name+'，请'+tip());return}
  if(shift.stage===2)return showTieDesk()
  setDestination(places[i][0],places[i][1],i)
  if($('how'))$('how').textContent='正在前往'+names()[i]+'…'
@@ -7246,7 +7669,8 @@ function perform(i){
  const step=shift.stage
  if(step===0){
   if(rackQty(shop(),order().i)<1)return note('这架花已经取完了')
-  sound('pick');shift.stage=1;refreshRack(order().i);hero.rot=PI+rackAnchor(order().i).r*PI/2
+  sound('pick');shift.stage=1;if(order().i===specialSlot)hero.rot=-PI/2+plan.items[4].r*PI/2
+  else{refreshRack(order().i);hero.rot=PI+rackAnchor(order().i).r*PI/2}
   hud();save();return
  }
  if(step===1||step===AT_BENCH){
@@ -7262,7 +7686,7 @@ function perform(i){
 function currentBill(){
  if(!order()||order().served||shift.stage!==AT_TILL||!readyBouquet())return null
  const s=shop(),job=currentCommission(),result=craftResult(job)
- const price=s.prices[order().i],guest=guestJob(),thanks=guestThanks(guest,result)
+ const price=visitorPrice(order().i,s),guest=guestJob(),thanks=guestThanks(guest,result)
  const prize=craftSummary(g.day,customSales(s)).stamps===2?stampPrize(s.tier):0
  const extra=Math.round((shift.ribbon?.22:0)*price+clamp(1-shift.age/48,0,1)*.14*price)
  const tip=extra+result.fee+prize+thanks
@@ -7506,11 +7930,12 @@ function tenderReceipt(q){
   (q.reward?'<small>另计奖励 '+yen(q.reward)+'</small>':'')+'</div>'
 }
 function paidNotice(q,stars){
+ const sky=sceneClimate(),remaining=rackQty(shop(),specialSlot)
  sound("stamp")
  popup('结算完成','<section class="paidSlip"><div class="paidStamp"><span>✓</span><div><b>'+esc(q.who)+' 已取花</b><small>'+esc(q.name)+' · '+starsText(stars)+'</small></div></div>'+
   thankYou(q,stars)+tenderReceipt(q)+pair('本单入账','<strong class="billAmount">'+yen(q.total)+'</strong>')+
   '<div class="todayStrip"><b>第 '+g.day+' 天 · 营业小结</b>'+pair('已完成定制 '+shift.at+' / '+shop().orders.length+' 单','累计入账 '+yen(todayIncome()))+
-  '<small>含橱窗成交。店员和分店的收入在打烊时结算。</small></div>'+
+  '<small>含橱窗成交。店员和分店的收入在打烊时结算。</small>'+(sky.modern?'<div class="tillSky">'+weatherIcon(sky.sky)+watchNames[sky.watch]+' · '+sky.w+' '+sky.degrees+'°'+(shop()[standChoice]===indoorStand?'　'+flowers[sky.flower].name+'余 '+remaining+' 束':'')+'</div>':'')+'</div>'+
   '<div class="row tillActions">'+button('close','回花店')+button('nextGuest','接待下一位','main')+'</div></section>')
 }
 
@@ -7747,7 +8172,7 @@ function trailingVine(x,y,z,l,seed){
 function seasonalDisplay(mode,id){
  const cart=mode===2,delivery=mode===3
  const wood='#996842',trim='#c8965b',cream='#f3e5c9',deep='#354d3f'
- const shade=['#b85964','#3c7a67','#b75f2a','#862d3b'][id-seasonalId]
+ const shade=isFestive(id)?flowers[id].color:['#b85964','#3c7a67','#b75f2a','#862d3b'][id-seasonalId]
  const half=cart?.89:.64
  shadow(0,.12,half+.3,.61)
  if(cart){
@@ -7806,6 +8231,79 @@ function streetUmbrella(style){
  }
  rod(0,1.994,0,0,1.078,0,.015,'#584536',6)
 }
+// 街沿的风、落花与雨雪。只有这一排半透明小片会动，复用一个缓冲区，不重建店面。
+const streetAir={key:'',v:null,count:0,extra:0,data:null,motes:[]}
+function refreshClimateScene(sky=sceneClimate()){
+ const width=openBays()*bayWidth,{season=0,sky:kind}=sky
+ const key=[season,kind,width].join(',')
+ if(streetAir.key===key)return
+ const a=streetAir,rand=rng(83+kind)
+ a.key=key;a.motes.length=0
+ const rain=kind===2||kind===3,snow=kind===4
+ const count=Math.round((rain?kind===3?172:83:snow?99:season===2?21:season===0?29:0)*(1+width/22))
+ if(!count){a.extra=0;return}
+ const palette=rain||snow?['#f3faff','#eff9ff','#ffffff']:season===0?['#ffeded','#fcd1d4','#eeabad']:['#f3b75d','#ce5b29','#b45226']
+ for(let i=0;i<count;i++){
+  const side=i%5?0:i%2?1:-1
+  const x=side?side*(6.68+rand()*1.87)+(side===1?width:0):rand()*(16+width)-8
+  const z=side?rand()*6.9-3:4.42+rand()*4.38
+  a.motes.push({x,z,phase:rand(),speed:(rain?kind===3?1.54:1.16:snow?.19:.269)*(.63+rand()*.69),
+   tint:rgb(palette[i%palette.length]),size:.56+rand()*.78,alpha:.65+.34*rand()})
+ }
+ if(!a.v)a.v=gl.createBuffer()
+ a.extra=count*6
+ a.data=new Float32Array(a.extra*7)
+ gl.bindBuffer(gl.ARRAY_BUFFER,a.v)
+ gl.bufferData(gl.ARRAY_BUFFER,a.data.byteLength,gl.DYNAMIC_DRAW)
+}
+function streetWeather(scene,sky){
+ if(closeup>=0||lessMotion.matches)return
+ refreshClimateScene(sky)
+ const a=streetAir
+ if(!a.motes.length)return
+ const rain=sky.rain,snow=sky.sky===4,storm=sky.sky===3,time=gameTime
+ // 凡是从相机看起来会落在室内地板上的粒子都淡出，旋转和跟随视角同样生效。
+ const lift=(hh-floorY)/scale
+ const eyeY=sin(pitch)*44/1.5-cos(pitch)*lift
+ const depth=cos(pitch)*44/1.5+sin(pitch)*lift
+ const eyeX=center[0]+sin(cam)*depth,eyeZ=center[2]+cos(cam)*depth
+ const east=6+openBays()*bayWidth
+ const data=a.data
+ let offset=0
+ for(const p of a.motes){
+  const f=(p.phase+time*p.speed)%1,t=time*1.47+p.phase*TAU
+  const x=p.x+(rain?(f-.5)*(storm?.96:.41):.226*sin(t)+.086*cos(t*1.81))
+  const y=3.51-f*3.738,z=p.z
+  const tFloor=y/Math.max(.01,eyeY-y)
+  const ax=x+(x-eyeX)*tFloor,az=z+(z-eyeZ)*tFloor
+  const clearance=Math.max(-6-ax,ax-east,az-4)
+  let pad=.23
+  if(rain){
+   const span=(storm?.209:.15)*p.size
+   pad+=span*(Math.max(Math.abs(eyeX-ax),Math.abs(eyeZ-az))+eyeY*.25)/Math.max(.01,eyeY-y-span)
+  }
+  const outside=clamp((clearance-pad)*2.66,0,1)
+  if(!outside)continue
+  const w=(rain?.014:snow?.029:sky.season===2?.071:.043)*p.size
+  const height=rain?(storm?.209:.15)*p.size:w*(snow?.96:1.27)
+  const tilt=rain?(storm?.251:.111):sin(t*1.71)*.8
+  const dx=height*tilt,dy=height*Math.sqrt(1-tilt*tilt)
+  const shade=outside*p.alpha*(rain?.49:.92)*Math.min(1,(1-f)*14,f*11)
+  const [r,g,b]=p.tint
+  for(let j=0;j<6;j++){
+   const u=j===1?-1:j===5?1:0,v=j===0||j===3?1:j===2||j===4?-1:0
+   data[offset++]=x+u*w-v*dx
+   data[offset++]=y+v*dy+u*tilt*w
+   data[offset++]=z+(rain?0:u*w*cos(t))
+   data[offset++]=r;data[offset++]=g;data[offset++]=b
+   data[offset++]=shade*(rain&&v===1?.12:1)
+  }
+ }
+ a.extra=offset/7
+ gl.bindBuffer(gl.ARRAY_BUFFER,a.v)
+ gl.bufferSubData(gl.ARRAY_BUFFER,0,data)
+ scene.push([a])
+}
 function render3d(){
  camera()
  if(flowerDesk)return paintBouquet()
@@ -7835,7 +8333,7 @@ function render3d(){
    }))
    scene.push([m,x,0,z])
   }
-  paint(scene,today(g.day).rain?.78:0);drawBlueprint();return
+  paint(scene,sceneClimate().rain?.78:0);drawBlueprint();return
  }
  const f=sorting()&&inCrate(selectedBatch)?shelfIds(shop())[selectedBatch]:order()?.id??-1
  if(preparing()){
@@ -7845,8 +8343,9 @@ function render3d(){
     scene.push([model('freshBox:'+ids[i],()=>shippingBox(ids[i])),3.45+j%3,0,3.53-.67*Math.floor(j/3)])
   })
  }
- const booth=!choose&&shop()[standChoice],sky=today(g.day)
- if(booth&&sky.modern)scene.push([model('stand:'+booth+':'+sky.flower,()=>seasonalDisplay(booth,sky.flower)),-2.48,-.317,4.49])
+ const booth=!choose&&shop()[standChoice],sky=sceneClimate()
+ if(booth===indoorStand&&sky.modern)displayLimited(scene,shop(),sky.flower)
+  else if(booth&&sky.modern)scene.push([model('stand:'+booth+':'+sky.flower,()=>seasonalDisplay(booth,sky.flower)),-2.48,-.317,4.49])
  person(0,hero.x,hero.z,hero.rot,sin(hero.phase),sorting()||[1,2,3,AT_BENCH,AT_TILL].includes(shift?.stage)?f:-1,shift?.stage===2?.5+sin(gameTime*5)*.45:0,0,[3,AT_TILL].includes(shift?.stage)&&order()?chosenRecipe(currentCommission()):null)
  if(shift&&!preparing()){
   if(depart){
@@ -7868,7 +8367,8 @@ function render3d(){
   person(4+j,x,5.45+j*.28,side*PI*.5,sin(gameTime*6+j),j===1?2:-1,0,-.317)
   if(sky.rain||sky.sky===4)scene.push([model('canopy:'+j,()=>streetUmbrella(4+j)),x+side*.262,-.317,5.45+j*.28])
  }
- paint(scene,today(g.day).rain?.78:0)
+ streetWeather(scene,sky)
+ paint(scene,sky.rain?.78:0)
  if(stroll)placeBubble()
  for(let i=0;i<places.length;i++){
   let el=$('pin'+i)
@@ -8772,11 +9272,52 @@ function expandShop(n){
  stageView();save();render3d();sound('wish')
  morningMarket()
 }
+function limitedCart(s,d){
+ if(!d.modern)return ''
+ const o=seasonalOffer(g,s,d,indoorStand),f=flowers[o.id]
+ const special=isFestive(o.id),on=s[standChoice]===indoorStand
+ const other=s[standChoice]&&!on?salesChannels[s[standChoice]]:''
+ const nextId=festivalId+(d.season+(d.date===6?1:0))%4
+ const arrival=nextFeast(nextId)
+ const header=special?d.festivalName+' · 仅今天':seasons[d.season]+'季限定'+(!other&&arrival?' · '+(arrival===1?'明天':arrival+'天后')+festivalTitle(nextId):'')
+ const action=on?'取消备货':other?'改为店内':'店内备货'
+ return '<section class="insideLot'+(special?' feastLot':'')+(on?' reserved':'')+'">'+
+  '<button class="specPick" data-act="crate:show" aria-label="近看'+f.name+'">'+flowerTile({...f,id:o.id})+'</button>'+
+  '<div><small>'+header+(other?' · 已选'+other:'')+'</small><b>'+f.name+(on?'　✓ 已备':'')+'</b>'+
+  '<small>'+o.quantity+' 束共 '+yen(o.spend)+' · 售 '+yen(o.price)+'/束</small></div>'+
+  button('crate:indoor',action,on?'mini':'mini main')+'</section>'
+}
+function limitedSheet(s){
+ const d=today(g.day),o=seasonalOffer(g,s,d,indoorStand),f=flowers[o.id]
+ popup(f.name+' · '+(d.festivalName||seasons[d.season]+'季')+'限定','<div class="limitedLook">'+flowerTile({...f,id:o.id})+
+  '<div><h3>'+f.gift+'</h3><p>选店内备货，花市会送来 '+o.quantity+' 束，放在包装台的限定花桶里。顾客可以试闻和下单，也可点其他花作主推。</p></div></div>'+
+  pair('限定花进货',yen(o.spend))+pair('每束售价',yen(o.price))+
+  '<p>当天未售的花会报损。店内限定架和花摊只能选一处。'+(isFestive(o.id)?'节日过后，花市会恢复供应'+flowers[seasonalId+d.season].name+'。':'')+'</p>'+
+  '<div class="row">'+button('crate:return','返回花市')+button('crate:stock',s[standChoice]===indoorStand?'设为主推':'店内备货并主推','main')+'</div>',false)
+}
+function displayLimited(scene,s,id){
+ const count=rackQty(s,specialSlot),o=plan.items[4],pos=front(o,.205,-.645)
+ const m=model('limitedJar:'+id+':'+count,()=>{
+  material('plaster',()=>cyl(0,.145,0,.176,.195,.29,'#46665a',18))
+  cyl(0,.282,0,.197,.2,.018,'#d6ae68',18)
+  cyl(0,.281,0,.184,.184,.023,'#354944',18)
+  if(count>0)spray(id,0,.277,0,.205,.39,Math.min(9,2+count*2),186)
+  box(.198,.155,0,.02,.127,.191,'#fbf0d9')
+  box(.209,.155,0,.009,.061,.057,flowers[id].color)
+ })
+ scene.push([m,pos[0],1.009,pos[1]])
+}
 function mainFlower(s,m){
  const i=deskPlan.feature
- return m.lines[i]?i:wingCount(s)&&g.day%2===0?4+(Math.floor(g.day/2)-1)%wingCount(s):m.trend.pick
+ return m.lines[i]?i:m.stand?.mode===indoorStand?specialSlot:wingCount(s)&&g.day%2===0?4+(Math.floor(g.day/2)-1)%wingCount(s):m.trend.pick
 }
 function featureMessage(s,m){
+ if(mainFlower(s,m)===specialSlot){
+  const o=m.stand,job=commission(g.day,s.area,s.tier,0,o.id,guestFor(g.day,s))
+  $('leadOrder').textContent='限定首单 · '+requirement(job).join(' · ')
+  $('cartMargin').textContent='限定花在包装台取 · 未售当晚报损'
+  return
+ }
  const j=mainFlower(s,m),k=m.lines[j],free=k.have+s.buy[j]-(s.deal?k.dealQ:0)
  const ready=free>0&&customerCount(g,s,k)>0
  const wish=commission(g.day,s.area,s.tier,0,k.id,guestFor(g.day,s))
@@ -8792,7 +9333,7 @@ function buyFlowers(){
 }
 function morningMarket(){
  const s=deskPlan.stores[deskPlan.index],m=market(g,s),d=today(g.day)
- freshThumbnails(shelfIds(s))
+ freshThumbnails(shelfIds(s).concat(d.modern?[d.flower]:[]))
  const rows=m.lines.map((k,i)=>{
   const ordered=s.deal?k.dealQ:0
   const want=needed(s,k,i,1)
@@ -8801,7 +9342,7 @@ function morningMarket(){
    '<div class="crateQty">'+btn('m','少进')+'<input type="number" min="0" max="120" required step="1" inputmode="numeric" aria-label="'+k.name+'进货量" id="crate'+i+'" value="'+s.buy[i]+'">'+btn('p','多进')+'<small>建议进 '+want+' 束</small></div><b id="subtotal'+i+'"></b></div>'
  }).join('')
  popup('花市进货','<section id="morning">'+counterSteps(0)+'<div class="marketSky">'+weatherIcon(d.sky)+'<div><strong>第 '+g.day+' 天 · '+areas[s.area].name+'　'+d.w+' '+d.degrees+'℃</strong><small>'+(d.festivalName?d.festivalName+' · ':'')+'热销 '+m.lines[m.trend.pick].name+' · '+footText(m.foot)+'</small></div></div>'+
-  shopProgress(s,true)+'<div class="crateHead"><b>点花选今日主推</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div><div id="leadOrder"></div>'+
+  dayRibbon(d)+shopProgress(s,true)+limitedCart(s,d)+'<div class="crateHead"><b>点花选今日主推</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div><div id="leadOrder"></div>'+
   '<div class="morningLots">'+rows+'</div><div id="cartMargin"></div><div class="marketMoney"><span id="crateCost"></span><b id="crateTotal"></b></div><small id="crateHint" role="status"></small>'+
   '<div class="marketActions">'+button('crate:more','定价与经营计划')+button('crate:buy','确认进货','main')+'</div></section>')
  priceCart()
@@ -8831,8 +9372,20 @@ function priceCart(){
  return !problem
 }
 function changeCart(op){
+ if(deskPlan&&!shift&&!choose&&(op==="return"||op==="stock")){
+  if(op==="stock"){deskPlan.stores[deskPlan.index][standChoice]=indoorStand;deskPlan.feature=specialSlot;sound("place")}
+  return morningMarket()
+ }
  if(shift||choose||!deskPlan||!$('morning'))return
  const s=deskPlan.stores[deskPlan.index]
+ if(op==='indoor'||op==='show'){
+  if(s.buy.some((_,i)=>!$('crate'+i).checkValidity()))return note('请先改好常规花的进货量')
+  priceCart()
+  if(op==='show')return limitedSheet(s)
+  const on=s[standChoice]===indoorStand
+  s[standChoice]=on?0:indoorStand;deskPlan.feature=on?undefined:specialSlot
+  sound(on?'leaf':'place');return morningMarket()
+ }
  if(op==='buy'){if(priceCart())commitPlan('start');return}
  if(op==='more'){
   if(s.buy.some((_,i)=>!$('crate'+i).checkValidity()))return
@@ -8890,7 +9443,7 @@ function bizAction(key){
  if(['start','staff','save'].includes(key))return planSave(key)
  if(['try0','try1','try2','rewind'].includes(key))return useTrial(key)
  if(key==='balance')return fitBudget()
- if(/^stand[0-3]$/.test(key)&&today(g.day).modern){s[standChoice]=Number(key.slice(-1));return planRender(true)}
+ if(/^stand[0-4]$/.test(key)&&today(g.day).modern){s[standChoice]=Number(key.slice(-1));return planRender(true)}
  if(key==='stock'||key==='strategy'||key==='season'){
   deskPlan.tab=key
   planTab()
@@ -8989,38 +9542,46 @@ function forecastStrip(s){
  const d=today(g.day),list=Array.from({length:5},(_,i)=>today(g.day+i))
  const still=7-d.date,weather=retailWeather(d,s.area)
  const days=list.map((k,i)=>'<div class="'+(i===0?'currentDay':'')+'"><span>'+(i===0?'今天':i===1?'明天':seasons[k.season]+' · 周'+k.week)+'</span>'+weatherIcon(k.sky)+'<b>'+k.w+' '+k.degrees+'°</b><small>'+(k.festivalName||(i&&k.date===0?flowers[k.flower].name+'上市':footText(retailWeather(k,s.area)).slice(5)))+'</small></div>').join('')
- return '<section class="climateBand time'+d.season+'"><div class="weatherLead"><b>'+seasonLabel(d)+(d.festivalName?' · '+d.festivalName:'')+'</b><h3>'+flowers[d.flower].name+' <span>'+(still===1?'最后一天':'花季还剩 '+still+' 天')+'</span></h3><div>'+footText(weather)+' · '+weatherAdvice[d.sky]+'</div></div><div class="skyDays">'+days+'</div></section>'
+ return '<section class="climateBand time'+d.season+'"><div class="weatherLead"><b>'+seasonLabel(d)+(d.festivalName?' · '+d.festivalName:'')+'</b><h3>'+flowers[d.flower].name+' <span>'+(isFestive(d.flower)?'仅限今天':still===1?'最后一天':'花季还剩 '+still+' 天')+'</span></h3><div>'+footText(weather)+' · '+weatherAdvice[d.sky]+'</div></div><div class="skyDays">'+days+'</div></section>'
 }
 function seasonalCounter(s){
  const d=today(g.day),choice=s[standChoice]||0
  if(!d.modern)return ''
- const cards=[1,2,3].map(mode=>{
+ const cards=[indoorStand,1,2,3].map(mode=>{
   const o=seasonalOffer(g,s,d,mode),row=sellSeasonal(g,s,o,1)
   const out=o.spend+o.fees,profit=row.rev-out,net=r=>yen(sellSeasonal(g,s,o,r).rev-out)
   const selected=choice===mode
   return '<button type="button" data-act="biz:stand'+mode+'" aria-pressed="'+selected+'">'+
-    '<span class="standName">'+salesChannels[mode]+'<i>'+(selected?'✓ 已选':['','小批量','大客流','按单备货'][mode])+'</i></span>'+
+    '<span class="standName">'+salesChannels[mode]+'<i>'+(selected?'✓ 已选':['','小批量','大客流','按单备货','可亲手扎花'][mode])+'</i></span>'+
     '<span class="standNet"><small>'+(mode===3?'锁定净利':'预计净利')+'</small> '+delta(profit)+'</span>'+
     '<span>进 '+o.quantity+' 束 · '+(mode===3?'已订':'预计售')+' '+row.n+' 束 · 单价 '+yen(o.price)+'</span>'+
-    '<span>花款成本 '+yen(o.spend)+' ＋ '+(mode===3?'配送':'摊费')+' '+yen(o.fees)+'</span>'+
-    '<small>'+(mode===3?'预订全售，无滞销损失':'客流浮动下 '+net(.7)+' 至 '+net(1.3))+'</small></button>'
+    '<span>花款成本 '+yen(o.spend)+' ＋ '+(mode===3?'配送':mode===indoorStand?'上架费':'摊费')+' '+yen(o.fees)+'</span>'+
+    '<small>'+(mode===indoorStand?'包装台取花 · 未售当晚报损':mode===3?'预订全售，无滞销损失':'客流浮动下 '+net(.7)+' 至 '+net(1.3))+'</small></button>'
  }).join('')
- return '<div class="seasonCounter">'+forecastStrip(s)+'<div class="flowerOptions"><b>今天怎么卖'+flowers[d.flower].name+'？</b>'+button('biz:stand0',choice?'取消花摊':'今日不开摊','mini',!choice)+'</div>'+
+ return '<div class="seasonCounter">'+forecastStrip(s)+'<div class="flowerOptions"><b>今天怎么卖'+flowers[d.flower].name+'？</b>'+button('biz:stand0',choice?'取消花摊':'今日不备货','mini',!choice)+'</div>'+
   '<div class="standCards">'+cards+'</div><div class="standNote">每店每天可选一种，开门时自动备货，预算和净利已计入花款及服务费。未售限定花当晚报损，冷藏无效。</div></div>'
+}
+function feastCards(d){
+ const cards=[36,37,38,39].map(id=>{
+  const away=nextFeast(id),f=flowers[id]
+  return button('seasonSample:'+id,flowerTile({...f,id})+'<span><small>'+festivalTitle(id)+' · '+(away?away+'天后':'仅今天')+'</small><b>'+f.name+'</b></span>',away?'':'inBloom')
+ }).join('')
+ return '<h3>节日花市 · 每次只开一天</h3><div class="feastCards">'+cards+'</div>'
 }
 function openCalendar(){
  const s=preview(),d=today(g.day)
  if(!d.modern)return note('本次营业按原计划结算，明天启用四季花历')
+ freshThumbnails([23,24,25,26,36,37,38,39])
  const list=seasons.map((name,i)=>{
   const id=seasonalId+i,f=flowers[id]
-  return button('seasonSample:'+id,'<i style="background:'+f.color+'"></i><small>'+name+'季</small><b>'+f.name+'</b>',i===d.season?'inBloom':'')
+  return button('seasonSample:'+id,flowerTile({...f,id})+'<small>'+name+'季</small><b>'+f.name+'</b>',i===d.season?'inBloom':'')
  }).join('')
  const available=market(g,s).lines.filter(k=>k.inSeason).map(k=>k.name)
-  popup('四季花历','<div class="seasonAlmanac">'+forecastStrip(s)+'<h3>限定花材 · 点花名近看</h3><div class="yearList">'+list+'</div>'+
-  '<p>每季 7 天，28 天轮回。第 '+(g.day+7-d.date)+' 天换季，'+flowers[seasonalId+(d.season+1)%4].name+'上市。限定花可用来摆摊、接同城预订、自由插花。营业后第二位橱窗客人会想要它。</p>'+
+  popup('四季花历','<div class="seasonAlmanac">'+forecastStrip(s)+dayRibbon(d)+feastCards(d)+'<h3>四季花材 · 点花名近看</h3><div class="yearList">'+list+'</div>'+
+  '<p>每季 7 天，28 天轮回。第 '+(g.day+7-d.date)+' 天换季，'+flowers[seasonalId+(d.season+1)%4].name+'上市。节日当天花市换成节日款。选「店内备货」可亲自接单，包装台取花。自由插花可同时使用当季花和当日节日花。</p>'+
   (available.length?'<p><b>本店应季</b>　'+available.join('、')+'。常规花材应季时进价降低 11%，需求提高 13%。</p>':'')+
   (choose?'':pair(areas[s.area].name+' · 今日安排',salesChannels[s[standChoice]||0]))+
-  '<div class="row">'+button('seasonSample:'+d.flower,'近看'+flowers[d.flower].name)+(choose||shift?button('seasonArt','自由插花','main'):button('seasonPlan','去经营花摊','main'))+'</div></div>')
+  '<div class="row">'+button('seasonSample:'+d.flower,'近看'+flowers[d.flower].name)+(choose||shift?button('seasonArt','自由插花','main'):button('seasonPlan','选限定花','main'))+'</div></div>')
 }
 function climateReceipt(rec,s,memo){
  const d=today(rec.day),row=s.detail[4],impact=memo?.impact
@@ -9160,7 +9721,7 @@ function recap(rec){
  if(loss.bad)text.push(loss.name+'报损 '+loss.bad+' 束，'+(loss.stand?'限定花不能过夜，下次可改小摊或按单预订。':'先消化库存再进货。'))
  if(gap.missed&&!rec.service?.unfilled)text.push(gap.name+'少卖 '+gap.missed+' 束，可考虑增加备货或提价。')
  if(!text.length)text.push(rec.profit<0?'收入没有覆盖成本，看看费用能否降低，或试试调整售价。':best.rev?best.name+'贡献花款 '+yen(best.rev)+'，是当天收入最高的品种。':'当天没有花架销售，检查备货和售价。')
- const nextTip=next.modern?seasonLabel(next)+' · '+next.w+' '+next.degrees+'℃　'+(next.date===0?'换季上新 · '+flowers[next.flower].name:next.festivalName?next.festivalName+' · 提前留足花材':weatherAdvice[next.sky]):next.w+' · 周'+next.week
+ const nextTip=next.modern?seasonLabel(next)+' · '+next.w+' '+next.degrees+'℃　'+(next.date===0?'换季上新 · '+flowers[next.flower].name:next.festivalName?next.festivalName+' · '+flowers[next.flower].name+'仅售一天':weatherAdvice[next.sky]):next.w+' · 周'+next.week
  return '<div class="daySummary"><b>经营复盘</b><small>'+text.join('')+'</small><small>次日预报　'+nextTip+'</small></div>'
 }
 function compareSites(level=tier){
@@ -9279,8 +9840,8 @@ document.addEventListener('click',e=>{
  case 'tab':return dashboard(no,ledgerDay)
  case 'history':return dashboard(ledgerTab,i)
  case 'reset':return popup('重新开始？','只清除 3D 版的这一局进度，旧版存档保留。<div class="row">'+button('close','取消')+button('fresh','确认重开','red')+'</div>')
- case 'fresh':{const muted=g.mute;m.close();gallery={sales:[],replies:{}};craftBook={};proposal=null;closeup=-1;g=fresh();receiptLog=[];heldCash=null;saveTill();trendStart=1;climateStart=1;if(muted)g.mute=true;tier=slot=active=0;shift=null;choose=true;save();stageView();return}
- case 'near':return viewDetail(closeup<0?(order()?.i??0):-1)
+ case 'fresh':{const muted=g.mute;m.close();gallery={sales:[],replies:{}};craftBook={};proposal=null;closeup=-1;g=fresh();receiptLog=[];heldCash=null;saveTill();trendStart=1;climateStart=1;feastStart=1;windowSky=null;nowShowing="";if(muted)g.mute=true;tier=slot=active=0;shift=null;choose=true;save();stageView();return}
+ case 'near':if(closeup<0&&order()?.i===specialSlot)return showSpecimen(order().id);return viewDetail(closeup<0?(order()?.i??0):-1)
  case 'prev':return viewDetail((closeup+preview().stock.length-1)%preview().stock.length)
  case 'next':return viewDetail((closeup+1)%preview().stock.length)
  case 'home':return viewDetail(-1)
