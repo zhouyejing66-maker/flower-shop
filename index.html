@@ -1155,6 +1155,204 @@ dialog .tillActions .main{flex:1.55}
  .drawer .countBox{grid-row:3;grid-column:2;padding:0;border:0}
  .drawer .tillActions{grid-column:1/-1}
 }
+
+/* 花市与花廊 */
+#modal:has(#morning){padding:18px 21px;max-height:96dvh;width:min(580px,96vw)}
+#morning .marketSky{border-radius:14px 14px 0 0}
+.gardenRank,.annexLine,.paceTabs,.stemActions,.workRoute>.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gardenRank{padding:10px 14px;background:#244b3e;color:#fff6dd;border-radius:0 0 14px 14px;font-size:14px}
+.gardenRank small,.gardenPlan small{display:block;font-size:13px;line-height:1.6}
+.gardenRank small{color:#dae8d7}
+.gardenRank button{box-shadow:none;color:#fce8bc;background:transparent;border-color:#f4e4bb80;border-radius:9px;padding:8px 17px}
+.gardenRank button.main,.gardenRank button:hover:enabled{color:#523615;background:#ffda94}
+.closeReport .gardenRank{border-radius:12px;margin:10px 0;color:#2b503f;background:#e4ebd9}
+.closeReport .gardenRank small{color:#4d624d}
+.annexLine{padding:11px 8px;border-bottom:1px solid #dfdccb;font-size:15px}
+.annexLine.current{background:#e2edda;border-radius:12px}
+.annexLine .bloom{height:60px;width:54px}
+.annexLine>div{flex:1}
+.annexLine>b{font-size:13px}
+.gardenPlan .row button{padding:11px 6px}
+#morning .crateHead{margin:11px 0 7px}
+#leadOrder{font-size:13px;color:#76532e;background:#f8ecd5;padding:6px 9px;border-radius:8px}
+.morningLots{max-height:min(45dvh,355px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#morning .crateLine{padding:6px 0;grid-template-columns:56px 1fr 135px 59px;gap:7px}
+.heroFlower{padding:0;box-shadow:none;background:#f5f0e3;border:1px solid transparent;display:grid;place-items:center;border-radius:10px;position:relative}
+.heroFlower[aria-pressed=true]{border-color:#396e53;background:#e4efd9}
+.heroFlower[aria-pressed=true]:after{content:'✓';font-size:12px;position:absolute;bottom:-2px;right:-2px;border-radius:50%;background:#285a40;color:white;line-height:18px;width:18px}
+#cartMargin{margin:8px 0 0;font-size:13px;color:#45674b;text-align:right}
+.marketMoney{margin:3px 0 5px}
+.paceTabs,.stemActions{margin:8px 0 2px}
+.paceTabs button,.stemActions button{flex:1;box-shadow:none;font-size:14px;min-height:40px;padding:7px}
+.paceTabs{border-radius:12px;background:#e8e4d9;padding:4px;gap:4px;margin-bottom:10px}
+.paceTabs button{border:0;border-radius:9px;font-size:13px}
+.paceTabs button:not(.main){background:transparent}
+#bottom .receiving:has(.manyLots){width:min(760px,95vw)}
+.batchRow.manyLots button{padding:5px 3px;display:grid;justify-items:center;gap:1px;text-align:center}
+#bottom .workRoute{min-width:min(400px,92vw)}
+.workRoute .counterSteps{margin:2px 0 8px}
+.thankLine{padding:10px 12px;background:#e7eddf;color:#2d543f;border-radius:10px;font-size:14px}
+.doorTag{position:absolute;top:33%;left:50%;color:#f3deb3;background:#29483c;border:4px solid #a88455;border-radius:6px;outline:1px solid #dbc096;outline-offset:-7px;box-shadow:0 5px 15px #33261840;transform-origin:center -30px;text-align:center;padding:10px 22px;animation:doorTurn 1.8s both;pointer-events:none}
+.doorTag b{display:block;color:#fff3d5;letter-spacing:5px;font:600 20px/1.5 'SimSun',serif}
+.doorTag small{font:11px Georgia,serif;color:#efd69c}
+.doorTag:before{content:'';position:absolute;width:42px;height:42px;left:50%;top:-26px;border-left:2px solid #92734c;border-top:2px solid #92734c;transform:translateX(-50%) rotate(45deg);clip-path:polygon(0 0,85% 0,0 85%)}
+@keyframes doorTurn{0%{opacity:0;transform:translateX(-50%) rotateY(90deg)}23%{opacity:1;transform:translateX(-50%) rotate(7deg)}52%{transform:translateX(-50%) rotate(-4deg)}75%{opacity:1;transform:translateX(-50%) rotate(2deg)}100%{opacity:0;transform:translate(-50%,-22px)}}
+#labels .shelfPin.hot{background:#ffdf9f;border-color:#c19d67;color:#4c3118;z-index:2}
+#labels button.hot{z-index:2}
+@media(max-width:650px),(max-height:540px){
+ #modal:has(#morning),#modal:has(.gardenPlan){padding:12px 13px}
+ #modal:has(#morning)>.between{margin-bottom:6px}
+ #modal:has(#morning) h2{font-size:20px}
+ #morning .marketSky{padding:8px 10px}
+ .gardenRank{font-size:13px;padding:7px 10px;gap:4px}
+ .gardenRank button{padding:8px 12px}
+ .gardenRank small,.gardenPlan small{font-size:12px}
+ #leadOrder{font-size:12px}
+ #morning .crateLine{grid-template-columns:39px minmax(0,1fr) 110px 43px;gap:4px;padding:6px 0}
+ .crateLine .bloom{display:block}
+ #morning .crateLine>b{font-size:13px}
+ #morning .crateDesc span{font-size:11px;letter-spacing:-.3px}
+ #morning .crateDesc b{font-size:14px}
+ .morningLots{max-height:clamp(154px,100dvh - 455px,322px)}
+ #cartMargin{font-size:11px}
+ .marketActions{margin-top:8px}
+ .annexLine{padding:9px 4px;font-size:14px}
+ .annexLine .bloom{width:38px}
+ .annexLine>b{font-size:12px}
+ .stemActions button{padding:7px 4px;font-size:13px}
+ #bottom .workRoute .actions{flex-direction:row;display:flex;align-items:center}
+ #bottom .workRoute .actions button{flex:none;min-width:95px}
+ #bottom .workRoute .goal{flex:1;min-width:0;text-align:left}
+ .workRoute .goal b{font-size:13px}
+ .workRoute .goal small{font-size:11px}
+ #bottom .receiving .manyLots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ #bottom .manyLots button{display:flex;align-items:center;justify-content:center;gap:2px;min-height:42px;font-size:11px}
+ .manyLots .bloom{width:23px;flex:none}
+ .manyLots small{font-size:10px}
+ #labels .shelfPin{font-size:10px;line-height:1.2}
+}
+@media(max-width:365px){
+ #morning .crateLine{grid-template-columns:36px minmax(0,1fr) 98px}
+ #morning .crateLine>b{display:none}
+ #morning .crateHead button{font-size:11px;padding:6px}
+ #morning .crateHead b{font-size:13px}
+ #morning .crateDesc span{font-size:10px}
+ .manyLots .bloom{display:none}
+ #bottom .workRoute .actions button{font-size:12px;padding:8px 7px;min-width:82px}
+ .marketMoney{flex-wrap:wrap}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #bottom .receiving:has(.manyLots){width:min(670px,93vw);grid-template-columns:1fr;gap:0}
+ #bottom .receiving .manyLots{display:flex;margin:0}
+ #bottom .manyLots button{min-width:0;flex:1}
+ .stemActions{margin:4px 0 0}
+ .stemActions button{min-height:33px;padding:3px}
+ #bottom .workRoute .counterSteps{display:none}
+ .paceTabs button{min-height:30px;padding:4px 0}
+ .paceTabs{margin:0 0 4px}
+ .morningLots{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){.doorTag{animation:none;display:none}}
+
+img.bloom{object-fit:cover;border-radius:9px}
+.heroFlower img.bloom{width:100%;height:auto;aspect-ratio:1}
+.heroFlower[aria-pressed=true]{box-shadow:0 0 0 2px #3d714c}
+.heroFlower[aria-pressed=true]:after{right:-1px;bottom:-1px}
+#morning .crateLine{padding-inline:3px}
+#labels .stocked{animation:unpack .58s ease-out}
+@keyframes unpack{0%{opacity:0}70%{background:#effacd;color:#265139}}
+@media(min-width:900px){
+ #bottom .receiving .batchRow.manyLots button{padding:6px}
+ .batchRow.manyLots img.bloom{width:44px;height:44px}
+ .batchRow img.bloom{margin:2px 5px 2px 0}
+}
+@media(max-width:700px){
+ #labels button:not(.shelfPin,.hot){font-size:10px;padding:3px}
+ #labels .shelfPin:not(.hot,.emptyRack){opacity:.68}
+ #labels .shelfPin.hot{font-size:11px}
+ .batchRow img.bloom{width:29px;height:29px}
+ #bottom .receiving .manyLots img.bloom{width:24px;height:26px;border-radius:6px}
+}
+@media(max-width:365px){
+ #bottom .receiving .manyLots img.bloom{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #bottom .receiving .manyLots img.bloom{display:none}
+}
+@media(max-width:850px),(max-height:510px){
+ #overlay:has(.workRoute) #tools button:not([data-act="openArt"],[data-act="near"],[data-act="finish"],[data-act="fold"],[data-act="follow"]){display:none}
+ #overlay:has(.workRoute) #tools.expanded button{display:block}
+ #overlay:has(.workRoute) #tools button[data-act="fold"]{background:#e8e8d9}
+}
+@media(min-width:851px) and (min-height:511px){#tools button[data-act="fold"]{display:none}}
+@media(min-width:701px),(orientation:landscape){#tools button[data-act="follow"]{display:none}}
+button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-select:none}
+.workPanel .brief small{line-height:1.55}
+
+#modal:has(.silkDesk){width:min(442px,94vw);padding:18px;max-height:94dvh}
+#modal:has(.silkDesk)>.between{margin-bottom:10px}
+.silkDesk{display:grid;gap:12px;justify-items:stretch}
+.silkDesk button{min-height:44px}
+.silkDesk .silkPull{position:relative;isolation:isolate;display:block;overflow:hidden;touch-action:none;cursor:grab;border:none;padding:0;width:min(100%,56dvh);aspect-ratio:1;justify-self:center;box-shadow:inset 0 0 0 1px #a5855230;border-radius:18px;background:#ece7db;transform:none;transition:none;-webkit-tap-highlight-color:transparent}
+.silkDesk .silkPull:active{cursor:grabbing}
+.silkDesk .silkPull:focus-visible{outline:3px solid #c18d49;outline-offset:2px}
+.silkPull canvas,.silkPull svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.silkPull svg{filter:drop-shadow(0 2px 2px #381d124a)}
+.silkPanel{display:grid;gap:9px;align-content:center;text-align:center}
+.silkPanel>b{font-size:15px}
+.silkPanel small{line-height:1.6;display:block;font-weight:400}
+.silkDesk .silkGuide{height:48px;touch-action:none;cursor:ew-resize;background:#f1ebdb;display:block;position:relative;width:100%;padding:0;border:1px solid #cbbd9e77;box-shadow:none;border-radius:30px;transform:none;overflow:hidden;transition:none;font-size:14px}
+.silkGuide span{position:absolute;top:0;bottom:0;left:0;display:grid;place-items:center;width:100%;pointer-events:none;color:#3d5346}
+.silkGuide span+span{color:#fffdeb;background:var(--silk);clip-path:inset(0 calc(100% - var(--t)) 0 0)}
+.silkGuide i{position:absolute;left:var(--t);top:4px;bottom:4px;width:38px;margin-left:-19px;display:grid;place-items:center;pointer-events:none;color:var(--silk);background:#fffcf2;box-shadow:1px 1px 6px #41332144;border-radius:100%;font:700 21px Georgia}
+.silkGuide.silkMoving span{color:transparent}
+.silkGuide.silkMoving span:first-child{background:repeating-linear-gradient(90deg,transparent 0 13px,#c6bca3 13px 14px) center / 100% 8px no-repeat}
+.silkDone .silkGuide span+span{clip-path:none}
+.silkDone .silkGuide i{display:none}
+.silkPanel .silkQuick{background:transparent;border:0;box-shadow:none;color:#6b6554;padding:5px 9px;font-size:13px;justify-self:center;text-decoration:underline;text-underline-offset:4px}
+.silkDone .silkQuick{visibility:hidden}
+@media(max-width:420px),(max-height:650px){
+ #modal:has(.silkDesk){padding:12px}
+ .silkDesk,.silkPanel{gap:6px}
+ .silkDesk .silkPull{width:min(100%,51dvh)}
+ .silkPanel small{font-size:12px}
+}
+@media(max-height:530px) and (min-width:500px){
+ #modal:has(.silkDesk){width:min(720px,95vw);padding:12px 16px}
+ .silkDesk{grid-template-columns:1fr 1fr;gap:14px}
+ .silkDesk .silkPull{width:min(100%,66dvh)}
+}
+
+/* 醒花台。操作中的临时花枝不占库存，整批完成后再将保鲜期写入。 */
+#modal:has(.stemCare){width:min(478px,96vw);max-height:96dvh;padding:17px}
+#modal:has(.stemCare)>.between{margin-bottom:9px}
+.stemCareMat{display:block;cursor:pointer;position:relative;overflow:hidden;width:100%;aspect-ratio:420/340;border-radius:16px;touch-action:none;isolation:isolate;background:#dfdbc7}
+.stemCareMat>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stemCareMat:before{content:"";z-index:1;position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 55px #42280724}
+.stemCareSteps{display:flex;gap:6px;margin:12px 0}
+.stemCareSteps span{font-size:13px;color:#726c5b;background:#ede8db;flex:1;text-align:center;line-height:31px;border-radius:18px;font-weight:600}
+.stemCareSteps span[aria-current]{background:#295944;color:#fffdf4}
+.stemCareSteps span.done{background:#e2eddd;color:#39633e}
+.stemCareAside{display:flex;flex-direction:column;justify-content:center}
+.stemCareAside b{font-size:16px}
+.stemCareAside small{font-size:13px;line-height:1.6;color:#61735e;margin-top:4px}
+.stemCareAside button{min-height:45px;padding:7px}
+.stemCareAside .row .stemCareNext{flex:1.6}
+.stemCare .careTool{opacity:0;transition:opacity .22s ease}
+.stemCare[data-step="0"] .carePluck,.stemCare[data-step="1"] .careShears,.stemCare[data-step="2"] .carePour{opacity:1}
+.stemCare .careGlass{transform:translateY(165px);transition:transform .38s ease-out}
+.stemCare[data-step="2"] .careGlass,.stemCare[data-step="3"] .careGlass{transform:none}
+.stemCare .carePool{transform:translateY(100px)}
+.stemCare[data-step="3"] .carePool{transform:none;transition:transform .68s ease-out}
+.stemCare .careTarget{animation:carePulse 1.45s infinite;transform-box:fill-box;transform-origin:center;fill:none;stroke:#fffef5;stroke-width:2}
+@keyframes carePulse{0%{opacity:1;transform:scale(.68)}100%{opacity:0;transform:scale(1.55)}}
+@media(prefers-reduced-motion: reduce){.stemCare .careTarget{animation:none}}
+@media(max-height:540px) and (min-width:550px){
+ #modal:has(.stemCare){width:min(728px,96vw);padding:12px}
+ .stemCare{display:grid;grid-template-columns:min(47vw,86dvh) 1fr;gap:14px}
+ .stemCareAside .row{flex-wrap:wrap}
+}
+@media(max-width:360px){#modal:has(.stemCare){padding:12px}.stemCareAside b{font-size:14px}}
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -1213,6 +1411,35 @@ function sellSeasonal(game,s,offer,rate){
 const dailyNotes=new WeakMap()
 // 老门店沿用原来的四种花。进货、陈列、订单、复盘始终使用同一组货架顺序。
 function stockIds(area,tier){return areas[area].mix?.[tier]||tiers[tier].ids}
+// 本店花架的数量由真实库存决定。前四个货位、两个工作台以及原有布局编号保持不变。
+const bayWidth=2.84
+const wingCount=s=>s.stock.length-4
+const rackPlace=i=>i<4?i:i+2
+const rackSlot=p=>p<4?p:p>=6?p-2:-1
+const extensionCost=s=>[560,980,1680][s.tier]*[1,2,3][wingCount(s)]
+const bayRent=s=>[12,24,46][s.tier]
+const buildingDays=[1,3,6]
+const wingNames=['街角花铺','晨光花廊','林间花房','四季花庭']
+const nextBloom=s=>27+3*s.tier+wingCount(s)
+const shelfIds=s=>stockIds(s.area,s.tier).concat(Array.from({length:wingCount(s)},(_,j)=>27+3*s.tier+j))
+const isLimited=id=>id>=seasonalId&&id<27
+const reportFlower=(r,i,day)=>i<4?stockIds(r.area,r.tier)[i]:i===4?today(day).flower:27+3*r.tier+i-5
+const nurseryKey='fleur3d.atelier.v1.care'
+let tended=null
+function isTended(game,s,i){
+ return !!tended&&tended.seed===game.seed&&tended.day===game.day&&tended.area===s.area&&!!(tended.mask&(1<<i))
+}
+function finishCare(i){
+ if(!inCrate(i)||selectedBatch!==i||!shop().buy[i])return
+ if(!tended||tended.day!==g.day||tended.seed!==g.seed||tended.area!==shop().area)
+  tended={seed:g.seed,day:g.day,area:shop().area,mask:0}
+ tended.mask|=1<<i
+ try{localStorage.setItem(nurseryKey,JSON.stringify(tended))}catch{saved=false}
+ const k=market(g,shop()).lines[i]
+ sound('leaf');hud();note(k.name+' 已醒花 · 可保鲜 '+(k.life+(shop().cool?1:0))+' 天')
+ putBatchAt(i)
+}
+
 function siteReady(game,id){return !!areas[id]&&game.day>=(areas[id].day||1)}
 function storeRange(area,tier){
  const prices=stockIds(area,tier).map(i=>flowers[i].price)
@@ -1322,7 +1549,7 @@ function flowerTurnover(s,k,i,demand,orders=[]){
 }
 // 校准各商圈的日均零售量，旧营业记录仍用原客流。
 const seasonBase=[[37,17,4],[43,15,4],[33,29,10],[42,37,14],[42,29,16],[53,29,19],[33,28,11],[43,22,7],[51,29,21],[47,32,13]]
-const regularSeason=[[0,3,4,7,12,13,17,19],[2,5,8,11,20,22],[1,6,9,14,15,19,21],[1,4,5,10,16,18]]
+const regularSeason=[[27,29,32,0,3,4,7,12,13,17,19],[28,30,34,2,5,8,11,20,22],[31,35,1,6,9,14,15,19,21],[33,1,4,5,10,16,18]]
 const Game=(()=>{
 // 价格单位为游戏元，库存单位为束。每批鲜花保留自己的进价和剩余花期。
 const areas=[
@@ -1364,7 +1591,16 @@ const flowers=[
  ['樱花枝',29,62,1,'#ffced9','#b75476','春日来信'],
  ['荷花',38,79,1,'#f499b7','#e8aa34','一池清夏'],
  ['金桂',25,55,1,'#ffbe2c','#af6319','月下桂香'],
- ['红山茶',34,72,1,'#c62337','#f6b642','雪里相逢']
+ ['红山茶',34,72,1,'#c62337','#f6b642','雪里相逢'],
+  ['矢车菊',10,23,3,'#5177da','#302d7d','田野里的信'],
+  ['百日菊',14,32,3,'#f4674d','#ffcf44','长久的陪伴'],
+  ['白水仙',21,48,3,'#fffef3','#ffad22','晨光初醒'],
+  ['蓝盆花',35,79,3,'#a89ade','#684c99','蓝雾花园'],
+  ['银莲花',46,105,2,'#d42a46','#282036','热烈心意'],
+  ['铃兰',65,148,2,'#fafdf2','#94ae54','林间小铃'],
+  ['鹤顶兰',116,209,4,'#b57141','#91163b','琥珀余晖'],
+  ['睡莲',157,279,2,'#9c78ea','#fbc439','湖光入梦'],
+  ['嘉兰',216,389,3,'#f0382e','#ffca29','绽放如焰']
 ].map(([name,cost,price,life,color,core,gift])=>({name,cost,price,life,color,core,gift}))
 const tiers=[
  {name:'大众花铺',ids:[0,1,2,3],fit:4800,wage:160,color:'#35594e',awning:'#b56050',line:'日常小束 · 薄利多销'},
@@ -1383,7 +1619,7 @@ function today(day,seed=g.seed){
 function initial(seed=1){return {day:1,brand:'花间',cash:32000,shops:[],records:[],profit:0,seed,won:false}}
 function create(area,tier){return {area,tier,stock:[[],[],[],[]],prices:stockIds(area,tier).map(i=>flowers[i].price),buy:[0,0,0,0],rep:70,cool:false,deal:false,ad:false,days:0,total:0,last:null}}
 const setup=s=>areas[s.area].entry+tiers[s.tier].fit
-const fixed=s=>areas[s.area].rent+tiers[s.tier].wage+(s.cool?38:0)
+const fixed=s=>areas[s.area].rent+tiers[s.tier].wage+(s.cool?38:0)+wingCount(s)*bayRent(s)
 const qty=b=>b.reduce((a,k)=>a+k.q,0)
 function market(g,s){
  const a=areas[s.area],d=today(g.day,g.seed),{rain,weekend,festivalName,modern}=d
@@ -1394,14 +1630,14 @@ function market(g,s){
  const base=(modern?seasonBase[s.area]:a.flow)[s.tier]*factor*(.4+s.rep/116.67)*(s.ad?1+trend.ad/100:1)*(1+returnRate(streak)/100)
  const idx=trend.pick
  const offer=Math.floor(roll(g.seed,g.day,s.area,19)*4)
- const lines=stockIds(s.area,s.tier).map((id,i)=>{
+ const lines=shelfIds(s).map((id,i)=>{
   const f=flowers[id],short=roll(g.seed,g.day,id,204)<(modern?.125:.16)
   const inSeason=modern&&regularSeason[d.season].includes(id)
   const supplier=modern?[1,1,.98,1.04,1.07,1.06][d.sky]*(inSeason?.89:1)*[1,1.035,1.042][s.tier]:1
   const cost=Math.round(f.cost*(short?.8:1)*(.86+roll(g.seed,g.day,id,5)*.28)*(festivalName?1.22:1)*supplier)
-  const demand=Math.max(0,Math.round(base*[.32,.28,.23,.17][i]*(inSeason?1.13:1)*(idx===i?1+trend.lift/100:.93)*saleResponse(trend,s.prices[i]/f.price)))
+  const demand=Math.max(i>=4&&s.prices[i]<=f.price*1.15?1:0,Math.round(base*[.32,.28,.23,.17,.134,.116,.102][i]*(inSeason?1.13:1)*(idx===i?1+trend.lift/100:.93)*saleResponse(trend,s.prices[i]/f.price)))
   const dealQ=[6,4,2][s.tier]+(festivalName?2:0)
-  return {...f,id,cost,short,inSeason,life:short?1:Math.max(1,f.life-(d.sky===5?1:0)),demand,have:qty(s.stock[i]),expired:qty(s.stock[i].filter(b=>b.life===1)),hot:idx===i,dealQ:offer===i?dealQ:0,dealP:Math.round(f.price*(modern?.81:.78))}
+  return {...f,id,cost,short,inSeason,life:(short?1:Math.max(1,f.life-(d.sky===5?1:0)))+(isTended(g,s,i)?1:0),demand,have:qty(s.stock[i]),expired:qty(s.stock[i].filter(b=>b.life===1)),hot:idx===i,dealQ:offer===i?dealQ:0,dealP:Math.round(f.price*(modern?.81:.78))}
  })
  const order=lines[offer]
  const spend=lines.reduce((v,k,i)=>v+s.buy[i]*k.cost,0)
@@ -1445,9 +1681,11 @@ function settle(g,s){
  const points=scoreShop(s,sold,miss,waste,art)
  if(m.stand){
   const {n,bad,rev,cogs:used,loss:lost}=sellSeasonal(g,s,m.stand,null)
-  detail.push({n,bad,rev,remain:0,missed:0})
+  detail.splice(4,0,{n,bad,rev,remain:0,missed:0})
   sold+=n;waste+=bad;revenue+=rev;cogs+=used;loss+=lost
  }
+ // 原报表第 5 列始终留给季节花摊，后面依次为扩建的新架。
+ if(!m.stand&&wingCount(s))detail.splice(4,0,null)
  const reputation=oldRule?Math.min(100,Math.max(30,s.rep+(sold&&miss<=Math.max(1,sold*.15)?2:miss>sold*.35?-3:0)+(s.deal?1:0)-(waste>sold*.4?1:0))):points.score
  sold+=art.count;revenue+=art.revenue;cogs+=art.cost
  const profit=revenue-(total-spend)-cogs-loss
@@ -1469,7 +1707,7 @@ function settle(g,s){
   }
   dailyNotes.set(r,{expected:estimate.profit,impact,points,standing:reputation,movement})
  }
- delete s.orders;delete s[standChoice];s.last=r;s.rep=reputation;s.deal=false;s.ad=false;s.buy=[0,0,0,0]
+ delete s.orders;delete s[standChoice];s.last=r;s.rep=reputation;s.deal=false;s.ad=false;s.buy=s.stock.map(()=>0)
  return r
 }
 function run(g){
@@ -1496,6 +1734,13 @@ function bloom(f){
  let petals=''
  for(let i=0;i<n;i++)petals+='<ellipse rx="'+(n>9?2.9:5.5)+'" ry="7" cy="-6" transform="rotate('+(i*360/n)+')" fill="'+f.color+'" stroke="'+f.core+'" stroke-width=".6"/>'
  let blossom=petals+'<circle r="'+(n>9?5:3.5)+'" fill="'+f.core+'"/><circle r="1.4" cx="-1" cy="-1" fill="#fff" opacity=".6"/>'
+ if(f.name==='铃兰')blossom='<path d="M-8 12Q-8 -13 2 -12T9 3" fill="none" stroke="#406343" stroke-width="1.5"/><g fill="#fffef3" stroke="#8aa26a" stroke-width=".8">'+[[8,6],[1,-1],[-7,8]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M-6 4Q-5 -6 0 -6T6 4Q3 2 0 4Q-3 2 -6 4Z"/>').join('')+'</g>'
+ const motif=({'矢车菊':[12,0,4],'百日菊':[13,1,4],'白水仙':[6,2,5],'蓝盆花':[10,0,6],'银莲花':[7,1,5],'鹤顶兰':[5,2,5],'睡莲':[14,2,4],'嘉兰':[6,3,3]})[f.name]
+ if(motif){
+  const [count,form,core]=motif
+  const path=['M0 0L-4 -12 -1 -10 0 -14 1 -10 4 -12Z','M0 0Q-11 -12 0 -13Q10 -12 0 0','M0 0Q-7 -7 0 -14Q7 -7 0 0','M-1 0Q-7 -9 3 -14Q-2 -10 2 -6L1 0Z'][form]
+  blossom=Array.from({length:count},(_,i)=>'<path d="'+path+'" transform="rotate('+360*i/count+')" fill="'+f.color+'" stroke="'+f.core+'" stroke-width=".55"/>').join('')+'<circle r="'+core+'" fill="'+f.core+'"/><circle r="1.4" cy="-1" fill="#fff" opacity=".48"/>'
+ }
  return '<svg class="bloom" viewBox="0 0 62 68" aria-hidden="true"><path d="M31 63 13 25m18 38 1-48m-1 48 16-37" fill="none" stroke="#567452" stroke-width="2"/><path fill="#819c71" d="M31 55Q8 55 4 35q19 0 27 20M31 49Q28 22 55 10 52 36 31 49"/><path fill="#456b50" d="M32 54Q32 37 60 35 50 54 32 54M30 42Q7 30 9 8q18 6 21 34"/><g transform="translate(29 16)">'+blossom+'</g><g transform="translate(15 30) scale(.86)">'+blossom+'</g><g transform="translate(46 26) scale(.95)">'+blossom+'</g><g transform="translate(30 37) scale(.92)">'+blossom+'</g><path d="M29 54Q9 44 16 59L31 56 44 64 39 54 48 50Q42 43 29 54" fill="#cf9b69"/><circle cx="30" cy="54" r="3" fill="#aa6c45"/></svg>'
 }
 
@@ -1546,7 +1791,7 @@ varying vec3 coord;
 varying vec3 place;
 uniform sampler2D sun;
 uniform sampler2D grain;
-uniform float dusk,viewMode,lightMode,venue;
+uniform float dusk,viewMode,lightMode,venue,shopEdge;
 uniform vec4 climate;
 uniform vec4 sunFocus;
 uniform vec2 layoutGrid;
@@ -1712,7 +1957,7 @@ void main(){
   col+=vec3(.025,.041,.008)*fresh*(1.-shadow);
   bounce+=.06;
  }
- if(sunFocus.w>1.&&height<.069&&height>-.04&&abs(place.x)<6.13&&abs(place.z)<4.1){
+ if(sunFocus.w>1.&&height<.069&&height>-.04&&place.x> -6.13&&place.x<shopEdge&&abs(place.z)<4.1){
   float dist=20.;
   if(viewMode<.5){
    for(int i=0;i<6;i++)dist=min(dist,rectDist(uv,furnishing[i].xy,furnishing[i].zw));
@@ -1721,7 +1966,7 @@ void main(){
   bounce*=1.-.32*exp(-dist*4.);
   bounce+=.105*sunPatch*smoothstep(.23,.75,dapple);
  }
- if(place.z< -3.56&&abs(place.x)<6.1&&height>0.&&id!=4.){
+ if(place.z< -3.56&&place.x> -6.1&&place.x<shopEdge&&height>0.&&id!=4.){
   bounce+=.25*exp(-1.8*abs(2.75-height));
   bounce-=.26*exp(-7.*abs(3.51-height));
  }
@@ -1737,7 +1982,7 @@ void main(){
  col=mix(vec3(l),col,id>10.5?1.095:.958);
  col-=.15*max(col-.945,vec3(0.));
  if(id>10.5&&id<11.5)col-=.62*max(col-.852,vec3(0.));
- if(abs(place.x)<6.12&&abs(place.z)<4.1){
+ if(place.x> -6.12&&place.x<shopEdge&&abs(place.z)<4.1){
   if(lightMode>.5&&lightMode<1.5)col*=vec3(1.085,.974,.841);
   if(lightMode>1.5)col*=vec3(.918,.998,1.079);
  }
@@ -1756,7 +2001,7 @@ void main(){
    col=mix(col,vec3(.906,.945,.996)*(1.-shadow*.26),smoothstep(.23,.68,pool)*.95);
   }
  }
- float fog=smoothstep(6.25,13.9,length(place.xz));
+ float fog=smoothstep(6.25,13.9,length(vec2(place.x-clamp(place.x,0.,shopEdge-6.12),place.z)));
  col=col*1.019-.016;
  col+=vec3(.009,.006,.005)*n(gl_FragCoord.xy);
  if(layoutGrid.x>0.&&abs(height)<.0001&&all(greaterThanEqual(uv,layoutBounds.xy))&&all(lessThanEqual(uv,layoutBounds.zw))){
@@ -1899,6 +2144,7 @@ function build(fn){
  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);soft=[];if(buffer.length>2097152)buffer=new Float32Array(1048576)
  return {v,count,extra}
 }
+let frameShop=false,trackingX=0
 let closeup=-1,center=[0,0,0],environment,cam=.135,pitch=.49,zoom=1.075,scale=1,floorY=0,hw,hh,X,Y,Z
 function camera(){
  const c=cos(cam),s=sin(cam),h=sin(pitch),f=cos(pitch)
@@ -1907,14 +2153,17 @@ function camera(){
  const pix=Math.min(detail?2:1.75,Math.max(devicePixelRatio,detail?1.35:1.18),Math.sqrt((detail?3160000:2680000)/(innerWidth*innerHeight)))
  if(cv.width!==Math.round(innerWidth*pix)||cv.height!==Math.round(innerHeight*pix)){cv.width=Math.round(innerWidth*pix);cv.height=Math.round(innerHeight*pix)}
  if(flowerDesk)return benchCamera()
- if(studio)return planCamera()
+ if(studio){center=[0,0,0];return planCamera()}
  const narrow=innerWidth<=700&&innerHeight>=innerWidth&&closeup<0
  const top=narrow?(choose?222:preparing()?213:275):innerWidth<680?110:68,bottom=narrow?(choose?115:sorting()?173:92):innerWidth<680?144:sorting()?175:96
- scale=Math.min((innerWidth-26)/(12.8*c+8.1*Math.abs(s)),(innerHeight-top-bottom)/(h*(8.45*c+12.1*Math.abs(s))+3.65*f))*zoom
- scale=Math.max(scale,18)
+ const extra=openBays()*bayWidth
+ const tracking=narrow&&order()&&!frameShop
+ const span=tracking?Math.min(12,Math.max(9,innerWidth/39)):12.8+extra
+ scale=Math.min((innerWidth-(narrow?26:extra?Math.min(190,innerWidth*.18):44))/(span*c+8.1*Math.abs(s)),(innerHeight-top-bottom)/(h*(8.45*c+(12.1+extra)*Math.abs(s))+3.65*f))*zoom
+ scale=Math.max(scale,extra?12:18)
  if(!narrow&&closeup<0&&[2,4].includes(areas[choose?slot:shop().area]?.venue))scale*=.949
  floorY=(top+innerHeight-bottom)/2+1.55*f*scale
- center=closeup<0?[0,0,0]:[plan.items[closeup].x,1.18,plan.items[closeup].z]
+ center=closeup<0?[tracking?trackingX:extra*.5,0,0]:[rackAnchor(closeup).x,1.18,rackAnchor(closeup).z]
  if(closeup>=0){scale=Math.min(innerWidth/3.28,innerHeight/2.93)*zoom;floorY=hh+36}
  X=[scale*c/hw,0,-scale*s/hw,0]
  Y=[-scale*h*s/hh,scale*f/hh,-scale*h*c/hh,1-floorY/hh]
@@ -1929,10 +2178,10 @@ function ground(x,y){
  const b=(y-hh)/scale,h=sin(pitch),f=cos(pitch),t=1.5/44
  const p=(b-(floorY-hh)/scale)/(h+b*f*t)
  const a=(x-hw)*(1-f*p*t)/scale
- return [a*cos(cam)+p*sin(cam),p*cos(cam)-a*sin(cam)]
+ return [center[0]+a*cos(cam)+p*sin(cam),p*cos(cam)-a*sin(cam)]
 }
 function paint(scene,dusk){
- const focus=flowerDesk?[0,.37,0,.86]:closeup>=0?[...center,3.12]:[0,0,0,10.6]
+ const focus=flowerDesk?[0,.37,0,.86]:closeup>=0?[...center,3.12]:[openBays()*bayWidth*.5,0,0,10.6+openBays()*1.42]
  const draw=(p,alpha=false)=>{
   gl.uniform4fv(gl.getUniformLocation(p,'sunFocus'),focus)
   let u=gl.getUniformLocation(p,'shift')
@@ -1953,6 +2202,7 @@ function paint(scene,dusk){
  gl.uniform1f(gl.getUniformLocation(mainP,'viewMode'),flowerDesk||closeup<0?0:1)
  gl.uniform1f(gl.getUniformLocation(mainP,'lightMode'),plan.light)
  gl.uniform1f(gl.getUniformLocation(mainP,'venue'),areas[choose?slot:shop().area]?.venue||0)
+ gl.uniform1f(gl.getUniformLocation(mainP,'shopEdge'),6.12+openBays()*bayWidth)
  gl.uniform4f(gl.getUniformLocation(mainP,'climate'),sky.season||0,sky.sky,gameTime,sky.light)
  gl.uniform2f(gl.getUniformLocation(mainP,'layoutGrid'),studio?gridStep:0,Math.min(.03,1.06/scale))
  if(studio)gl.uniform4fv(gl.getUniformLocation(mainP,'layoutBounds'),room)
@@ -1961,7 +2211,7 @@ function paint(scene,dusk){
   return [o.x,o.z,(q[2]-q[0])*.467,(q[3]-q[1])*.467]
  })
  if(closeup>=0){
-  const a=plan.items[closeup]
+  const a=rackAnchor(closeup)
   locs.splice(0,4,a.x,a.z,sin(a.r*PI/2),cos(a.r*PI/2))
  }
  gl.uniform4fv(gl.getUniformLocation(mainP,'furnishing[0]'),locs)
@@ -2305,7 +2555,7 @@ function plant(x,y,z,h,seed=1){
  })
 }
 // 花轴以花头为原点，花托位于局部负 Y 方向。
-const receptacle=[0,.30,0,.37,.622,.3,.37,.31,.04,.32,0,.363,.1,.37,0,.32,.627,.47,.61,.023,.095,.31,.38,.56,.37,.49,.35]
+const receptacle=[0,.30,0,.37,.622,.3,.37,.31,.04,.32,0,.363,.1,.37,0,.32,.627,.47,.61,.023,.095,.31,.38,.56,.37,.49,.35,.22,.15,.16,.17,.19,.72,.13,.2,.12]
 function stemEnd(id,x,y,z,r,theta,tilt){
  const d=r*receptacle[id],w=d*sin(tilt)
  return [x-w*sin(theta),y-d*cos(tilt),z-w*cos(theta)]
@@ -2319,7 +2569,10 @@ const palette=[
  ['#90203c','#8a233e','#a32e47'],['#eea1b1','#e4839e','#efa9b9'],
  ['#fff3c2','#ffe299','#fff8d3'],['#8c65b3','#b493d6','#79529f'],['#f695b8','#f9b5ca','#e779a5'],
  ['#cd2b32','#e34236','#bd1d30'],['#f78b21','#ff9c28','#e77512'],['#85c6ec','#87b5e3','#acd6f3'],
- ['#ffced9','#ffe0e7','#ffbad0'],['#f499b7','#ffafc8','#ed7ca7'],['#f4ac27','#ffbe2c','#f49a19'],['#c62337','#da3348','#b71530']
+ ['#ffced9','#ffe0e7','#ffbad0'],['#f499b7','#ffafc8','#ed7ca7'],['#f4ac27','#ffbe2c','#f49a19'],['#c62337','#da3348','#b71530'],
+  ['#496ad6','#566ddb','#4d87eb'],['#fa6742','#f6574b','#f67c55'],['#fffef5','#fffdf2','#fff9de'],
+  ['#af9fe2','#937ece','#b4acef'],['#d9234a','#be1837','#ed4658'],['#fffff9','#f9fcec','#fffee9'],
+  ['#b47242','#ac6537','#c68451'],['#9073e4','#9f88f6','#ae80ec'],['#f33925','#e21c31','#ea3429']
 ]
 function flowerHead(id,x,y,z,r,theta,tilt,seed,detail=0){
  const rand=rng(Math.imul(seed,1597334677)),color=palette[id][Math.floor(rand()*3)],off=TAU*rand(),gold=2.39996323
@@ -2353,6 +2606,212 @@ function flowerHead(id,x,y,z,r,theta,tilt,seed,detail=0){
   face(arc(a,d*.4-.012,h),arc(a,d*.4+.012,h),arc(a,d+.008,h+len),arc(a,d-.008,h+len),c)
   const l=arc(a,d,h+len-.016,-span),p=arc(a,d,h+len+.019,span),b=arc(a,d-.025,h+len),q=arc(a,d+.024,h+len)
   face(l,b,p,q,tip);face(l,arc(a,d,h+len+.026),p,arc(a,d,h+len-.024),tip)
+ }
+ if(id>=27){
+  // Green receptacles meet the cut stem before the petals fan out.
+  if(id!==32)material('leaf',()=>{
+   const depth=receptacle[id]
+   sheet(detail?16:7,detail?3:1,(u,t)=>arc(PI*u,.045+t*.209,-depth+t*(.024+depth),0,.62+.38*t),'#61763b')
+   if(detail&&id!==33)for(let j=0;j<7;j++){
+    const a=off+j*TAU/7
+    sheet(2,3,(u,t)=>arc(a,.064+.36*t,-depth+.86*t*depth-.073*t*t,.112*u*sin(t*3.1),.68+.34*t),j%2?'#719548':'#65864d')
+   }
+  })
+  if(id===27){
+   // Cornflower rays split into sharply cut blue points around the indigo tube.
+   const n=14
+   for(let j=0;j<n;j++){
+    const a=off+j*TAU/n,b=rand()*.085,reach=.81+.189*rand()
+    const hue=mixer(color,.22*rand(),j%2?'#2026b2':'#91b5ff')
+    sheet(detail?10:4,detail?5:2,(u,t)=>{
+     const tooth=.182*(.5+.5*cos((detail?5:2)*PI*u))*t**4
+     const l=reach*t-tooth
+     return arc(a+.077*t,.07+l,.083*t+.18*sin(PI*l)+b*t+.118*t*u*u,(.032+.173*t)*u,.41+.736*t+.085*cos(PI*u*5))
+    },hue)
+   }
+   disc(.335,.09,.157,'#3c2a89',15)
+   for(let j=0;j<(detail?39:16);j++){
+    const a=off+j*gold,d=.326*Math.sqrt((j+.4)/(detail?39:16)),h=.27-d*.45+.046*rand()
+    if(detail)sheet(6,2,(u,t)=>arc(a,d+.042*cos(PI*u)+t*.061,h-.065+t*.173,.042*sin(PI*u),.38+.78*t),j%2?'#5452b9':'#302d64')
+    stamen(a,d+.054,h-.1,.31,.03,'#34265b',j%3?'#826fde':'#e7ddff')
+   }
+  }else if(id===28){
+   // Staggered whorls of blunt, folded petals meet a collar of tiny yellow stars.
+   for(let j=0;j<(detail?42:30);j++){
+    const n=detail?14:10,layer=Math.floor(j/n)
+    const a=off+TAU*(j+.53*layer)/n,len=.998-.185*layer-.065*rand()
+    const hue=mixer(color,.131*layer+.091*rand(),layer?'#b61b32':'#fff7cf')
+    sheet(detail?5:2,detail?5:2,(u,t)=>{
+     const w=.042+(.195-.011*layer)*sin(t*2.61)
+     const h=-.055+(layer*.138+.062)*t+.131*sin(PI*t)+.092*u*u*t+.041*sin(9*u+a)*t*t
+     return arc(a+.108*t,.109+(len-.109)*t-.086*t**4*u*u,h,w*u,.57+.48*t+.052*cos(6*u))
+    },hue)
+   }
+   disc(.284,.222,.093,'#8b3129',18)
+   for(let i=0;i<12;i++){
+    const a=off+i*TAU/12
+    for(let k=0;k<5;k++){
+     const b=k*TAU/5+a,d=.078*cos(b),w=.078*sin(b),h=.368+rand()*.025
+     face(arc(a,.249,.235),arc(a,.249+d*.82,.36,w*.82-.03),arc(a,.249+d,h,w),arc(a,.249+d*.82,.36,w*.82+.03),k%2?'#ffcb28':'#ffe164')
+    }
+    if(detail)stamen(a,.249,.22,.127,.027,'#c35812','#f69716')
+   }
+   if(detail)for(let i=0;i<26;i++)stamen(i*gold,.163*Math.sqrt((i+.2)/26),.225,.112,.017,'#ec6743','#fd985c')
+  }else if(id===29){
+   // Narcissus has two interleaving triads of tepals behind a flared corona.
+   for(let j=0;j<6;j++){
+    const a=off+j*PI/3,l=.95+.089*rand(),h=.129*(j%2)
+    sheet(detail?7:3,detail?8:3,(u,t)=>{
+     const w=.041+.306*Math.sin(3.037*t)**.67
+     return arc(a+.166*t,.038+l*t-.176*u*u*t*.72,.093*sin(PI*t)+h*t+.114*u*t-.124*t*t+.347*w*u*u,w*u,.733+.347*t+.058*cos(PI*5*u))
+    },j%2?color:'#fffae6')
+   }
+   const funnel=(a,t)=>{
+    const fold=.018*cos(12*a)+.012*cos(21*a),radius=.146+.124*t+t**5*(.098+fold)
+    return arc(a,radius,.059+.502*t+fold*(.054+t*t),0,.591+.493*t)
+   }
+   sheet(detail?60:18,detail?6:3,(u,t)=>funnel(u*PI,t*.918),'#ffb421')
+   sheet(detail?60:18,1,(u,t)=>funnel(u*PI,.918+t*.082),'#ffe85b')
+   disc(.181,.069,.02,'#e67d12',12)
+   for(let i=0;i<6;i++)stamen(i*PI/3,.107,.081,.311+.069*rand(),.029,'#fff7ad','#ea880d')
+  }else if(id===30){
+   // Large rim florets surround a pincushion of tight lavender florets.
+   sheet(detail?18:9,4,(u,t)=>arc(u*PI,.612*sin(t*1.67),.489*cos(t*1.67),0,.766),'#8265b6')
+   for(let j=0;j<(detail?58:28);j++){
+    const rim=j<12,a=off+(rim?j*TAU/12:j*gold)
+    const d=rim?.627:.555*Math.sqrt((j-11.5)/(detail?46:16)),h=rim?.158:.492-.853*d*d
+    const dye=mixer(color,.11+.212*rand(),rim?'#f6ebff':'#7257ba')
+    const w=rim?.237:detail?.102:.132
+    for(let k=0;k<5;k++){
+     const b=k*TAU/5,l=w*(rim&&cos(b)>0?1.5:1)
+     if(!detail){
+      face(arc(a,d,h-.11),arc(a,d+l*cos(b+.82),h,w*sin(b+.82)),
+       arc(a,d+l*cos(b),h+.054,w*sin(b)),arc(a,d+l*cos(b-.82),h,w*sin(b-.82)),dye)
+     }else sheet(3,3,(u,t)=>{
+      const x=l*t*(1-.209*u*u),y=u*w*(.136+.545*sin(t*2.21))
+      return arc(a,d+x*cos(b)-y*sin(b),h-.13+.141*t+.028*u*u+.036*sin(PI*t)+.015*cos(5*u),x*sin(b)+y*cos(b),.598+.47*t)
+     },dye)
+    }
+    face(arc(a,d-.023,h),arc(a,d+.025,h),arc(a,d+.05,h+.129,.018),null,'#f4f1ff')
+    if(detail)face(arc(a,d+.029,h+.103,.019),arc(a,d+.051,h+.167,.036),arc(a,d+.07,h+.116,-.023),null,'#f5d788')
+   }
+  }else if(id===31){
+   // Six broad scarlet sepals cup a blue-black velvet disc and fine anthers.
+   for(let i=0;i<6;i++){
+    const a=off+i*TAU/6,l=.945+.102*rand(),lift=.194+.166*(i%2)+rand()*.071
+    function petal(u,t){
+     const w=.04+.47*sin(2.42*t),edge=u*u
+     const rise=lift*t*t+.14*edge*t-.079*sin(PI*t)+.018*t**3*cos(a+9*u)+.102*u*t
+     return arc(a-.119*t,.028+l*t-.219*edge*t**2,rise,u*w,.641+.368*t+.037*cos(14*u)+.053*edge)
+    }
+    sheet(detail?10:4,detail?8:4,(u,t)=>petal(u,.311+t*.689),mixer(color,.155*rand(),i%2?'#fd7a74':'#840d2d'))
+    sheet(detail?10:4,2,(u,t)=>petal(u,.311*t),'#fff1d9')
+   }
+   const m=detail?63:18
+   disc(.217,.048,.215,'#251f38',18)
+   for(let i=0;i<m;i++){
+    const a=i*gold+off,d=.24+.092*rand()
+    stamen(a,d,.032,.173+.085*rand(),.041,'#402139',i%3?'#312652':'#665688')
+   }
+   if(detail)for(let j=0;j<98;j++){
+    const a=j*gold,d=.193*Math.sqrt((j+.5)/98),h=.258-.211*d/.2
+    face(arc(a,d-.019,h),arc(a,d+.023,h-.016,-.017),arc(a,d,h+.019,.018),null,j%2?'#493a54':'#1a1c33')
+   }
+  }else if(id===32){
+   // A one-sided raceme with a curved stem and downward-facing, scalloped bells.
+   const path=t=>[-.17*t+.68*t**3,-.72+t*2.25-.61*t*t,.067*sin(t*PI)]
+   material('leaf',()=>{
+    sheet(detail?6:4,detail?9:6,(u,t)=>{
+     const [x,y,z]=path(t),w=.032-.02*t
+     return P(x+w*cos(u*PI),y,z+w*sin(u*PI))
+    },'#81934b')
+    for(const sign of [-1,1]){
+     sheet(detail?6:2,detail?11:4,(u,t)=>{
+      const b=.237*sin(t*3.07)
+      return P(sign*t*(.79-.322*t),-.72+t*(sign===1?.83:1.25)-.117*Math.abs(u)*b,
+        -.08+u*b-.23*t+.117*sin(t*PI),.631+.33*t+.047*cos(u*9))
+     },sign===1?'#5f833a':'#719042')
+    }
+   })
+   for(let j=0;j<8;j++){
+    const [x,y,z]=path(.21+j*.11),side=j%2?-1:1,sz=.216-j*.011
+    const dx=.187*side+.116,dz=.227+.077*sin(2*j)
+    sheet(detail?4:3,detail?4:2,(u,t)=>P(x+dx*t+.014*cos(PI*u),y+.106*sin(PI*t)-.062*t,z+dz*t+.014*sin(PI*u)),'#829347')
+    const X=x+dx,Y=y-.062,Z=z+dz
+    sheet(detail?24:7,detail?7:3,(u,t)=>{
+     const a=PI*u,lip=.5+.5*cos(6*a)
+     const w=sz*(.056+.82*sin(2.52*t)**.66+.215*t**6*lip)
+     return P(X+w*cos(a)+dx*.311*t,Y-sz*(1.46*t+.188*t**6*lip),Z+w*sin(a)+.057*t,.695+.332*t+.028*cos(a*6))
+    },color)
+    if(detail)for(let i=0;i<6;i++){
+     const a=TAU*i/6,w=sz*.364,x0=X+dx*.311+w*cos(a),z0=Z+.057+w*sin(a)
+     face(P(X,Y-.147,Z),P(x0-.013,Y-sz*1.319,z0),P(x0+.013,Y-sz*1.319,z0),null,'#e4bc5a')
+    }
+   }
+  }else if(id===33){
+   // A hood, paired chocolate petals and a rolled, wine-coloured slipper lip.
+   for(let j=0;j<5;j++){
+    const a=[-PI/2,-.334,PI+.334,.832,PI-.832][j]+(off-PI)*.037
+    const w=j===1||j===2?.26:.201
+    const c=mixer(color,rand()*.117,j%2?'#fdcf92':'#703e2b')
+    function tepal(u,t){
+     const z=.137*(j%2)*t+.164*t*t+.124*u*u*sin(PI*t)+.082*t*u
+     return arc(a+.186*t-.118*t*t,.031+t-.212*u*u*t*t,z,u*(.031+w*sin(PI*t*.95)),.66+.372*t+.047*cos(14*u))
+    }
+    sheet(detail?8:4,detail?8:4,(u,t)=>tepal(u*(detail?.894:1),t),c)
+    if(detail)for(const side of [-1,1])sheet(1,8,(u,t)=>tepal(side*(.947+.053*u),t),'#ffe9c8')
+   }
+   function lip(u,t){
+    const a=2.822*u,w=.152+.136*t+.124*t**5+.014*cos(15*u)*t
+    return P(w*sin(a),.073+.566*t-.21*u*u*t+.022*t**4*sin(27*u),.041+.27*t+w*cos(a),.73+.387*t)
+   }
+   sheet(detail?22:9,detail?7:3,(u,t)=>lip(u,t*.857),'#941439')
+   sheet(detail?22:9,2,(u,t)=>lip(u,.857+t*.143),'#ffe3df')
+   sheet(detail?10:5,3,(u,t)=>P(.088*cos(PI*u),.489*t,.046+.143*t+.08*sin(PI*u)),'#fff0d5')
+   for(let i=-1;i<=1;i++)stamen(PI/2+i*.366,.341,.092,.359,.034,'#ffd184','#f6ba2d')
+  }else if(id===34){
+   // Long, pointed violet tepals tilt progressively upright towards a gold centre.
+   const layers=detail?4:3
+   for(let j=0;j<8*layers;j++){
+    const a=off+j*TAU/8+Math.floor(j/8)*.393,f=Math.floor(j/8)/(layers-1)
+    const reach=.963-.427*f+.063*rand(),lift=.174+.497*f+.082*rand()
+    const hue=mixer(color,.277*f+.084*rand(),'#f9eeff')
+    sheet(detail?6:2,detail?7:3,(u,t)=>{
+     const w=.027+(.226-.09*f)*sin(PI*t*.984)
+     return arc(a+.076*t,.034+t*reach-.237*w*u*u,-.124+t*lift+.091*t**3+w*u*u*.401,u*w,.729+.373*t+.065*cos(9*u))
+    },hue)
+   }
+   disc(.258,.22,.069,'#f7ab11',16)
+   for(let i=0;i<(detail?51:17);i++){
+    const a=i*gold,f=i/(detail?51:17),d=.085+.26*f
+    sheet(detail?2:1,detail?4:2,(u,t)=>{
+     const w=.037+.016*sin(PI*t)
+     return arc(a,.031+d*t*t,.142+.293*t+.041*sin(t*PI)+.095*f*t,u*w*(1-.883*t**4),.802+.355*t)
+    },i%3?'#f8b72e':'#ffda40')
+   }
+  }else if(id===35){
+   // Gloriosa folds its six red tepals back; golden margins follow each ripple.
+   for(let j=0;j<6;j++){
+    const a=off+j*TAU/6,l=.837+.172*rand(),p=TAU*rand()
+    const petal=(u,t)=>{
+     const w=.033+.166*sin(t*PI),bend=.056*sin(26*t+p)*u*u*sin(PI*t)
+     const d=.047+l*(.423*sin(t*4.18)+.621*t+.23*t**7)+bend
+     const h=-.082-.116*sin(PI*t*1.43)+.973*t+.061*u*sin(13*t)
+     return arc(a+.441*t*t,d,h,u*w,.812+.211*t+.053*cos(7*u))
+    }
+    const sections=detail?20:7
+    sheet(detail?6:2,sections,(u,t)=>petal(u*.734,t),j%2?color:'#ec261e')
+    for(const side of [-1,1])sheet(1,sections,(u,t)=>petal(side*(.867+.133*u),t),'#ffc128')
+    const b=a+PI/6,r=.811+.093*rand()
+    sheet(detail?4:3,detail?5:2,(u,t)=>arc(b,r*t,-.084-.155*t+.025*t*t+.017*sin(PI*u),.017*cos(PI*u)),'#d79135')
+    sheet(detail?8:4,detail?5:2,(u,t)=>{
+     const w=.043*sin(3.132*t)
+     return arc(b,r+w*cos(PI*u),-.222+w*sin(PI*u),.396*(t-.5))
+    },'#ab5e19')
+   }
+   disc(.147,-.135,.107,'#e6ac37',9)
+  }
+  return
  }
  if(id===0||id===2||id===14||id===19||id===20){
   const sun=id===2,daisy=id===0,w=sun?.438:daisy?.222:.298
@@ -2838,10 +3297,10 @@ function spray(id,x,y,z,w,h,count,seed,detail=false){
    rod(x,y,z,...p,stem,'#476034',5)
    for(let k=0;k<3;k++){
     const b=a+2.4*k,t=.28+k*.245,l=(.43+rand()*.26)*w
-    blade(x+u*t,y+(top-y)*t,z+v*t,cos(b)*l,(id===4||id===12||id===16||id===17||id===21||id===23||id===25?.235:.074)*rand(),sin(b)*l,l*(id===4||id===12||id===16||id===17||id===21||id===23||id===25?.124:.236),foliage[(j+k+seed)%7],.037,.018)
+    blade(x+u*t,y+(top-y)*t,z+v*t,cos(b)*l,(id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.235:.074)*rand(),sin(b)*l,l*(id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.124:.236),foliage[(j+k+seed)%7],.037,.018)
    }
-   let r=[.067,.093,.144,.097,.079,.087,.109,.14,.152,.141,.112,.125,.112,.096,.112,.123,.089,.108,.129,.096,.111,.128,.097,.126,.137,.126,.111][id]*(.81+.25*rand())*(detail&&w<.2?.92:1)
-   const theta=id===10?0:(rand()-.5)*(id===2||id===14||id===19||id===20||id===21||id===23||id===25?1.68:2.66),tilt=id===10?0:id===2||id===14||id===19||id===20?.86+rand()*.52:id===8?.28+rand()*.32:id===4||id===16||id===17||id===18||id===21||id===23||id===25?.21+rand()*.25:.29+rand()*.79
+   let r=[.067,.093,.144,.097,.079,.087,.109,.14,.152,.141,.112,.125,.112,.096,.112,.123,.089,.108,.129,.096,.111,.128,.097,.126,.137,.126,.111,.079,.101,.106,.102,.11,.115,.119,.122,.121][id]*(.81+.25*rand())*(detail&&w<.2?.92:1)
+   const theta=id===10?0:(rand()-.5)*(id===2||id===14||id===19||id===20||id===21||id===23||id===25||id===32||id===35?1.68:2.66),tilt=id===10?0:id===2||id===14||id===19||id===20||id===29||id===31||id===33?.86+rand()*.52:id===8?.28+rand()*.32:id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.21+rand()*.25:.29+rand()*.79
    rod(...p,...stemEnd(id,...q,r,theta,tilt),stem,'#61834a',5)
    material('petal',()=>{
     if(id===10){
@@ -2867,8 +3326,8 @@ function freeBouquet(q,part=null){
  // Separate cut ends converge under the binding, then fan towards each chosen head.
  stems.forEach(({id,x,y,z,turn=0},j)=>{
   if(part!==null&&part!==j)return
-  const a=j*2.39996+.49,b=Math.atan2(x,z+.093),r=[.054,.073,.101,.078,.064,.066,.083,.091,.096,.085,.079,.094,.084,.070,.082,.088,.064,.075,.081,.068,.078,.084,.065,.081,.092,.081,.078][id]
-  const tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25?.21:id===2||id===14||id===19||id===20||id===10?.77:.46)+.54*Math.hypot(x,z)
+  const a=j*2.39996+.49,b=Math.atan2(x,z+.093),r=[.054,.073,.101,.078,.064,.066,.083,.091,.096,.085,.079,.094,.084,.070,.082,.088,.064,.075,.081,.068,.078,.084,.065,.081,.092,.081,.078,.061,.077,.074,.076,.084,.089,.089,.093,.088][id]
+  const tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.21:id===2||id===14||id===19||id===20||id===10||id===29||id===31||id===33?.77:.46)+.54*Math.hypot(x,z)
   const theta=b+turn,axis=polar(theta,sin(tilt),cos(tilt))
   const neck=f=>[x-axis[0]*r*f,y-axis[1]*r*f,z-axis[2]*r*f]
   const stem=id===2||id===9?.0057:.0043,root=polar(a,.017+.004*Math.sqrt(n),.006+.002*(j%5))
@@ -2879,7 +3338,7 @@ function freeBouquet(q,part=null){
    for(let k=0;k<4;k++)rod(...path[k],...path[k+1],stem*(1-.063*k),sprig[(j+k)%4],7)
    if(accent!==3)for(const sign of [-1,1]){
     const t=.21+rand()*.47,at=bend.map((v,k)=>v+(joint[k]-v)*t),u=b+sign*(.89+rand()*.52)
-    blade(...at,.106*sin(u),id===4||id===12||id===16||id===17||id===21||id===23||id===25?.132:.016+.07*rand(),.106*cos(u),id===4||id===12||id===16||id===17||id===21||id===23||id===25?.023:.037,sprig[(j+sign+1)%4],.037,.012*sign)
+    blade(...at,.106*sin(u),id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.132:.016+.07*rand(),.106*cos(u),id===4||id===12||id===16||id===17||id===21||id===23||id===25||id===32||id===35?.023:.037,sprig[(j+sign+1)%4],.037,.012*sign)
    }
    for(let k=0;k<5;k++){
     const v=k*TAU/5+a
@@ -2981,10 +3440,10 @@ function arrangedBouquet(id,recipe,detail=true){
  for(let j=0;j<(recipe.count??(n+(size>0?1:0)));j++){
   const center=j===n,a=phase+j*TAU/n,u=center?0:sin(a),v=center?0:cos(a)
   const x=u*rad,y=(center?.643:.573-v*.054)+.012*(rand()-.5),z=v*rad
-  const r=[.84,.97,1,.99,.88,.94,1,.98,.88,.89,.96,1.04,.99,.91,1,.96,.87,.89,.98,.92,.96,1,.88,.96,1.04,.95,.97][id]*(size===0?.104:center?.087:size===1?.088:.078)
-  const theta=Math.atan2(u,.46+v),tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25?.22:id===2||id===14||id===19||id===20||id===10?.81:.56)+(center?-.13:v*.09)
+  const r=[.84,.97,1,.99,.88,.94,1,.98,.88,.89,.96,1.04,.99,.91,1,.96,.87,.89,.98,.92,.96,1,.88,.96,1.04,.95,.97,.81,.96,.94,.92,.98,1,.99,1.02,1][id]*(size===0?.104:center?.087:size===1?.088:.078)
+  const theta=Math.atan2(u,.46+v),tilt=(id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.22:id===2||id===14||id===19||id===20||id===10||id===29||id===31||id===33?.81:.56)+(center?-.13:v*.09)
   material('leaf',()=>{
-   const base=detail?stemEnd(id,x,y,z,r,theta,tilt):[x,y,z]
+   const base=detail||id>=27?stemEnd(id,x,y,z,r,theta,tilt):[x,y,z]
    rod(-u*.023,.009+rand()*.013,-v*.023,...base,detail?.005:.006,green[j%4],detail?6:4)
    if(detail){
     for(const d of [-1,1])blade(x*.75,.414,z*.75,sin(a+d*.94)*.119,.06+rand()*.07,cos(a+d*.94)*.119,.038,green[(j+1+d)%4],.04,d*.01)
@@ -2992,13 +3451,13 @@ function arrangedBouquet(id,recipe,detail=true){
    }
   })
   material('petal',()=>{
-   if(detail)return flowerHead(id,x,y,z,r,theta,tilt,171+j*513+id*83,1)
+   if(detail||id>=27)return flowerHead(id,x,y,z,r,theta,tilt,171+j*513+id*83,detail?1:0)
    const c=palette[id][j%3],flat=id===0||id===2||id===14||id===19||id===20||id===10
    group(x,y,z,theta,r,()=>{
     const P=(a,w,h)=>point(w*sin(a),h*cos(tilt)-w*cos(a)*sin(tilt),h*sin(tilt)+w*cos(a)*cos(tilt))
     const count=flat?9:7,b=P(0,0,-.43),o=P(0,0,.17)
     for(let k=0;k<count;k++){
-     const t=k*TAU/count,f=PI/count,L=P(t-f,.44,0),R=P(t+f,.44,0),tip=P(t,1,flat?.13:id===4||id===16||id===17||id===18||id===21||id===23||id===25?.91:.47)
+     const t=k*TAU/count,f=PI/count,L=P(t-f,.44,0),R=P(t+f,.44,0),tip=P(t,1,flat?.13:id===4||id===16||id===17||id===18||id===21||id===23||id===25||id===32||id===35?.91:.47)
      face(b,L,tip,R,c);face(o,R,L,null,id===2?'#603c21':id===0?'#e2a431':mixer(c,.25,'#a7435a'))
     }
    })
@@ -3052,7 +3511,7 @@ function arrangedBouquet(id,recipe,detail=true){
     prev=pts
    }
   }
-  if(recipe.count!==undefined)return
+  if(recipe.count!==undefined||recipe.untied)return
   cyl(0,.187,0,.061,.072,.046,silk,detail?22:10)
   // Two curved satin loops, a central knot, and loose cut ends.
   for(const d of [-1,1]){
@@ -3350,7 +3809,7 @@ function fitCheck(p){
 const walkBounds=[-5.47,-3.54,5.66,2.29]
 function canStand(map,x,z){
  const [a,b,c,d]=walkBounds
- return x>=a&&x<=c&&z>=b&&z<=d&&!map.blocks.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3])
+ return x>=a&&x<=(map.east??c)&&z>=b&&z<=d&&!map.blocks.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3])
 }
 function clearLine(map,a,b){
  for(const q of map.blocks){
@@ -3390,9 +3849,14 @@ function route(map,from,to){
  }
  return null
 }
-function floorMap(p){
+function floorMap(p,bays=0){
  const blocks=fixtures.concat(p.items.map((o,i)=>footprint(p,i))).map(q=>[q[0]-.26,q[1]-.26,q[2]+.26,q[3]+.26])
  const m={blocks,corners:[],points:p.items.slice(0,6).map(station)}
+ if(bays)m.east=walkBounds[2]+bays*bayWidth
+ for(let i=0;i<bays;i++){
+  const x=bayX(i)
+  blocks.push([x-1.495,-3.625,x+1.495,-1.715]);m.points.push([x,-1.32,x,1.95,-2.67])
+ }
  for(const q of blocks)for(let x of [q[0]-.013,q[2]+.013])for(let z of [q[1]-.013,q[3]+.013])if(canStand(m,x,z))m.corners.push([x,z])
  return m
 }
@@ -3406,12 +3870,17 @@ function inspectPlan(p){
   const a=route(m,till,points[i]),b=route(m,points[i],wrap),c=route(m,wrap,till)
   if(!a||!b||!c)return {error:'操作位置被挡住，请为取花、包装和收银留出通道'}
   const line=[till,...a,...b,...c];paths.push(line)
+  if(i===0&&openBays()&&!accessToBays(p,openBays()))return {error:'请给右侧花廊留出一条取花通道'}
   for(let j=1;j<line.length;j++)distance+=length2(line[j-1],line[j])
  }
  return {error:'',map:m,paths,distance:distance/4}
 }
+function accessToBays(p,n){
+ const m=floorMap(p,n)
+ return m.points.slice(6).every(pt=>route(m,m.points[5].slice(0,2),pt.slice(0,2))&&route(m,pt.slice(0,2),m.points[4].slice(0,2)))
+}
 function updateStations(){
- nav=floorMap(plan);places=nav.points
+ nav=floorMap(plan,openBays());places=nav.points
 }
 function safeSpawn(){
  const to=places[5].slice(0,2)
@@ -3425,7 +3894,7 @@ function setDestination(x,z,i){
 function stepAcross(dx,dz,dt){
  const start=[hero.x,hero.z],goal=hero.goal
  if(goal){
-  let remaining=dt*4.55
+  let remaining=dt*(4.55+openBays()*.54)
   while(goal.path.length&&remaining>0){
    const [x,z]=goal.path[0],a=x-hero.x,b=z-hero.z,d=Math.hypot(a,b)
    if(d>.001)hero.rot=Math.atan2(a,b)
@@ -3504,6 +3973,7 @@ function furnishRoom(){
  environment=build(()=>surroundings(s.tier,s.area))
  while(parts.length>plan.items.length)gl.deleteBuffer(parts.pop().v)
  plan.items.forEach((o,i)=>refreshPart(i))
+ furnishBays()
  updateStations()
 }
 function syncParts(before){
@@ -3517,7 +3987,7 @@ function syncParts(before){
  })
 }
 
-function furniture(tier,index,area){
+function furniture(tier,index,area,annex=false){
  const t=tiers[tier],wood=plan.wood?finishes.wood[plan.wood][1]:['#865e42','#604738','#51372c'][tier],trim=plan.wood?mixer(wood,.27):['#bd966e','#a6835e','#937550'][tier]
  const iron='#3b3b35',alum='#afaca0',brass='#b89761',rnd=rng(451)
  let bucketNo=0
@@ -3532,11 +4002,11 @@ function furniture(tier,index,area){
     for(let k of [.14,.69,.8])cyl(0,h*k,0,r*(.759+k*.26),r*(.759+k*.26),.007,glaze?'#a88147':c,24)
    })
    cyl(0,h+.01,0,r*.948,r*.948,.005,'#394b43',24)
-   if(!choose&&!studio&&index<4){
+   if(!choose&&!studio&&(annex||index<4)){
     const bunches=rackQty(shop(),index)
     if(!bunches||bucketNo++>=Math.min(6,Math.ceil(bunches*.75)))return
    }
-   const count=[17,13,8,11,14,13,11,10,7,5,4,8,10,11,10,9,12,9,8,13,10,7,11,8,7,8,10][id]
+   const count=[17,13,8,11,14,13,11,10,7,5,4,8,10,11,10,9,12,9,8,13,10,7,11,8,7,8,10,15,11,10,11,10,9,9,8,8][id]
    spray(id,0,h-.042,0,r*1.48,id===10?.67:.43+.115*rnd(),count,seed,index===closeup)
    material('leaf',()=>{
     for(let i=0;i<13;i++){
@@ -3559,8 +4029,8 @@ function furniture(tier,index,area){
    })
   })
  }
- if(index<4){const j=index
-  const x=racks[j],id=stockIds(area,tier)[j]
+ if(annex||index<4){const j=index
+  const x=annex?bayX(j-4):racks[j],id=shelfIds(preview())[j]
   group(x,0,-2.67,0,1,()=>{
    shadow(0,0,1.78,1.21)
    const h=.697+.09*((j+1)%3)
@@ -3584,6 +4054,7 @@ function furniture(tier,index,area){
    box(px,.796,.714,.077,.01,.006,'#675c46')
   })
  }
+ if(annex)return
  function desk(x,z,w,d,work){
   group(x,0,z,0,1,()=>{
    shadow(0,0,w*.81,d*1.01)
@@ -3923,10 +4394,84 @@ function venueArchitecture(style){
     M('metal',()=>B(0,3.515,-3.847,4.917,.043,.023,style===1?brass:blue))
   }
 }
+
+// 玻璃花廊每次向右增建一跨；定制柜与外立面不写入可移动的家具列表。
+const bayRacks=[]
+const openBays=()=>choose?0:wingCount(shop())
+const bayX=j=>6+bayWidth*(j+.5)
+const rackAnchor=i=>i<4?plan.items[i]:fixture(bayX(i-4),-2.67)
+function refreshRack(i){
+ if(i<4)return refreshPart(i)
+ const s=shop(),j=i-4
+ if(bayRacks[j])gl.deleteBuffer(bayRacks[j].v)
+ bayRacks[j]=build(()=>group(-bayX(j),0,2.67,0,1,()=>furniture(s.tier,i,s.area,true)))
+}
+function furnishBays(){
+ while(bayRacks.length>openBays())gl.deleteBuffer(bayRacks.pop().v)
+ for(let j=0;j<openBays();j++)refreshRack(j+4)
+}
+function conservatory(){
+ const n=openBays()
+ if(!n)return
+ const stone=[3,4,6].includes(plan.floor)||!plan.floor&&shop().tier===2
+ const floor=plan.floor?finishes.floor[plan.floor][1]:stone?'#c5b9a7':'#d2b695'
+ const wood=plan.wood?finishes.wood[plan.wood][1]:'#71513d',brass='#bd9c63',rail='#305247'
+ const end=6+bayWidth*n
+ const rand=rng(891)
+ material('plaster',()=>box(6+bayWidth*n/2,-.255,0,bayWidth*n,.45,8,'#a5957e'))
+ for(let j=0;j<n;j++)group(bayX(j),0,0,0,1,()=>{
+  const w=bayWidth/2
+  material(stone?'stone':'oak',()=>{
+   const steps=stone?8:32
+   for(let k=0;k<steps;k++)for(let side of [-1,1]){
+    const mid=stone?0:.5*sin(1.74*k)
+    box((side*w+mid)/2,-.022,-4+(k+.5)*8/steps,w-mid*side-.008,.041,8/steps-.009,mixer(floor,rand()*.117,k%3?'#fcf2de':'#896f55'))
+   }
+  })
+  material('wood',()=>{box(0,-.073,4,bayWidth,.149,.05,wood);box(0,.344,-4,bayWidth,.698,.147,wood)})
+  material('glass',()=>box(0,2.055,-4,bayWidth,2.69,.03,'#acc8bd'))
+  material('metal',()=>{
+   for(let k=-2;k<=2;k++)box(w*k/2,2.06,-3.958,k%2?.027:.073,2.75,.079,rail)
+   for(const y of [.65,2.42,3.43])box(0,y,-3.945,bayWidth,.073,.111,rail)
+   for(let k=0;k<14;k++){
+    const a=PI*k/14,b=PI*(k+1)/14
+    rod(w*cos(a),2.43+.883*sin(a),-3.889,w*cos(b),2.43+.883*sin(b),-3.889,.022,brass,6)
+   }
+   for(let i=-2;i<=2;i++)rod(0,2.44,-3.89,w*cos(PI*.16667*(i+3)),2.43+.88*sin(PI*.16667*(i+3)),-3.89,.011,brass)
+   box(0,3.394,-3.58,bayWidth,.095,.089,rail)
+   rod(0,3.39,-3.58,0,2.87,-3.58,.015,brass)
+   cyl(0,2.834,-3.58,.21,.065,.131,brass,18)
+  })
+  material('lamp',()=>ball(0,2.745,-3.58,.121,.113,.121,'#fff0c7',9))
+  for(let v=0;v<4;v++)trailingVine(-w+.072+v*.089,3.4,-3.51,4+Math.floor(rand()*9),130+j*5+v)
+  // 前窗沿的低花槽、藤编收纳和备纸卷，给中间留出取花通道。
+  material('oak',()=>{box(0,.242,3.69,2.54,.48,.55,wood);box(0,.496,3.69,2.6,.04,.58,'#aa8256')})
+  for(let k=-1;k<=1;k++){
+   const x=k*.74
+   if(j===1||j===0&&k===0||j===2&&k!==0){
+    if(j===2){plant(x,.518,3.69,k<0?.79:1.08,j+77);continue}
+    material('stone',()=>cyl(x,.64,3.69,.14,.225,.24,j?'#b26e51':'#799a9b',18))
+    spray([3,0,14][k+1],x,.71,3.69,.186,.271,7,72+k);continue
+   }
+   material('porcelain',()=>cyl(x,.657,3.7,.132,.173,.294,k<0?'#f7e7ce':'#7e9883',14))
+   for(let l=0;l<5;l++)cyl(x+.082*cos(l*2.4),.866,3.7+.082*sin(l*2.4),.037,.048,.42+rand()*.32,['#dcad8d','#e3cb94','#e4e0c8','#b4bc9b','#d6b6a8'][l],9)
+  }
+  material('metal',()=>box(-w,.002,0,.023,.004,8,brass))
+  material('linen',()=>{
+   box(0,.011,1.03,2.23,.018,1.45,['#a99c7a','#b38975','#738a78'][j])
+   for(const a of [-1,1])for(const f of [.036,.088]){
+    box(a*(1.115-f),.022,1.03,.014,.004,1.45-2*f,'#efe2bf');box(0,.022,1.03+a*(.725-f),2.23-2*f,.004,.014,'#efe2bf')
+   }
+  })
+ })
+ material('wood',()=>box(end,.257,0,.112,.52,8,wood))
+ material('metal',()=>box(end,.53,0,.13,.028,8,brass))
+}
 function surroundings(tier,area){
  const rnd=rng(451)
  const t=tiers[tier],wood=['#865e42','#604738','#51372c'][tier],trim=['#bd966e','#a6835e','#937550'][tier]
  interior(tier,area)
+ conservatory()
  venueArchitecture(areas[area].venue||0)
  wallTrim()
  // 立体铜字
@@ -3935,8 +4480,8 @@ function surroundings(tier,area){
  box(0,-.62,0,160,.15,170,'#b8b6a8')
  box(0,-.52,8.45,100,.22,4.8,'#666663')
  for(let i=-9;i<=9;i++)box(i*2,-.399,8.45,1,.014,.074,'#f1e4ce')
- for(let i=-13;i<=13;i++)for(let j=0;j<2;j++)box(i*1.5+j*.75,-.425,4.59+j,1.483,.21,.98,['#c5bfb3','#bcb5a9','#c0bdb1'][(i+15+j)%3])
- for(let i=-5;i<=5;i++)for(let s of [-1,1])box(7*s,-.44,i*1.5,1.86,.25,1.475,'#bcb7ad')
+ for(let i=-13;i<=16;i++)for(let j=0;j<2;j++)box(i*1.5+j*.75,-.425,4.59+j,1.483,.21,.98,['#c5bfb3','#bcb5a9','#c0bdb1'][(i+15+j)%3])
+ for(let i=-5;i<=5;i++)for(let s of [-1,1])box(7*s+(s>0?openBays()*bayWidth:0),-.44,i*1.5,1.86,.25,1.475,'#bcb7ad')
  for(let i=0;i<2;i++)box(1.35,-.12-i*.15,4.32+i*.45,4.2+i*.45,.22,.56,'#907661')
  const treePalette=[['#bf8891','#e8c2b8','#6b814a','#d2a3a3','#e2aca8','#656b47','#dd999b'],null,['#c58337','#a34727','#db9939','#976028','#943324','#aa7636','#7d642b'],['#8a9290','#c2cac3','#757f7e','#e5e7df','#9b9c93','#626962','#bdbebd']][today(g.day).season]
  function tree(x,z,k){
@@ -3961,7 +4506,7 @@ function surroundings(tier,area){
   })
  }
  for(let s of [-1,1]){
-  tree(s*8.32,-2.56,5+s);tree(s*9.15,3.1,5-s)
+  const dx=s>0?openBays()*bayWidth:0;tree(dx+s*8.32,-2.56,5+s);tree(dx+s*9.15,3.1,5-s)
   const sw=s<0?-4.95:4.99
   material('oak',()=>box(sw,-.075,4.48,2.178,.519,.63,wood))
   for(let j=0;j<5;j++){
@@ -3969,11 +4514,11 @@ function surroundings(tier,area){
    spray(j%2===0&&today(g.day).modern?today(g.day).flower:areas[area].venue?stockIds(area,tier)[j%4]:[3,0,5,0,3][j],x,.163,4.5,.192,.271,5,j+103)
   }
   plant(5.72,.01,.95*s,s<0?.97:1.64,s+12)
-  cyl(s*6.67,1.153,4.59,.041,.034,2.95,'#37372f')
-  cyl(s*6.67,-.125,4.59,.128,.071,.39,'#30312d')
-  material('lamp',()=>cyl(s*6.67,2.759,4.59,.119,.208,.385,'#f6e4c4',8))
-  cyl(s*6.67,3.025,4.59,.283,.025,.191,'#3b3e38',8)
-  cyl(s*6.67,2.562,4.59,.151,.151,.038,'#30312d',8)
+  cyl(dx+s*6.67,1.153,4.59,.041,.034,2.95,'#37372f')
+  cyl(dx+s*6.67,-.125,4.59,.128,.071,.39,'#30312d')
+  material('lamp',()=>cyl(dx+s*6.67,2.759,4.59,.119,.208,.385,'#f6e4c4',8))
+  cyl(dx+s*6.67,3.025,4.59,.283,.025,.191,'#3b3e38',8)
+  cyl(dx+s*6.67,2.562,4.59,.151,.151,.038,'#30312d',8)
  }
 }
 const storageKey='fleur3d.atelier.v1',fresh=()=>initial(1+Math.floor(Math.random()*999999))
@@ -3992,6 +4537,7 @@ try{
   if(Number.isSafeInteger(v)&&Math.floor(v/10)===g.day&&v%10<=3)s[standChoice]=v%10
  }
 }catch{saved=false}
+try{tended=JSON.parse(localStorage.getItem(nurseryKey))}catch{}
 function saveCounterChoices(){
  localStorage.setItem(seasonKey(),String(climateStart))
  for(const s of g.shops)localStorage.setItem(seasonKey()+'.'+s.area,String(g.day*10+(s[standChoice]||0)))
@@ -4032,9 +4578,9 @@ function save(){
 let tx,mode=0,gameTime=0,pointer=null,depart=null,linger=0
 const hero={x:0,z:.12,rot:.25,phase:0,goal:null}
 
-const needs=()=>!order()||shift.stage===WAITING?-1:shift.stage===0?order().i:[1,2,AT_BENCH].includes(shift.stage)?4:5
-const names=()=>[...stockIds(preview().area,preview().tier).map(i=>flowers[i].name),'包装台','收银台']
-const tip=()=>['取'+names()[order().i],'去扎花','系蝴蝶结','去收银台','查看订单','继续扎花','开门营业','核对小票'][shift.stage]
+const needs=()=>!order()||shift.stage===WAITING?-1:shift.stage===0?rackPlace(order().i):[1,2,AT_BENCH].includes(shift.stage)?4:5
+const names=()=>{const list=shelfIds(preview()).map(i=>flowers[i].name);list.splice(4,0,'包装台','收银台');return list}
+const tip=()=>['取'+names()[rackPlace(order().i)],'去扎花','系蝴蝶结','去收银台','查看订单','继续扎花','开门营业','核对小票'][shift.stage]
 const button=(act,label,cl='',dis=false)=>'<button data-act="'+act+'" class="'+cl+'" '+(dis?'disabled':'')+'>'+label+'</button>'
 // 沿用本地 Web Audio 合成。两段原创配乐共用和声，切换场景时保留节拍。
 const floristAudio=(()=>{
@@ -4279,13 +4825,13 @@ const flowerOptions=[
  {key:'accent',label:'配花',names:['尤加利叶','白满天星','淡紫小花'],prices:[0,2,3],colors:['#6a8c77','#fffdf1','#ad90c8'],clues:['配些银绿色的圆叶子','想有点点白色小花，像星星一样','点缀一点淡紫色的小花']},
  {key:'paper',label:'包装',names:['牛皮纸','奶油白','雾粉纸'],prices:[0,1,3],colors:['#bd9162','#fff5dd','#e3b1b3'],clues:['包纸要原木色的质朴感','外面用温柔的奶白色','喜欢浅粉色的包装']}
 ]
-const occasions=['给餐桌添一束花','送给妈妈的礼物','毕业典礼上要用','周末约会的小惊喜','祝朋友乔迁愉快','送给喜欢花的朋友','庆祝我们的纪念日','春日婚礼的捧花','海边派对的花礼','给新店送开业花礼','今晚要送给贵宾','庆贺结婚周年','还记得湖边那天吗','两人份的下午茶花礼','想给朋友打打气','舞会上用的花束','海滨礼堂的捧花','接站的第一束花','窗台上的晚香','野餐日的小惊喜','工作室开张','给远行的人送别','星空下的生日','想把春天寄给朋友','给外婆的夏日花礼','带回老家的秋香','雪天里的探望']
+const occasions=['给餐桌添一束花','送给妈妈的礼物','毕业典礼上要用','周末约会的小惊喜','祝朋友乔迁愉快','送给喜欢花的朋友','庆祝我们的纪念日','春日婚礼的捧花','海边派对的花礼','给新店送开业花礼','今晚要送给贵宾','庆贺结婚周年','还记得湖边那天吗','两人份的下午茶花礼','想给朋友打打气','舞会上用的花束','海滨礼堂的捧花','接站的第一束花','窗台上的晚香','野餐日的小惊喜','工作室开张','给远行的人送别','星空下的生日','想把春天寄给朋友','给外婆的夏日花礼','带回老家的秋香','雪天里的探望','书桌边的一点蓝','给毕业生的祝福','新年的第一束花','送给温柔的她','春风里的约会','新娘的捧花','为老师庆生','一池宁静','开幕式的焦点']
 const craftUnit=t=>[1,2,5][t]
 const stampPrize=t=>18*craftUnit(t)
 const studioFee=(q,t)=>craftUnit(t)*(3+flowerOptions.reduce((v,f)=>v+f.prices[q[f.key]],0))
-function commission(day,area,tier,index,id){
+function commission(day,area,tier,index,id,visitor=null){
  const roll=k=>Game.roll(g.seed,day,area,index,id,k)
- const p=index===0&&knownGuest(day,area),h=p&&holidayOrders[today(day).festivalName]
+ const p=index===0&&(visitor||knownGuest(day,area)),h=p&&holidayOrders[today(day).festivalName]
  const wish=h?{size:h.wish[0],accent:h.wish[1],paper:h.wish[2]}:{size:(g.seed+day+index+area)%3,accent:Math.floor(roll(31)*3),paper:p?p.paper:Math.floor(roll(53)*3)}
  const brief=flowerOptions.map(f=>f.clues[wish[f.key]]).join('，')+'。'
  const limit=studioFee(wish,tier)+Math.floor(roll(79)*2)*craftUnit(tier)
@@ -4398,7 +4944,7 @@ function artVisitor(q){
 // 每日橱窗的顾客和心愿均按日期、商圈及已售序号确定，重复打开不会刷新。
 function windowWish(q,v=artVisitor(q)){
  if(!shift||choose||v.idx>=3)return null
- const {tier,area}=shop(),ids=stockIds(area,tier),n=v.idx
+ const {tier,area}=shop(),ids=shelfIds(shop()),n=v.idx
  const id=n===1&&today(g.day).modern?today(g.day).flower:n===0?17+(g.day-1)%6:ids[(g.day-1+area+n+g.seed)%ids.length]
  const shape=(g.day-1+area+n)%3,need=id===21?1:[3,2,1][tier]
  const name=flowers[id].name,count=q.stems.filter(s=>s.id===id).length
@@ -4407,7 +4953,7 @@ function windowWish(q,v=artVisitor(q)){
  const center=list.some(s=>s.id===id&&Math.hypot(s.x,s.z)<=.075)
  const spread=[span('y')>=.11999,span('x')>=.33999,center][shape]
  const marks=[count>=need,list.length>=5&&spread&&!v.crowded,q.wrap===v.style]
- const done=marks.filter(Boolean).length,fee=[10,18,36][tier]+n*[3,5,8][tier]+(id>=seasonalId?8:0)
+ const done=marks.filter(Boolean).length,fee=[10,18,36][tier]+n*[3,5,8][tier]+(isLimited(id)?8:0)
  const progress=list.length<5?'还要添 '+(5-list.length)+' 枝':v.crowded?'花头太挤，移开一点':
   shape===0?'当前高差 '+Math.floor(span('y')*100+.001)+' 厘米':shape===1?'当前横宽 '+Math.floor(span('x')*100+.001)+' 厘米':center?'主花已居中':'把一枝'+name+'拖到中央'
  const tips=['调「高度」，让最高与最低花头相差至少 12 厘米。','用俯视图将花头向两侧拖开，左右宽度至少 34 厘米。','用俯视图把一枝'+name+'放在距花束中心 7.5 厘米以内。'][shape]
@@ -4441,7 +4987,7 @@ function openWish(){
   [wrapNames[v.style],'当前用的是'+wrapNames[d.q.wrap]+'。'+(v.style?'包装颜色可以自由搭配。':''),'选包装']
  ]
  popup(v.buyer+'的心愿','<div class="wishStory"><small>今日橱窗　'+(v.idx+1)+' / 3　·　'+areas[shop().area].name+'</small>'+
-  '<p>“'+['想给餐桌添一束花','想给妈妈挑份礼物','毕业典礼上要用','周末约会想给她个惊喜','朋友乔迁，想送束花','想给爱花的朋友挑一束','今天是我们的纪念日','婚礼上想用作捧花','想点缀海边派对','想给朋友的新店送花','今晚想用鲜花迎宾','想庆祝结婚周年','想让她想起湖边那次旅行','想用花点缀下午茶','想给朋友打打气','今晚的舞会要用','海边婚礼缺一束捧花','我想带着花去车站接人','窗台上缺一束有香气的花','周末和朋友去野餐','工作室开张需要点喜气','想给即将远行的朋友送花','今晚在星空下过生日','朋友刚搬去北方，想寄给她一枝家乡的春天','外婆记挂着老家的荷塘，想给她个惊喜','想让搬了家的爸妈闻到老院子的桂花香','朋友刚上完夜班，想送她一束暖色的花'][w.id]+'。我喜欢'+w.title+'，能帮我做一束吗？”</p>'+
+  '<p>“'+['想给餐桌添一束花','想给妈妈挑份礼物','毕业典礼上要用','周末约会想给她个惊喜','朋友乔迁，想送束花','想给爱花的朋友挑一束','今天是我们的纪念日','婚礼上想用作捧花','想点缀海边派对','想给朋友的新店送花','今晚想用鲜花迎宾','想庆祝结婚周年','想让她想起湖边那次旅行','想用花点缀下午茶','想给朋友打打气','今晚的舞会要用','海边婚礼缺一束捧花','我想带着花去车站接人','窗台上缺一束有香气的花','周末和朋友去野餐','工作室开张需要点喜气','想给即将远行的朋友送花','今晚在星空下过生日','朋友刚搬去北方，想寄给她一枝家乡的春天','外婆记挂着老家的荷塘，想给她个惊喜','想让搬了家的爸妈闻到老院子的桂花香','朋友刚上完夜班，想送她一束暖色的花','朋友说童年的麦田边总有这种蓝花','想感谢一直陪我练琴的老师','想给新家窗台添一点春意','想让她想起我们看过的那片山雾','想给求婚的那天留一抹红','妹妹明天结婚，想把幸福送给她','想给爷爷的寿宴做一束主桌花','想为湖边的音乐会挑一束花','朋友的新舞剧首演，想把掌声和花一起送给她'][w.id]+'。我喜欢'+w.title+'，能帮我做一束吗？”</p>'+
   '<b>集齐三项，成交多收 '+yen(w.fee)+' 设计费</b></div>'+
   tasks.map(([title,tips,act],i)=>'<div class="wishTask"><div><b>'+(w.marks[i]?'✓ ':'○ ')+title+'</b><small>'+tips+'</small></div>'+
   button('wishGo:'+i,act,'mini',i!==0&&!d.q.stems.length)+'</div>').join('')+
@@ -4525,7 +5071,7 @@ function artEdit(fn,prev=clonePlan(flowerDesk.q)){
  }
  showArt()
 }
-function inSupply(id){return !!flowers[id]&&(id<seasonalId||today(g.day).flower===id)}
+function inSupply(id){return !!flowers[id]&&(id<seasonalId||today(g.day).flower===id||id>=27&&g.shops.some(s=>shelfIds(s).includes(id)))}
 const outOfSeason=q=>q.stems.some(s=>!inSupply(s.id))
 function addStem(id){
  if(!inSupply(id))return note('这枝花还没到花季')
@@ -4545,7 +5091,7 @@ function addStem(id){
 function artPicker(){
  const d=flowerDesk,q=d.q,s=q.stems[d.selected]
  const now=today(g.day)
- const flowersList=[now.flower,...flowers.slice(0,seasonalId).keys()].filter(inSupply).map(id=>button('stem:'+id,'<i style="background:'+flowers[id].color+'"></i>'+flowers[id].name+'<small>'+(id>=seasonalId?seasons[now.season]+'限定 ':'＋ ')+yen(artPrice(id))+' / 枝</small>',id>=seasonalId?'inBloom':'',q.stems.length>=15)).join('')
+ const flowersList=[...flowers.slice(27).map((_,i)=>27+i),now.flower,...flowers.slice(0,seasonalId).keys()].filter(inSupply).map(id=>button('stem:'+id,'<i style="background:'+flowers[id].color+'"></i>'+flowers[id].name+'<small>'+(id>=27?'花廊 ':isLimited(id)?seasons[now.season]+'限定 ':'＋ ')+yen(artPrice(id))+' / 枝</small>',id>=seasonalId?'inBloom':'',q.stems.length>=15)).join('')
  const pick=s?'<div class="artPick"><div class="between"><select aria-label="选择花枝" id="stemPick">'+q.stems.map((p,i)=>'<option value="'+i+'" '+(i===d.selected?'selected':'')+'>'+(i+1)+' · '+flowers[p.id].name+'</option>').join('')+'</select>'+button('pluck','取下','mini')+'</div>'+
   '<label>高度<input id="artHeight" type="range" min="47" max="72" value="'+Math.round(s.y*100)+'"></label><label>朝向<input id="artTurn" type="range" min="-180" max="180" value="'+Math.round(s.turn*180/PI)+'"></label></div>':''
  return '<div class="between"><b>花材 · '+q.stems.length+' / 15 枝</b><small class="trayHint">横滑选花 ›</small><div>'+button('artUndo','撤销','mini',!d.undo.length)+' '+button('emptyArt','清空','mini',!s)+'</div></div>'+
@@ -4971,6 +5517,38 @@ async function giftAction(a){
  }catch(e){status.textContent=e.name==='AbortError'?'已取消分享。':'当前浏览器无法完成操作，请尝试保存花束卡。'}
 }
 // 工作中的散枝另存为草稿。只有按单包好后，才写入可计费的成品配方。
+
+// 长按自动逐枝插至订单数量。轻点、拖动与减枝仍可单独操作。
+let gathering=null,ignoreHoldTap=false
+$('flowerBench').addEventListener('click',e=>{
+ if(ignoreHoldTap&&e.detail&&e.target.closest('[data-act="insert:1"]')){
+  e.preventDefault();e.stopPropagation();ignoreHoldTap=false
+ }
+},true)
+function releaseStems(e){
+ if(!gathering||e?.pointerId!=null&&e.pointerId!==gathering.id)return
+ clearTimeout(gathering.timer);gathering=null
+}
+$('flowerBench').addEventListener('pointerdown',e=>{
+ ignoreHoldTap=false
+ const key=e.target.closest('[data-act="insert:1"]'),desk=flowerDesk
+ if(!key||key.disabled||e.button!==0||!e.isPrimary||!desk||desk.locked||desk.q.count>=requestedCount(desk.job))return
+ releaseStems()
+ const run=gathering={id:e.pointerId,x:e.clientX,y:e.clientY,desk}
+ const add=()=>{
+  if(gathering!==run||flowerDesk!==desk||$('modal').open||shift?.stage!==AT_BENCH||document.hidden)return releaseStems()
+  ignoreHoldTap=true
+  if(desk.q.count<requestedCount(desk.job))updateBundle('count',1)
+  if(desk.q.count<requestedCount(desk.job))run.timer=setTimeout(add,207)
+  else releaseStems()
+ }
+ run.timer=setTimeout(add,365)
+})
+document.addEventListener('pointermove',e=>{
+ if(gathering?.id===e.pointerId&&Math.hypot(e.clientX-gathering.x,e.clientY-gathering.y)>34)releaseStems(e)
+})
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,releaseStems,true)
+window.addEventListener('blur',releaseStems)
 function loadBundle(job){
  const saved=craftBook[job.key+'-draft']
  const ready=chosenRecipe(job)
@@ -5020,7 +5598,7 @@ function showFlowerDesk(){
  const errors=locked?[]:missingParts(job,q)
  const requirementLine=requirement(job).join(' · ')
  const marker=ok=>ok?'<em>✓</em>':''
- const flowersRow='<div class="cutStems"><div><b>主花 · '+f.name+'</b>'+marker(count===want)+'<small>一份花包最多选 7 枝</small></div>'+
+ const flowersRow='<div class="cutStems"><div><b>主花 · '+f.name+'</b>'+marker(count===want)+'<small>按住「插一枝」可插到目标数</small></div>'+
    button('insert:-1','−','removeStem',count===0)+'<strong>'+count+' / '+want+'</strong>'+button('insert:1','＋ 插一枝','main',count>=7)+'</div>'
  const fields=flowerOptions.slice(1).map(opt=>'<fieldset><legend>'+opt.label+marker(q[opt.key]===job.wish[opt.key])+'</legend><div>'+
   opt.names.map((n,j)=>'<button data-act="pick'+opt.key+':'+j+'" aria-pressed="'+(q[opt.key]===j)+'" '+(!count||opt.key==='paper'&&q.accent<0?'disabled':'')+'><i style="background:'+opt.colors[j]+'"></i>'+n+'</button>').join('')+'</div></fieldset>').join('')
@@ -5049,10 +5627,11 @@ function closeFlowerDesk(apply){
   craftBook[job.key]={size:(q.count-3)/2,accent:q.accent,paper:q.paper}
   delete craftBook[job.key+'-draft']
   if(!saveRecipes())saved=false
-  sound('wrap');shift.stage=2;workStart=gameTime;needle=0
+  sound('wrap');shift.stage=2
   save()
  }
  hud()
+ if(apply)showTieDesk()
 }
 
 function deskAction(a,i){
@@ -5142,8 +5721,8 @@ function sampleVase(id){
    face(point(r*cos(a),y-.0018,r*sin(a)),point(r*cos(a),y+.0018,r*sin(a)),point(r*cos(b),y+.0018,r*sin(b)),point(r*cos(b),y-.0018,r*sin(b)),'#c59a5b')
   }
  })
- const size=[.108,.141,.176,.148,.122,.149,.148,.151,.183,.177,.126,.156,.151,.153,.15,.164,.119,.148,.152,.146,.149,.149,.133,.15,.161,.154,.152][id]
- const tall=[4,9,16,17,18,21,23,25].includes(id)
+ const size=[.108,.141,.176,.148,.122,.149,.148,.151,.183,.177,.126,.156,.151,.153,.15,.164,.119,.148,.152,.146,.149,.149,.133,.15,.161,.154,.152,.134,.15,.149,.149,.163,.157,.16,.17,.16][id]
+ const tall=[4,9,16,17,18,21,23,25,32,35].includes(id)
  ;[[0,.565,.116,1,0,tall?.52:1.03],[-.184,.633,-.02,.83,-.71,tall?.26:.87],[.17,.539,-.045,.86,.83,tall?.39:.95]].forEach(([x,y,z,k,a,tilt],j)=>{
   const green=['#4c7038','#738153','#365c42'][j]
   material('leaf',()=>{
@@ -5168,7 +5747,7 @@ function showSpecimen(id){
  const f=flowers[id],s=preview(),d=flowerDesk
  d.job.id=id;d.q={sample:id}
  const where=areas.flatMap((a,j)=>tiers.flatMap((t,k)=>stockIds(j,k).includes(id)?[a.name+' · '+t.name]:[]))
- const location=id>=seasonalId?seasons[id-seasonalId]+'季限定 · '+(inSupply(id)?'今日可在限定花摊售卖或自由插花':'未到花季，可先欣赏'):stockIds(s.area,s.tier).includes(id)?(choose?'该店可进货':'本店可进货'):'可在 '+where[0]+' 进货'
+ const location=id>=27?(shelfIds(s).includes(id)?'本店花廊 · 可进货及定制':tiers[Math.floor((id-27)/3)].name+'第 '+(1+(id-27)%3)+' 次扩建解锁'+(inSupply(id)?' · 已可自由插花':'')):isLimited(id)?seasons[id-seasonalId]+'季限定 · '+(inSupply(id)?'今日可在限定花摊售卖或自由插花':'未到花季，可先欣赏'):stockIds(s.area,s.tier).includes(id)?(choose?'该店可进货':'本店可进货'):'可在 '+where[0]+' 进货'
  const options=flowers.map((b,i)=>button('specimen:'+i,'<i style="background:'+b.color+'"></i>'+b.name,i===id?'chosen':'')).join('')
  const top=$('flowerBench').querySelector('.benchScroll')?.scrollTop||0
  $('flowerBench').innerHTML='<div class="benchScene"><div class="benchTitle"><small>FLEUR　 /　 BOTANIQUE</small><h2>'+f.name+'</h2></div>'+
@@ -5176,7 +5755,7 @@ function showSpecimen(id){
  '<section class="benchPanel specimen"><div class="between"><h2>花材图鉴</h2><small>'+String(id+1).padStart(2,'0')+'　/　'+flowers.length+'</small></div>'+
  '<div class="benchScroll"><div class="sampleGrid">'+options+'</div></div>'+
  '<div class="benchPay"><div class="between"><b>'+f.name+'</b><small>常规花期 '+f.life+' 天 · 参考价 '+yen(f.price)+' / 束</small></div><small>'+location+'</small>'+
- '<div class="row">'+button('backDesk','回花架')+button('useSample',inSupply(id)?'插一枝　'+yen(artPrice(id)):seasons[id-seasonalId]+'季开放','main',!inSupply(id))+'</div></div></section>'
+ '<div class="row">'+button('backDesk','回花架')+button('useSample',inSupply(id)?'插一枝　'+yen(artPrice(id)):id>=27?'扩店解锁':seasons[id-seasonalId]+'季开放','main',!inSupply(id))+'</div></div></section>'
  const box=$('flowerBench').querySelector('.benchScroll'),active=box.querySelector('.chosen')
  box.scrollTop=top
  if(active.offsetTop<box.scrollTop||active.offsetTop+active.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=active.offsetTop-box.clientHeight/2
@@ -5592,7 +6171,7 @@ function networkPanel(rec,sales){
  }else{
   const best=rows.reduce((a,b)=>a.profit>=b.profit?a:b)
   result+='<p class="muted">'+(rows.length>1?'利润最高的是'+areas[best.area].name+'店。':'')+'以上为打烊时的门店记录。'+(sales&&sales.paid?'定制单由'+areas[sales.area].name+'店交付。':'')+'</p>'
-  result+='<details><summary>查看各店花材销量与报损</summary>'+rows.map(r=>'<h3>'+areas[r.area].name+'</h3><table><tr><th>花材</th><th>售出</th><th>报损</th><th>余量</th><th>收入</th></tr>'+r.detail.map((d,i)=>'<tr><td>'+flowers[i===4?today(rec.day).flower:stockIds(r.area,r.tier)[i]].name+'</td><td>'+d.n+'</td><td>'+d.bad+'</td><td>'+d.remain+'</td><td>'+yen(d.rev)+'</td></tr>').join('')+showcase(rec.day,r.area).sales.map(s=>'<tr><td>橱窗 · '+esc(s.name)+'</td><td>1</td><td>—</td><td>—</td><td>'+yen(s.price)+'</td></tr>').join('')+'</table>').join('')+'</details>'
+  result+='<details><summary>查看各店花材销量与报损</summary>'+rows.map(r=>'<h3>'+areas[r.area].name+'</h3><table><tr><th>花材</th><th>售出</th><th>报损</th><th>余量</th><th>收入</th></tr>'+r.detail.map((d,i)=>!d?'':'<tr><td>'+flowers[reportFlower(r,i,rec.day)].name+'</td><td>'+d.n+'</td><td>'+d.bad+'</td><td>'+d.remain+'</td><td>'+yen(d.rev)+'</td></tr>').join('')+showcase(rec.day,r.area).sales.map(s=>'<tr><td>橱窗 · '+esc(s.name)+'</td><td>1</td><td>—</td><td>—</td><td>'+yen(s.price)+'</td></tr>').join('')+'</table>').join('')+'</details>'
  }
  return result
 }
@@ -5634,7 +6213,7 @@ function closingReport(day){
  popup('第 '+day+' 天 · 营业总结','<section class="ledger closeReport">'+focus+split+details+registerReport(rec)+
   (s?.unfilled?'<p>本日未交付定制单 '+s.unfilled+' 笔。</p>':'')+
   '<div class="closeActions">'+button('reportIncome:'+day,'营业明细')+button('visitLog:'+day,'顾客评价')+(canBuy?button('start','第 '+g.day+' 天进货','main'):button('close','返回花店','main'))+'</div>'+
-  recap(rec)+news+'</section>')
+  (canBuy?shopProgress(shop()):'')+recap(rec)+news+'</section>')
 }
 function dashboard(tab='income',day=g.day){
  const rec=g.records.find(r=>r.day===day),sales=rec?rec.service:customSales(shop()||{})
@@ -5652,7 +6231,7 @@ function dashboard(tab='income',day=g.day){
 }
 
 // 0–3 沿用已接单的取花、去工作台、系结、交付。
-// 负数的四个位记录尚未上架的花包，刷新后不会丢掉摆好的花。
+// 负数的低七位记录尚未上架的花包，刷新后不会丢掉摆好的花。
 const WAITING=4, AT_BENCH=5, DELIVERED=6, AT_TILL=7
 const sorting=()=>!!shift&&shift.stage<0
 const preparing=()=>sorting()||shift?.stage===DELIVERED
@@ -5665,65 +6244,293 @@ function rackQty(s,i){
  return qty(s.stock[i])+(waiting?0:s.buy[i])-(s.orders||[]).filter(o=>o.i===i&&o.served).length-taken
 }
 function revealStock(){
- for(let i=0;i<4;i++)refreshPart(i)
+ for(let i=0;i<shop().stock.length;i++)refreshRack(i)
+}
+
+let gentleDay=true
+try{gentleDay=localStorage.getItem(storageKey+'.pace')!=='timed'}catch{}
+function choosePace(mode){
+ if(shift?.stage!==DELIVERED)return
+ gentleDay=mode==='slow'
+ try{localStorage.setItem(storageKey+'.pace',gentleDay?'slow':'timed')}catch{}
+ sound('leaf');hud()
+}
+function prepareStems(i){
+ if(!sorting()||selectedBatch!==i||!inCrate(i)||isTended(g,shop(),i))return
+ hero.goal=null;keys.clear()
+ showStemCare(i,shelfIds(shop())[i])
+}
+function openSign(){
+ const tag=document.createElement('div')
+ tag.className='doorTag'
+ tag.innerHTML='<small>F L E U R</small><b>营业中</b>'
+ $('overlay').appendChild(tag);setTimeout(()=>tag.remove(),1850)
+}
+function bouquetThumb(q,id){
+ const photo=flowerPhoto(q,id),canvas=document.createElement('canvas')
+ canvas.width=canvas.height=224
+ canvas.getContext('2d').drawImage(photo,0,0,224,224)
+ return '<img alt="'+flowers[id].name+' 花束参考" src="'+canvas.toDataURL('image/jpeg',.9)+'">'
+}
+function thankYou(q,stars){
+ const j=q.bill.job,w=requirement(j)
+ const words=stars<4?'这束花很美，下回能早点来取就好了。':q.bill.thanks?'我说过的小心愿，你真的记住了。':
+  ['是我想要的'+w[2]+'，和'+flowers[j.id].name+'好配。','连'+w[1]+'也放进去了，正好可以摆在窗边。','就喜欢这种'+w[2]+'。谢谢你替我把心意包好。','这束'+flowers[j.id].name+'拿在手里刚刚好。'][(j.id+q.no+g.day)%4]
+ return '<div class="thankLine">“'+words+'”</div>'
 }
 function openDoors(){
  if(shift?.stage!==DELIVERED)return
  const s=shop()
  const mask=s.buy.reduce((v,n,i)=>n?v|(1<<i):v,0)
  sound('door')
- if(!mask)return receiveVisitors()
+ if(!mask){openSign();return receiveVisitors()}
  shift.stage=-mask
  selectBatch(batchList()[0])
+ openSign()
  save()
 }
 function batchList(){
  const s=shop()
- return [0,1,2,3].filter(i=>s.buy[i]>0).sort((i,j)=>Game.roll(g.seed,g.day,i,370)-Game.roll(g.seed,g.day,j,370))
+ return s.buy.map((_,i)=>i).filter(i=>s.buy[i]>0).sort((i,j)=>Game.roll(g.seed,g.day,i,370)-Game.roll(g.seed,g.day,j,370))
 }
 function selectBatch(i){
  if(!inCrate(i))return
  selectedBatch=i;hero.goal=null;hud()
+}
+function stemCarePortrait(canvas,id){
+ const old=flowerDesk
+ let flowersMesh
+ try{
+  flowerDesk={job:{id}}
+  const tall=[4,9,16,17,18,21,23,25,32,35].includes(id)
+  const spread=[0,19,22,27].includes(id)
+  flowersMesh=build(()=>{
+   material('plaster',()=>box(0,.44,-.81,1.4,1.03,.05,'#dfdcc4'))
+   material('wood',()=>box(0,.092,-.77,1.4,.232,.065,'#b9875c'))
+   group(-.5,0,0,0,1,()=>{
+    const cuts=[[192,133,224,-6,-.41,.83],[227,289,231,-8,.38,.87],[210,212,253,52,.14,1]]
+    cuts.forEach(([foot,x,y,z,a,k],j)=>{
+     foot/=420;x/=420;y/=420;z/=420
+     const r=(tall?49:spread?43:61)*k/420,tilt=tall?.57:1.15
+     const q=stemEnd(id,x,y,z,r,a,tilt)
+     const stem=[foot,73/420,0],middle=[foot+(q[0]-foot)*.29,139/420,q[2]*.45]
+     const green=['#587233','#81924a','#47683e'][j]
+     material('leaf',()=>{
+      rod(...stem,...middle,2.9/420,green,12)
+      rod(...middle,...q,2.7/420,green,12)
+      for(let u=0;u<4;u++){
+       const p=[.01,.12,.22,.32][u],side=((u+j)%2?1:-1)
+       const s=middle.map((v,b)=>v+(q[b]-v)*p)
+       blade(...s,side*(52+12*j+u*8)/420,([9,32,-7,17][u]+(tall?13:0))/420,(9-18*u)/420,(tall?10:15+u)/420,foliage[(j*2+u)%7],.041,.019)
+      }
+      for(let u=0;u<4;u++)blade(...q,.031*cos(u*1.57),.026,.031*sin(u*1.57),.014,green,.016,.007)
+     })
+     material('petal',()=>flowerHead(id,x,y,z,r,a,tilt,57+j,1))
+    })
+   })
+  })
+  cv.width=canvas.width=840;cv.height=canvas.height=680
+  X=[2,0,0,0];Y=[0,840/340,0,-1];Z=[0,0,-.032,0]
+  paint([[flowersMesh]],0)
+  canvas.getContext('2d').drawImage(cv,0,0)
+ }finally{
+  flowerDesk=old
+  if(flowersMesh)gl.deleteBuffer(flowersMesh.v)
+  render3d()
+ }
+}
+function showStemCare(i,id){
+ const f=flowers[id]
+ const tasks=[['摘叶','向下轻抚，摘去水线以下的叶子','摘去底叶','leaf'],
+  ['斜剪','沿虚线划过，斜剪枝脚','剪短枝脚','snip'],
+  ['补水','轻点花瓶，添一汪清水','注入清水','place']]
+ const lowerLeaf=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k} 1)">
+  <path d="M0 0Q12 -7 24 -6Q56 -40 101 -16Q75 18 24 -3L0 3" fill="url(#scLeaf)"/>
+  <path d="M22 -5Q57 -15 101 -16Q73 18 22 -5" fill="#264d36" opacity=".55"/>
+  <path d="M2 0Q47 -11 98 -16M42 -9L59 -19M57 -12L72 -21M65 -12L77 -9M45 -10L66 -4" stroke="#d6d88b" stroke-width=".9" opacity=".68" fill="none"/>
+ </g>`
+ const drops=Array.from({length:16},(_,j)=>`<circle cx="${162+(j*59)%96}" cy="${258+(j*31)%52}" r="${1+j%4}" stroke="#f7ffff" fill="#d2ffff" fill-opacity=".32" opacity=".7"/>`).join('')
+ popup(f.name+' · 醒花',`<section class="stemCare" data-step="0">
+ <div class="stemCareMat">
+  <canvas aria-hidden="true"></canvas>
+  <svg viewBox="0 0 420 340" aria-hidden="true">
+   <defs>
+    <filter id="scDiffuse"><feGaussianBlur stdDeviation="7"/></filter>
+    <linearGradient id="scLeaf" x2="1" y2="1"><stop stop-color="#afb566"/><stop offset=".45" stop-color="#6b8b42"/><stop offset="1" stop-color="#305930"/></linearGradient>
+    <linearGradient id="scGlass"><stop stop-color="#bedbd5" stop-opacity=".8"/><stop offset=".13" stop-color="#edf8f7" stop-opacity=".48"/><stop offset=".45" stop-color="#b2d0ce" stop-opacity=".11"/><stop offset=".9" stop-color="#9aa799" stop-opacity=".46"/><stop offset="1" stop-color="#f8faff" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="scAqua" x2="0" y2="1"><stop stop-color="#d3f6f1" stop-opacity=".52"/><stop offset=".6" stop-color="#75b8b5" stop-opacity=".83"/><stop offset="1" stop-color="#4b7c76"/></linearGradient>
+    <linearGradient id="scSteel" x2=".4" y2="1"><stop stop-color="#505b55"/><stop offset=".25" stop-color="#9cabb1"/><stop offset=".42" stop-color="#fafbf7"/><stop offset=".63" stop-color="#7c817c"/><stop offset="1" stop-color="#363c3c"/></linearGradient>
+    <clipPath id="scVase"><path d="M143 201L154 311Q210 331 266 311L277 201Z"/></clipPath>
+   </defs>
+   <g opacity=".15" filter="url(#scDiffuse)" fill="#fffbe6">
+    <path d="M54 0h46L-36 240H-82ZM121 0h31L-5 258H-35ZM320 0h36L141 351H83ZM390 0h55L229 351H163Z"/>
+   </g>
+   <ellipse cx="217" cy="316" rx="74" ry="8" filter="url(#scDiffuse)" fill="#37210b" opacity=".39"/>
+   <g class="careTails">${[192,210,227].map((x,j)=>`<path d="M${x} 265l${(1-j)*6} 48" stroke="${['#597437','#496a3d','#7e9249'][j]}" stroke-width="5.6"/>`).join('')}</g>
+   <g class="careLeaves">${lowerLeaf(189,221,-1)+lowerLeaf(231,231,.87)+lowerLeaf(210,248,-.76)}</g>
+   <g class="careTool carePluck">
+    <path d="M86 215v42m-9 -10 9 10 9 -10" stroke="#fffbea" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <circle class="careTarget" cx="86" cy="236" r="25"/>
+   </g>
+   <g class="careTool careShears">
+    <path d="M85 288L260 257" stroke="#fffcdf" stroke-width="2.3" stroke-dasharray="7 6"/>
+    <g transform="translate(259 257) rotate(-10)">
+     ${[-1,1].map(s=>`<g transform="scale(1 ${s})"><g class="careBlade" style="transform:rotate(15deg)">
+      <path d="M27 1C10 7 -57 -2 -95 -1Q-62 -18 -4 -7L27 -4Z" fill="url(#scSteel)" stroke="#656053"/>
+      <path d="M-93 -1Q-48 -6 -21 -2L-5 0Z" fill="#fffcf0"/>
+      <path d="M11 -2L34 -2Q37 3 64 3C104 4 103 28 74 29Q47 31 27 6L11 4Z" stroke="#18382d" stroke-width="2" fill="#335948" fill-rule="evenodd"/>
+      <ellipse cx="68" cy="16" rx="19" ry="8" fill="#c49d75" stroke="#193f33" stroke-width="2"/>
+     </g></g>`).join('')}
+     <circle r="8" fill="#665135"/><circle r="6" fill="#d4ad72"/><path d="M-4 3L4 -3" stroke="#664527" stroke-width="2"/>
+    </g>
+   </g>
+   <g class="careGlass">
+    <ellipse cx="220" cy="320" rx="84" ry="9" fill="#482612" opacity=".15"/>
+    <ellipse cx="210" cy="203" rx="70" ry="11" fill="#daeee8" fill-opacity=".21" stroke="#eff7e4" stroke-width="2.1"/>
+    <path d="M140 203L151 313Q155 335 269 317L280 203Q210 224 140 203Z" fill="url(#scGlass)" stroke="#deece5" stroke-width="2"/>
+    <g clip-path="url(#scVase)">
+     <g class="carePool">
+      <path d="M139 235H281V330H139Z" fill="url(#scAqua)"/>
+      <ellipse cx="210" cy="235" rx="65" ry="10" fill="#ade7dd" opacity=".68" stroke="#f0ffff" stroke-width="2"/>
+      <g fill="none" stroke="#efffff" stroke-width="1.8">
+       <ellipse cx="235" cy="235" rx="20" ry="5"/><ellipse cx="235" cy="235" rx="33" ry="8" opacity=".62"/>
+      </g>
+      <g class="careBubble">${drops}</g>
+     </g>
+    </g>
+    <path d="M150 212l9 92M157 224l3 39M268 225l-7 77M166 312q22 8 57 4" fill="none" stroke="#f6ffff" stroke-width="3.2" opacity=".69" stroke-linecap="round"/>
+    <path d="M140 203Q210 225 280 203" fill="none" stroke="#f9fff5" stroke-width="3"/>
+    <circle cx="210" cy="264" r="30" class="careTarget carePour careTool"/>
+   </g>
+   <g class="careJet" opacity="0" fill="none" stroke-linecap="round">
+    <path d="M388 -5Q262 68 235 232" stroke="#b5f4ed" stroke-width="11" opacity=".72"/>
+    <path d="M388 -5Q262 68 235 232" stroke="#fff" stroke-width="3" stroke-dasharray="27 10"/>
+   </g>
+  </svg>
+ </div>
+ <div class="stemCareAside">
+  <div class="stemCareSteps">${tasks.map(t=>'<span>'+t[0]+'</span>').join('')}</div>
+  <b aria-live="polite"></b>
+  <small>这批新花的保鲜期多一天</small>
+  <div class="row"><button data-act="close">稍后再做</button><button class="main stemCareNext"></button></div>
+ </div></section>`)
+ const panel=$('modal').querySelector('.stemCare'),find=s=>panel.querySelector(s)
+ stemCarePortrait(find('canvas'),id)
+ const mat=find('.stemCareMat'),next=find('.stemCareNext'),steps=panel.querySelectorAll('.stemCareSteps span')
+ let step=0,busy=false,touch
+ function refresh(){
+  panel.dataset.step=step
+  steps.forEach((node,n)=>{
+   node.toggleAttribute('aria-current',n===step)
+   node.classList.toggle('done',n<step)
+   node.textContent=(n<step?'✓ ':'')+tasks[n][0]
+  })
+  find('b').textContent=tasks[step]?.[1]||'花枝喝饱水了'
+  next.textContent=tasks[step]?.[2]||'醒花完成'
+ }
+ function movePart(selector,frames,time,delay=0){
+  for(const node of panel.querySelectorAll(selector))node.animate(frames,{duration:time,delay,fill:'forwards',easing:'ease-out'})
+ }
+ function advance(fraction=0){
+  if(busy||!panel.isConnected||!$('modal').open||step>=3)return
+  busy=true;next.disabled=true
+  sound(tasks[step][3])
+  if(step===0){
+   movePart('.careLeaves',[{transform:'translateY('+fraction*28+'px)'},{transform:'translateY(96px)',opacity:0}],330)
+  }else if(step===1){
+   movePart('.careBlade',[{transform:'rotate('+(15-12*fraction)+'deg)'},{transform:'rotate(0deg)'}],156)
+   movePart('.careTails',[{transform:'translateY(0)'},{transform:'translateY(60px)',opacity:0}],212,138)
+  }else{
+   movePart('.careJet',[{opacity:fraction,strokeDashoffset:0},{opacity:1,offset:.2},{opacity:.98,offset:.81},{opacity:0,strokeDashoffset:-130}],650)
+   movePart('.careBubble',[{transform:'translateY(24px)'},{transform:'translateY(-17px)',opacity:.16}],700)
+   step++;refresh()
+  }
+  setTimeout(()=>{
+   if(!panel.isConnected||!$('modal').open)return
+   if(step===3){
+    $('modal').close()
+    finishCare(i)
+    return
+   }
+   step++;refresh()
+   busy=false;next.disabled=false
+  },step===3?840:342)
+ }
+ mat.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||busy)return
+  mat.setPointerCapture(e.pointerId)
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.max(40,mat.clientWidth*.22),fraction:0}
+ })
+ function preview(v){
+  if(step===0)find('.careLeaves').style.transform='translateY('+v*28+'px)'
+  if(step===1)for(const b of panel.querySelectorAll('.careBlade'))b.style.transform='rotate('+(15-12*v)+'deg)'
+  if(step===2)find('.careJet').style.opacity=v
+ }
+ mat.addEventListener('pointermove',e=>{
+  if(touch?.id!==e.pointerId)return
+  const d=step===1?Math.abs(e.clientX-touch.x):e.clientY-touch.y
+  preview(touch.fraction=clamp(d/touch.span,0,1))
+ })
+ mat.addEventListener('lostpointercapture',e=>{
+  if(touch?.id===e.pointerId){touch=null;preview(0)}
+ })
+ mat.addEventListener('pointerup',e=>{
+  if(touch?.id!==e.pointerId)return
+  const v=touch.fraction;touch=null;advance(v)
+ })
+ next.addEventListener('click',()=>{if(!touch)advance()})
+ // 滑动手势结束后，部分触屏浏览器会吞掉紧随其后的合成 click。
+ for(const exit of $('modal').querySelectorAll('[data-act="close"]')){
+  exit.addEventListener('pointerup',e=>{
+   if(e.isPrimary&&e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('button')===exit){
+    e.preventDefault();$('modal').close()
+   }
+  })
+ }
+ refresh()
 }
 function stockShelf(i){
  if(!inCrate(i)||selectedBatch!==i||!shop().buy[i])return
  const remaining=(-shift.stage)&~(1<<i)
  sound('place')
  if(!remaining){receiveVisitors(i);return}
- shift.stage=-remaining;refreshPart(i)
+ shift.stage=-remaining;refreshRack(i)
  selectBatch(batchList().find(inCrate))
+ $('pin'+rackPlace(i))?.classList.add('stocked')
  save()
 }
 function receiveVisitors(lastShelf){
  shift.stage=WAITING
- if(lastShelf!==undefined)refreshPart(lastShelf)
+ if(lastShelf!==undefined)refreshRack(lastShelf)
  rememberVisit(shop())
  save();hud();showRequest()
 }
 function prepView(s){
  const m=market(g,s),delivery=shift.stage===DELIVERED,all=batchList()
+ if(delivery)freshThumbnails(shelfIds(s))
  const left=all.filter(inCrate)
  if(!delivery&&!inCrate(selectedBatch))selectedBatch=left[0]
  const i=selectedBatch
  const item=m.lines[i]
  const amount=s.buy.reduce((t,n)=>t+n,0)
- $('labels').innerHTML=m.lines.map((k,j)=>'<button id="pin'+j+'" data-act="walk:'+j+'" class="shelfPin'+(!delivery&&inCrate(j)?' emptyRack':'')+'">'+(rackQty(s,j)?k.name+' · '+rackQty(s,j):k.name)+(delivery?'':inCrate(j)?' ↑':s.buy[j]?' ✓':'')+'</button>').join('')
+ $('labels').innerHTML=m.lines.map((k,j)=>'<button id="pin'+rackPlace(j)+'" data-act="walk:'+rackPlace(j)+'" class="shelfPin'+(!delivery&&inCrate(j)?' emptyRack':'')+(j===i&&!delivery?' hot':'')+'">'+k.name+(delivery?'':inCrate(j)?' ↑':s.buy[j]?' ✓':'')+'</button>').join('')
  $('side').innerHTML='<div class="panel shiftSide"><div class="badge">'+(delivery?'花市送达 · 已进货':'整理花材 · '+(all.length-left.length)+' / '+all.length)+'</div><h3>'+(delivery?amount+' 束到店':item.name+' × '+s.buy[i])+'</h3><small>'+
  (delivery?'本店已扣 '+yen(m.total)+'<br>花款 '+yen(m.spend)+' · 费用 '+yen(m.total-m.spend)+(m.stand?'<br>限定花另备 '+m.stand.quantity+' 束':''):
  '花期 '+(item.life+(s.cool?1:0))+' 天'+(item.expired?' · 临期 '+item.expired+' 束优先卖':'')+(s.deal&&item.dealQ?'<br>团购预留 '+item.dealQ+' 束':'')+'<br>把选好的花放到同名花架')+'</small></div>'
  if(delivery){
-  $('bottom').innerHTML='<div class="panel openCounter">'+counterSteps(1)+'<div class="actions openSign"><div><b>今日进货完成</b><small>'+(amount?'开门后先整理花材，再接单':'没有新货，直接用店内库存接单')+'</small></div>'+button('doors','开门营业','gold')+'</div></div>'
+  $('bottom').innerHTML='<div class="panel openCounter">'+counterSteps(1)+'<div class="paceTabs">'+button('pace:slow','舒心经营',gentleDay?'main':'')+button('pace:timed','计时挑战',gentleDay?'':'main')+'</div><div class="actions openSign"><div><b>'+amount+' 份新花到店</b><small>'+(gentleDay?'只算走动时间，随时停下歇一歇':'接单后开始计时，插花与系结时暂停')+'</small></div>'+button('doors','开门营业','gold')+'</div></div>'
   return
  }
- const buttons=all.map(j=>'<button data-act="batch:'+j+'" aria-pressed="'+(j===i)+'" '+(inCrate(j)?'':'disabled')+'>'+bloom(m.lines[j])+'<span>'+m.lines[j].name+'<small>'+(inCrate(j)?s.buy[j]+' 束':'已上架 ✓')+'</small></span></button>').join('')
- $('bottom').innerHTML='<section class="panel receiving">'+counterSteps(2)+'<div class="crateHead"><b>到货箱</b><small id="how">拖到同名花架，或选花后点花架</small></div><div class="batchRow">'+buttons+'</div>'+
-  button('interact','把'+item.name+'放上花架　›','main wide shelfAction')+'</section>'
+ const buttons=all.map(j=>'<button data-act="batch:'+j+'" aria-pressed="'+(j===i)+'" '+(inCrate(j)?'':'disabled')+'>'+flowerTile(m.lines[j])+'<span>'+m.lines[j].name+'<small>'+(inCrate(j)?s.buy[j]+' 束':'已上架 ✓')+'</small></span></button>').join('')
+ $('bottom').innerHTML='<section class="panel receiving">'+counterSteps(2)+'<div class="crateHead"><b>到货箱</b><small id="how">拖到同名花架，或选花后点花架</small></div><div class="batchRow'+(all.length>4?' manyLots':'')+'">'+buttons+'</div>'+
+  '<div class="stemActions">'+button('care:'+i,isTended(g,s,i)?'已醒花 ✓':'醒花 · 保鲜 +1 天','shelfAction',!!isTended(g,s,i))+button('interact',item.name+'上架　›','main shelfAction')+'</div></section>'
 }
 function putBatchAt(i){
  if(!sorting()||closeup>=0)return
- if(i!==selectedBatch||!inCrate(i)){sound('snip');return note('手里是'+names()[selectedBatch]+'，请放到同名花架')}
- setDestination(places[i][0],places[i][1],i)
- if($('how'))$('how').textContent='正在整理'+names()[i]+'…'
+ if(i!==selectedBatch||!inCrate(i)){sound('snip');return note('手里是'+names()[rackPlace(selectedBatch)]+'，请放到同名花架')}
+ const target=rackPlace(i)
+ setDestination(places[target][0],places[target][1],target)
+ if($('how'))$('how').textContent='正在整理'+names()[rackPlace(i)]+'…'
 }
 $('bottom').addEventListener('pointerdown',e=>{
  const el=e.target.closest('[data-act^="batch:"]')
@@ -5733,10 +6540,10 @@ $('bottom').addEventListener('pointerdown',e=>{
 })
 function rackUnder(x,y){
  const pin=document.elementFromPoint(x,y)?.closest('.shelfPin')
- if(pin)return Number(pin.id.slice(3))
+ if(pin)return rackSlot(Number(pin.id.slice(3)))
  let best=-1,r=Infinity
- for(let i=0;i<4;i++){
-  const [px,py]=project(places[i][2],1.05,places[i][4])
+ for(let i=0;i<shop().stock.length;i++){
+  const p=places[rackPlace(i)],[px,py]=project(p[2],1.05,p[4])
   const dist=Math.hypot((px-x)*.82,py-y)
   if(dist<Math.max(36,1.15*scale)&&dist<r){best=i;r=dist}
  }
@@ -5751,7 +6558,7 @@ $('bottom').addEventListener('pointermove',e=>{
   a.ghost.innerHTML=a.el.innerHTML;document.body.appendChild(a.ghost)
  }
  const i=rackUnder(e.clientX,e.clientY)
- document.querySelectorAll('.shelfPin').forEach(b=>b.classList.toggle('rackTarget',b.id==='pin'+i))
+ document.querySelectorAll('.shelfPin').forEach(b=>b.classList.toggle('rackTarget',b.id==='pin'+rackPlace(i)))
  a.ghost.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-100%)'
 })
 function finishBatch(e){
@@ -5777,9 +6584,9 @@ function showRequest(){
  if(!order()||shift.stage!==WAITING)return
  const job=currentCommission(),v=guestJob(),s=shop(),price=s.prices[order().i],w=requirement(job),f=flowers[job.id]
  popup('顾客订单　'+(shift.at+1)+' / '+s.orders.length,
-  counterSteps(3)+'<div class="slip"><div class="clientHead">'+bloom(f)+'<div><small>'+clientName()+' · '+(v?.event||v?.rank||'到店定制')+'</small><h3>'+(v?.title||occasions[job.id])+'</h3></div></div>'+
+  counterSteps(3)+'<div class="slip"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||v?.rank||'到店定制')+'</small><h3>'+(v?.title||occasions[job.id]||f.gift)+'</h3></div></div>'+
   '<p>“想要一束'+f.name+'，'+job.brief+'”</p><div class="billLines">'+pair('主花',w[0])+pair('配花',w[1])+pair('包装纸',w[2])+'</div>'+
-  pair('花款 ＋ 设计费上限',yen(price+job.limit))+'<small>接单后再计时。一包做一束，含配花和包装。</small></div>'+
+  pair('花款 ＋ 设计费上限',yen(price+job.limit))+'<small>'+(gentleDay?'慢慢来，手作不限时。':'接单后开始计时。')+'每束用一包主花，含配花和包装。</small></div>'+
   '<div class="row">'+button('close','先看看')+button('acceptOrder:'+shift.at,'接下订单','main')+'</div>')
 }
 function takeRequest(i){
@@ -5792,20 +6599,22 @@ function serviceHUD(s,o){
  const stepName=waiting?'待接单':step===0?'取花':step===3||step===AT_TILL?'结账':'扎花'
  const inStock=rackQty(s,o.i)
  const amount=s.prices[o.i]+studioFee(job.wish,job.tier)
- const ribbon='<div class="bowMeter"><b>指针进入绿色区域时系结</b><div><i></i><span id="needle"></span></div></div>'
+ const ribbon='<div class="goal"><b>最后一道手工</b><br><small>拉动缎带，给花束系个蝴蝶结</small></div>'
  $('side').innerHTML='<section class="panel orderNote"><div class="badge guestBadge">'+stepName+'　'+(shift.at+1)+' / '+s.orders.length+' · '+clientName()+'</div>'+
   '<h3>'+w[0]+'</h3><div>'+w[1]+' · '+w[2]+'</div><small>'+(step===0?'架上 '+inStock+' 包 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
-  (!waiting?'<div class="time"><div id="patience" class="fill"></div></div>'+guestTicket():'')+
+  (!waiting?(gentleDay?'':'<div class="time"><div id="patience" class="fill"></div></div>')+guestTicket():'')+
   (step===3||step===AT_TILL?button('craft','查看成品','mini wide'):'')+'</section>'
- $('bottom').innerHTML='<div class="panel actions">'+(step===2?ribbon:
+ $('bottom').innerHTML='<div class="panel workRoute">'+counterSteps(step===3||step===AT_TILL?5:waiting||step===0?3:4)+'<div class="actions">'+(step===2?ribbon:
   '<div class="goal"><b>'+stepName+'　·　'+w[0]+'</b><br><small id="how">'+(hero.goal?'店主正在移动…':waiting?'查看顾客的花材和包装要求':step===0?'点花架取一包主花':step===1||step===AT_BENCH?'按订单插花，再包好花束':'到收银台核对小票并收款')+'</small></div>')+
-  button('interact',tip()+'　›','gold')+'</div>'
+  button('interact',tip()+'　›','gold')+'</div></div>'
 }
 function hud(){
  const s=preview(),a=areas[s.area],t=tiers[s.tier],d=today(g.day),o=order()
  const balance=liveCash()
  $('heads').innerHTML='<div class="title panel"><div class="flower">✿</div><div><h1>'+(choose?'花间日记 3D':a.name+' · '+t.name)+'</h1><small>'+(choose?'选择店址和经营路线':'第 '+g.day+' 天 '+(d.modern?seasons[d.season]+' · '+d.w+' '+d.degrees+'°':'周'+d.week+' · '+d.w)+(d.festivalName?' · '+d.festivalName:''))+'</small></div></div>'+ledgerBar()+'<div class="stats panel"><span class="coin">¥</span><div><small>'+(shift?'开支扣除后现金':'可用现金')+'</small><div class="cash">'+yen(balance)+'</div></div>'+button('menu','☰','mini')+'</div>'
  $('tools').innerHTML=(closeup<0?(choose?button('compare','选址测算','main'):'')+button('design','设计花店',choose?'':'main')+button('openArt','自由插花')+button('letters','花店手记')+(d.modern?button('forecast','四季花历'):''):button('catalogue','花材图鉴','main'))+button('near',closeup<0?'近看花材':'回到全景')+button('home','重置视角')+button('help','？ 玩法')+(shift?button('finish','交班 / 打烊'):'')+(!saved?'<span class="pill red">存档不可用</span>':'')
+ $('tools').classList.remove('expanded')
+ if(o&&closeup<0)$('tools').innerHTML+=button('follow',frameShop?'跟随操作':'全店视角')+button('fold','更多')
  if(preparing()){
   $('tools').innerHTML=button('home','重置视角')+button('help','？ 玩法')
   $('hint').textContent='拖动画面旋转 · 滚轮缩放'
@@ -5814,7 +6623,7 @@ function hud(){
  $('labels').innerHTML=names().map((n,i)=>'<button data-act="walk:'+i+'" id="pin'+i+'" class="'+(i===needs()?'hot':'')+'">'+(i===needs()?'◆ ':'')+n+'</button>').join('')
  if(closeup>=0){
   $('labels').innerHTML='';$('side').innerHTML=''
-  $('bottom').innerHTML='<div class="panel row">'+button('prev','‹')+'<div style="min-width:106px;text-align:center"><b>'+names()[closeup]+'</b><br><small>'+yen(s.prices[closeup])+' / 束</small></div>'+button('next','›')+button('home','返回店内','main')+'</div>'
+  $('bottom').innerHTML='<div class="panel row">'+button('prev','‹')+'<div style="min-width:106px;text-align:center"><b>'+names()[rackPlace(closeup)]+'</b><br><small>'+yen(s.prices[closeup])+' / 束</small></div>'+button('next','›')+button('home','返回店内','main')+'</div>'
   return
  }
  $('side').innerHTML='';$('hint').textContent=choose?'拖动画面旋转 · 滚轮缩放':'WASD 走动 · E 互动 · 拖动旋转'
@@ -5828,24 +6637,28 @@ function hud(){
   serviceHUD(s,o)
  }else{
   const m=market(g,s)
-  $('side').innerHTML='<div class="panel"><div class="badge">准备进货 · '+g.shops.length+' 家店</div><h3>'+a.type+'</h3><small>预计零售 '+m.traffic+' 束'+(m.stand?'<br>'+salesChannels[m.stand.mode]+' · '+flowers[m.stand.id].name+' × '+m.stand.quantity:'')+'<br>本店支出 '+yen(m.total)+'<br>预计利润 '+yen(outlook(s).profit)+'</small><div style="margin-top:8px">'+button('market','经营计划','mini wide main')+'</div></div>'
+  $('side').innerHTML='<div class="panel"><div class="badge">准备进货 · '+g.shops.length+' 家店</div><h3>'+wingNames[wingCount(s)]+' · '+floorArea(s)+' ㎡</h3><small>预计零售 '+m.traffic+' 束'+(m.stand?'<br>'+salesChannels[m.stand.mode]+' · '+flowers[m.stand.id].name+' × '+m.stand.quantity:'')+'<br>本店支出 '+yen(m.total)+'<br>预计利润 '+yen(outlook(s).profit)+'</small><div style="margin-top:8px">'+button('market','经营计划','mini wide main')+'</div></div>'
   $('bottom').innerHTML='<div class="panel actions"><div class="goal">全店预算 <b>'+yen(reserve(g))+'</b><br><small>其他分店由店员照看</small></div>'+button('chain','门店 '+g.shops.length+'/'+areas.length)+button('add','开分店','',!hasLot())+button('start','去进货','gold')+'</div>'
  }
 }
-function start(){
+function start(preferred){
  if(shift||choose)return
  if(limits(g))return manage()
  const s=shop()
- const candidates=market(g,s).lines.map((k,i)=>Math.min(Math.max(0,k.have+s.buy[i]-(s.deal?k.dealQ:0)),customerCount(g,s,k)))
- const orders=[]
+ const m=market(g,s)
+ const candidates=m.lines.map((k,i)=>Math.min(Math.max(0,k.have+s.buy[i]-(s.deal?k.dealQ:0)),customerCount(g,s,k)))
+ const orders=[],n=m.lines.length
+ const front=candidates[preferred]?preferred:today(g.day).festivalName?m.trend.pick:n>4?n-1:(g.day+1+s.area)%n
  for(let j=0;j<5;j++){
-  let i=!j&&today(g.day).festivalName?market(g,s).trend.pick:(g.day+1+j+s.area)%4
-  for(let v=0;v<4&&!candidates[i];v++)i=(i+1)%4
+  let i=(front+j+(j&&n>5?g.day%(n-1):0))%n
+  if(j&&i===front)i=(i+1)%n
+  const unused=candidates.some((amount,index)=>amount&&!orders.some(o=>o.i===index))
+  for(let v=0;v<n&&(!candidates[i]||unused&&orders.some(o=>o.i===i));v++)i=(i+1)%n
   if(!candidates[i])break
   candidates[i]--
   let style=j?1+(g.day+j*5+s.area)%6:guestFor(g.day,s).style
   while(orders.some(o=>o.style===style))style=style%6+1
-  orders.push({i,id:stockIds(s.area,s.tier)[i],style,served:false,tip:0})
+  orders.push({i,id:m.lines[i].id,style,served:false,tip:0})
  }
  if(!orders.length)return popup('还不能接单','扣除团购预留后，没有可接单的主花。这次还没扣款，请补货或调整定价。也可以交给店员结算。<div class="row">'+button('start','重新进货')+button('skip','店员结算','main')+'</div>')
  sound('cash')
@@ -5863,37 +6676,37 @@ function settleDay(){
  rememberRecaps()
  closingReport(rec.day)
 }
-let needle=0,workStart=0
+
 function visit(i){
- if(sorting())return putBatchAt(i)
+ if(sorting())return putBatchAt(rackSlot(i))
  if(closeup>=0)return
  if(!order())return
  if(shift.stage===WAITING)return showRequest()
- if(i!==needs()){note('这位客人需要'+names()[order().i]+'，请'+tip());return}
- if(shift.stage===2)return tie()
+ if(i!==needs()){note('这位客人需要'+names()[rackPlace(order().i)]+'，请'+tip());return}
+ if(shift.stage===2)return showTieDesk()
  setDestination(places[i][0],places[i][1],i)
  if($('how'))$('how').textContent='正在前往'+names()[i]+'…'
 }
-function tie(){
+function tie(manual){
  if(shift.stage!==2||!readyBouquet())return
- shift.ribbon=needle>=.34&&needle<=.66
+ shift.ribbon=manual===true
  if(shift.ribbon)shift.perfect++
  sound('ribbon');shift.stage=3;save();hud();note(shift.ribbon?'蝴蝶结系得漂亮！交付有额外奖励':'花束包好了，去收银台交给顾客')
 }
 function perform(i){
- if(sorting())return stockShelf(i)
+ if(sorting())return stockShelf(rackSlot(i))
  if(!order()||i!==needs()||i<0||order().served)return
  const step=shift.stage
  if(step===0){
-  if(rackQty(shop(),i)<1)return note('这架花已经取完了')
-  sound('pick');shift.stage=1;refreshPart(i);hero.rot=PI+plan.items[i].r*PI/2
+  if(rackQty(shop(),order().i)<1)return note('这架花已经取完了')
+  sound('pick');shift.stage=1;refreshRack(order().i);hero.rot=PI+rackAnchor(order().i).r*PI/2
   hud();save();return
  }
  if(step===1||step===AT_BENCH){
   shift.stage=AT_BENCH;hero.rot=-PI/2+plan.items[i].r*PI/2
   hud();save();openFlowerDesk();return
  }
- if(step===2)return tie()
+ if(step===2)return showTieDesk()
  if((step===3||step===AT_TILL)&&readyBouquet()){
   hero.rot=.05;shift.stage=AT_TILL;save();hud();showBill()
  }
@@ -5967,6 +6780,103 @@ function restoreTill(){
 function takeNotes(q){
  return '<div class="cashOffer"><div><b>'+esc(q.who)+' 递来 '+yen(q.paid)+'</b><small>'+(q.change?'收下后，从钱箱里点选零钱':'刚好付清，无需找零')+'</small></div><span class="tenderSlip"><i>✿</i>'+yen(q.paid)+'</span></div>'+
   '<div class="row tillActions">'+button(q.art?'artBack':'close',q.art?'再调整':'返回')+button('money:take','收下 '+yen(q.paid),'main')+'</div>'
+}
+function showTieDesk(){
+ if(!order()||shift.stage!==2||!readyBouquet()||flowerDesk||$('modal').open)return
+ const sale=order(),job=currentCommission(),recipe=craftResult(job).recipe
+ const photo=flowerPhoto({...recipe,untied:true},job.id)
+ const [silk,dark,light]=[['#285749','#133427','#91b4a5'],['#88334a','#4b1426','#e69ea8'],['#564462','#32243d','#bbaacb']][recipe.paper]
+ const memo=showTieDesk.progress
+ let target=memo?.sale===sale?memo.value:0,shown=target,drag=null,frameId=0,done=false,blockClick=false
+ const modal=$('modal')
+ popup('系上蝴蝶结',
+  '<section class="silkDesk" style="--silk:'+silk+'">'+
+  '<button type="button" class="silkPull" aria-label="横向拉动丝带，或点按系结">'+
+  '<svg aria-hidden="true" viewBox="0 0 360 360"><defs>'+
+  '<linearGradient id="satinFold" x2="10%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".16" stop-color="'+silk+'"/><stop offset=".47" stop-color="'+dark+'"/><stop offset=".76" stop-color="'+silk+'"/><stop offset=".96" stop-color="'+light+'"/><stop offset="1" stop-color="'+silk+'"/></linearGradient>'+
+  '<linearGradient id="satinShine"><stop stop-color="'+dark+'"/><stop offset=".38" stop-color="'+silk+'"/><stop offset=".66" stop-color="'+light+'"/><stop offset=".86" stop-color="'+silk+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient></defs>'+
+  '<g transform="translate(183 241) rotate(-3)">'+
+  '<path d="M-22-8 Q-4-3 19-8 L17 6 Q-1 10 -20 6Z" fill="url(#satinFold)"/>'+
+  [-1,1].map(d=>'<g transform="scale('+d+' 1) rotate('+(d>0?3:-4)+')">'+
+   '<path class="silkEnd" fill="url(#satinFold)"/><g class="silkLoop">'+
+   '<path d="M0-2 Q29-29 38-24 C48-18 41 5 34 7 Q24 10 2 3Z" fill="url(#satinShine)"/>'+
+   '<path d="M3 1 Q34-9 39-3 Q43 11 9 4Z" fill="'+dark+'"/>'+
+   '<path d="M7 3 Q42-7 39 0 Q37 9 11 4Z" fill="url(#satinFold)"/>'+
+   '<path d="M3-1 Q22-19 37-22 M3 1 Q21-9 26-8" stroke="'+light+'" opacity=".66" fill="none" stroke-width=".7"/>'+
+  '</g></g>').join('')+
+  '<path d="M-9-6 Q-5-11 8-8 Q12-3 7 7 Q0 11-7 6Z" fill="url(#satinShine)"/></g></svg></button>'+
+  '<div class="silkPanel"><b>'+esc(clientName())+' · '+flowers[job.id].name+' '+requestedCount(job)+' 枝</b>'+
+  '<button type="button" class="silkGuide"><span></span><span aria-hidden="true"></span><i aria-hidden="true">›</i></button>'+
+  '<small role="status"></small><button type="button" class="silkQuick">快速系好 · 不加手工奖</button></div></section>')
+ const desk=modal.querySelector('.silkDesk'),pull=desk.querySelector('.silkPull'),guide=desk.querySelector('.silkGuide')
+ const ends=desk.querySelectorAll('.silkEnd'),loops=desk.querySelectorAll('.silkLoop'),hint=desk.querySelector('small')
+ pull.prepend(photo)
+ const valid=()=>modal.open&&desk.isConnected&&order()===sale&&shift.stage===2
+ function finish(manual){
+  if(!valid())return
+  showTieDesk.progress=null
+  modal.close()
+  tie(manual)
+ }
+ function draw(t){
+  // 缎带两端收短时，折叠的两耳同时向两侧展开。
+  ends.forEach((tail,i)=>{
+   const x=122-90*t,y=19+22*t+(i?0:6),dip=44-31*t
+   tail.setAttribute('d','M2 0 C25 '+dip+' '+(x-19)+' '+(y-12)+' '+x+' '+(y-6)+' l-6 6 3 7 C'+(x-26)+' '+(y+1)+' 17 '+(dip+17)+' -2 6Z')
+   loops[i].setAttribute('transform','rotate('+(32*(1-t)+(i?1:0))+') scale('+(.12+.88*t)+' '+(.18+.82*t)+')')
+  })
+  guide.style.setProperty('--t','calc('+t*100+'% + '+(23-46*t)+'px)')
+ }
+ function labels(){
+  const left=3-Math.floor(target*3)
+  const msg=target===1?'✓ 蝴蝶结系好了':target?'继续拉紧，或点 '+left+' 下':'向右轻拉，或点 3 下'
+  guide.classList.toggle('silkMoving',target>0&&target<1)
+  for(const el of guide.querySelectorAll('span'))el.textContent=msg
+  hint.textContent=target===1?'花束已包好，去收银台交给客人。':target?'继续向右拉，或轻点 '+left+' 下系好蝴蝶结。':'松手也能接着系，亲手系好有额外奖励。'
+ }
+ function animate(){
+  frameId=0
+  if(!valid())return
+  shown+=(target-shown)*(drag?.52:.26)
+  if(Math.abs(shown-target)<.006)shown=target
+  draw(shown)
+  if(shown!==target)frameId=requestAnimationFrame(animate)
+  else if(shown===1){
+   desk.classList.add('silkDone')
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)pull.querySelector('svg').animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:330})
+   setTimeout(()=>finish(true),420)
+  }
+ }
+ function advance(value){
+  if(done||!valid()||value<=target)return
+  const prev=target
+  target=value>.995?1:value
+  showTieDesk.progress={sale,value:target}
+  if(Math.floor(target*3)!==Math.floor(prev*3))sound(target===1?'place':'leaf')
+  if(prev===0||Math.floor(target*3)!==Math.floor(prev*3))labels()
+  done=target===1
+  if(!frameId)frameId=requestAnimationFrame(animate)
+ }
+ for(const el of [pull,guide]){
+  el.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||drag||done)return
+   blockClick=false
+   drag={id:e.pointerId,x:e.clientX,start:target,len:el===pull?el.clientWidth*.36:el.clientWidth-46}
+   el.setPointerCapture(e.pointerId)
+  }
+  el.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return
+   const dx=e.clientX-drag.x
+   if(Math.abs(dx)<5&&!blockClick)return
+   blockClick=true
+   advance(drag.start+(el===pull?Math.abs(dx):dx)/drag.len)
+  }
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+  el.onclick=e=>{if(e.detail&&blockClick)return;advance(target+1/3)}
+ }
+ desk.querySelector('.silkQuick').onclick=()=>{if(!done)finish(false)}
+ draw(target);labels()
+ if(target===1){done=true;animate()}
 }
 function showBill(){
  const q=cashQuote()
@@ -6050,7 +6960,7 @@ function tenderReceipt(q){
 }
 function paidNotice(q,stars){
  popup('结算完成','<section class="paidSlip"><div class="paidStamp"><span>✓</span><div><b>'+esc(q.who)+' 已取花</b><small>'+esc(q.name)+' · '+starsText(stars)+'</small></div></div>'+
-  tenderReceipt(q)+pair('本单入账','<strong class="billAmount">'+yen(q.total)+'</strong>')+
+  thankYou(q,stars)+tenderReceipt(q)+pair('本单入账','<strong class="billAmount">'+yen(q.total)+'</strong>')+
   '<div class="todayStrip"><b>第 '+g.day+' 天 · 营业小结</b>'+pair('已完成定制 '+shift.at+' / '+shop().orders.length+' 单','累计入账 '+yen(todayIncome()))+
   '<small>含橱窗成交。店员和分店的收入在打烊时结算。</small></div>'+
   '<div class="row tillActions">'+button('close','回花店')+button('nextGuest','接待下一位','main')+'</div></section>')
@@ -6082,7 +6992,7 @@ function press(){
  if(sorting())return putBatchAt(selectedBatch)
  if(!shift||!order())return
  if(shift.stage===WAITING)return showRequest()
- if(shift.stage===2)return tie()
+ if(shift.stage===2)return showTieDesk()
  const i=needs(),[x,z]=places[i]
  if(Math.hypot(hero.x-x,hero.z-z)<.94)visit(i)
  else note('走近'+names()[i]+'再按 E，或直接点击它')
@@ -6093,13 +7003,10 @@ function move(dt){
  if($('modal').open||closeup>=0)return
  if(linger>0){linger-=dt;if(linger<=0)settleDay();return}
  if(order()&&![WAITING,AT_BENCH,AT_TILL].includes(shift.stage)){
-  shift.age+=dt
+  if(shift.stage===2)return
+  if(!gentleDay)shift.age+=dt
+  else if(hero.goal||keys.size)shift.age=Math.max(shift.age,Math.min(22,shift.age+dt))
   if($('patience'))$('patience').style.width=100*clamp(1-shift.age/48,0,1)+'%'
-  if(shift.stage===2){
-   needle=.5-.49*cos((gameTime-workStart)*2.9)
-   if($('needle'))$('needle').style.left='calc('+needle*100+'% - 3px)'
-   return
-  }
  }
  const held=(a,b)=>+(keys.has(a)||keys.has(b))
  const ax=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),az=held('KeyS','ArrowDown')-held('KeyW','ArrowUp')
@@ -6118,7 +7025,7 @@ function hit(px,py){
   const dist=Math.hypot((px-x)/scale/(i===4?.92:i===5?1.65:1.23),(py-y)/scale/(i===4?1.06:.92))
   if(dist<v){v=dist;best=i}
  }
- if(sorting()&&best>=0)return putBatchAt(best)
+ if(sorting()&&best>=0)return putBatchAt(rackSlot(best))
  if(shift&&best>=0)return visit(best)
  if(shift&&(needs()===5||shift.stage===WAITING)){
   const [x,y]=project(places[5][2],1,places[5][4]+1.2)
@@ -6190,8 +7097,8 @@ document.addEventListener('keydown',e=>{
  }
  if(closeup>=0){
   if(e.code==='Escape')viewDetail(-1)
-  if(e.code==='ArrowRight')viewDetail((closeup+1)%4)
-  if(e.code==='ArrowLeft')viewDetail((closeup+3)%4)
+  if(e.code==='ArrowRight')viewDetail((closeup+1)%preview().stock.length)
+  if(e.code==='ArrowLeft')viewDetail((closeup+preview().stock.length-1)%preview().stock.length)
   return
  }
  if(['KeyE','Space'].includes(e.code)){e.preventDefault();if(!e.repeat)press();return}
@@ -6210,6 +7117,81 @@ function model(key,fn){
  const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit
 }
 // 店面临街一侧是固定的临时摊位，避开排队区、台阶和设计网格。
+
+// 进货、醒花和陈列共用同一花头。按品种缓存缩略图，改数量时不重绘模型。
+const marketPhotos=new Map()
+function freshThumbnails(ids){
+ const missing=ids.filter(id=>!marketPhotos.has(id))
+ if(!missing.length||flowerDesk)return
+ let mesh
+ try{
+  flowerDesk={job:{}}
+  const size=136,n=missing.length
+  cv.width=n*size;cv.height=size
+  X=[2/n,0,0,0];Y=[0,2,0,0];Z=[0,0,-.001,0]
+  mesh=build(()=>missing.forEach((id,j)=>group(j-(n-1)/2,0,0,0,1,()=>{
+   material('plaster',()=>box(0,0,-.57,1.01,1.01,.018,'#dedac1'))
+   const tall=[4,9,10,16,17,18,21,23,25,32,35].includes(id)
+   for(let k=0;k<3;k++){
+    const x=(k-1)*.222,y=[.094,.17,.035][k],z=k===1?-.05:.137
+    const a=(k-1)*.53,r=(tall?.198:.25)*(k===1?1.11:.91),v=tall?.83:1.23
+    material('leaf',()=>{
+     const to=stemEnd(id,x,y,z,r,a,v)
+     rod(x*.14,-.55,0,...to,.014,foliage[k+1])
+     for(let m=0;m<4;m++){
+      const side=(k+m)%2?1:-1
+      blade(x*.49,-.38+m*.072,.01,.28*side,.17+sin(k+m)*.092,.09,.079,foliage[k+m],.053,.025)
+     }
+    })
+    material('petal',()=>flowerHead(id,x,y,z,r,a,v,391+id*7+k,1))
+   }
+  })))
+  paint([[mesh]],0)
+  const strip=document.createElement('canvas'),cell=document.createElement('canvas')
+  strip.width=cv.width;strip.height=cell.width=cell.height=size
+  strip.getContext('2d').drawImage(cv,0,0)
+  missing.forEach((id,j)=>{
+   cell.getContext('2d').drawImage(strip,j*size,0,size,size,0,0,size,size)
+   marketPhotos.set(id,cell.toDataURL('image/jpeg',.92))
+  })
+ }finally{
+  flowerDesk=null
+  if(mesh)gl.deleteBuffer(mesh.v)
+  render3d()
+ }
+}
+const flowerTile=k=>marketPhotos.has(k.id)?'<img alt="" class="bloom" src="'+marketPhotos.get(k.id)+'">':bloom(k)
+function shippingBox(id){
+ shadow(0,0,.72,.55)
+ material('oak',()=>{
+  box(0,.071,0,.94,.13,.59,'#765337')
+  for(let a of [-1,1]){
+   for(let b of [-1,1])box(a*.442,.245,b*.26,.044,.46,.057,'#955e34')
+   for(let k=0;k<3;k++){
+    box(0,.144+k*.122,a*.29,.958,.101,.034,['#b28351','#ba915e','#af7a46'][k])
+    box(a*.464,.144+k*.122,0,.021,.105,.54,'#ad804c')
+   }
+  }
+ })
+ box(0,.268,.313,.25,.167,.016,'#fdf0d2')
+ box(0,.274,.325,.178,.026,.009,flowers[id].color)
+ for(const x of [-.22,.22]){
+  material('linen',()=>cyl(x,.46,0,.093,.17,.207,'#caa66a',12))
+  spray(id,x,.46,0,.115,.247,3,id+Math.round(x*50)+19)
+ }
+}
+function trailingVine(x,y,z,l,seed){
+ const rand=rng(seed)
+ material('leaf',()=>{
+  let p=[x,y,z]
+  for(let i=0;i<l;i++){
+   const q=[p[0]+(rand()-.52)*.115,p[1]-.084,p[2]+rand()*.026]
+   rod(...p,...q,.007,'#66744a',4)
+   blade(...q,(i%2?1:-1)*(.08+.121*rand()),-.08-rand()*.084,.072,.057,foliage[(seed+i)%7],.045,.024)
+   p=q
+  }
+ })
+}
 function seasonalDisplay(mode,id){
  const cart=mode===2,delivery=mode===3
  const wood='#996842',trim='#c8965b',cream='#f3e5c9',deep='#354d3f'
@@ -6277,6 +7259,7 @@ function render3d(){
  if(flowerDesk)return paintBouquet()
  const scene=[[environment]]
  const layout=studio?.hover||plan
+ bayRacks.forEach((m,j)=>scene.push([m,bayX(j),0,-2.67]))
  parts.forEach((m,i)=>scene.push([m,layout.items[i].x,0,layout.items[i].z]))
 
  const cx=places[5][2],cz=places[5][4]+1.12
@@ -6302,7 +7285,14 @@ function render3d(){
   }
   paint(scene,today(g.day).rain?.78:0);drawBlueprint();return
  }
- const f=sorting()&&inCrate(selectedBatch)?stockIds(shop().area,shop().tier)[selectedBatch]:order()?.id??-1
+ const f=sorting()&&inCrate(selectedBatch)?shelfIds(shop())[selectedBatch]:order()?.id??-1
+ if(preparing()){
+  const all=batchList(),ids=shelfIds(shop())
+  all.forEach((i,j)=>{
+   if(inCrate(i)||shift.stage===DELIVERED)
+    scene.push([model('freshBox:'+ids[i],()=>shippingBox(ids[i])),3.45+j%3,0,3.53-.67*Math.floor(j/3)])
+  })
+ }
  const booth=!choose&&shop()[standChoice],sky=today(g.day)
  if(booth&&sky.modern)scene.push([model('stand:'+booth+':'+sky.flower,()=>seasonalDisplay(booth,sky.flower)),-2.48,-.317,4.49])
  person(0,hero.x,hero.z,hero.rot,sin(hero.phase),sorting()||[1,2,3,AT_BENCH,AT_TILL].includes(shift?.stage)?f:-1,shift?.stage===2?.5+sin(gameTime*5)*.45:0,0,[3,AT_TILL].includes(shift?.stage)&&order()?chosenRecipe(currentCommission()):null)
@@ -6331,10 +7321,15 @@ function render3d(){
  for(let i=0;i<places.length;i++){
   let el=$('pin'+i)
   if(!el)continue
-  const [x,y]=i<4?project(places[i][2],1.92,places[i][4]):project(...places[i].slice(2))
-  const sy=y+(i===needs()?sin(gameTime*3.7)*2-2:0)
-  el.style.left=x+'px';el.style.top=sy+'px'
-  el.style.visibility=x<10||x>innerWidth-10||sy<0||sy>innerHeight?'hidden':'visible'
+  const rack=rackSlot(i)>=0
+  const [x,y]=rack?project(places[i][2],2.35,places[i][4]):project(...places[i].slice(2))
+  const compact=rack&&innerWidth<690&&openBays()>0&&!order()
+  const sy=y+(i===needs()?sin(gameTime*3.7)*2-2:0)-(compact&&rackSlot(i)%2?37:0)
+  const visible=x>=5&&x<=innerWidth-5&&sy>=0&&sy<=innerHeight
+  const minimal=innerWidth<701&&order()&&(rack||needs()!==i)
+  const show=visible&&(!minimal||i===needs())&&!(compact&&sorting()&&!inCrate(rackSlot(i)))
+  el.style.visibility=show?'visible':'hidden'
+  if(show){el.style.left=clamp(x,34,innerWidth-34)+'px';el.style.top=sy+'px'}
  }
  const a=$('tap')
  a.hidden=!hero.goal
@@ -6357,13 +7352,18 @@ function frame(now){
   }
   if(studio){render3d();return}
   gameTime+=dt
+  if(order()){
+   const goal=needs(),target=places[goal>=0?goal:5]
+   const focus=clamp(hero.goal?hero.x:target[2]*.77+hero.x*.23,-2.53,openBays()*bayWidth+2.53)
+   trackingX+=(focus-trackingX)*(1-Math.exp(-dt*4.3))
+  }else trackingX=openBays()*bayWidth/2
   if(closeup<0&&depart){depart.age+=dt;if(depart.age>1.49)depart=null}
   move(dt)
   render3d()
  }
 }
 
-// 设计模式下只渲染草稿，不推进顾客、营业时间或包装指针。
+// 设计模式下只渲染草稿，不推进顾客、营业时间或系结动作。
 const blueprint=$('blueprint'),brush=blueprint.getContext('2d')
 function compactRoom(){return innerWidth<=840&&innerHeight>540}
 const studioWidth=()=>compactRoom()?0:innerWidth<1050?258:296
@@ -6866,10 +7866,10 @@ function viewDetail(i){
  const old=closeup
  closeup=i;keys.clear()
  if(old!==i){
-  if(old>=0)refreshPart(old)
-  if(i>=0)refreshPart(i)
+  if(old>=0)refreshRack(old)
+  if(i>=0)refreshRack(i)
  }
- cam=i<0?.135:.16+plan.items[i].r*PI/2;pitch=i<0?.49:.32;zoom=i<0?1.075:1.10;hud()
+ cam=i<0?.135:.16+rackAnchor(i).r*PI/2;pitch=i<0?.49:.32;zoom=i<0?1.075:1.10;hud()
 }
 // 预测只使用参考客流。打烊时才按当日各花材的实际需求结账。
 function outlook(s,rate=1,m=market(g,s)){
@@ -6916,7 +7916,7 @@ function fitBudget(){
 function planRead(){
  if(!deskPlan||!$('bizError'))return false
  const s=deskPlan.stores[deskPlan.index],buy=[],prices=[]
- for(let i=0;i<4;i++){
+ for(let i=0;i<s.stock.length;i++){
   const b=$('b'+i),p=$('p'+i)
   if(!b.checkValidity()||!p.checkValidity()){
    $('bizError').textContent='请填整数，进货 0–120 束，售价 1–999。'
@@ -6932,6 +7932,60 @@ function planRead(){
 function counterSteps(stage){
  return '<div class="counterSteps">'+['进货','开店','整理花','接单','扎花','结账'].map((n,i)=>'<span class="'+(i===stage?'current':i<stage?'complete':'')+'">'+n+'</span>').join('')+'</div>'
 }
+
+// 扩建是单店的一次性投资。花廊沿用原有的进价、批次库存、报损和销售计算。
+const floorArea=s=>Math.round((12+wingCount(s)*bayWidth)*8)
+function shopProgress(s,cta=false){
+ const level=wingCount(s),left=buildingDays[level]-s.days
+ const next=level===3?'三座花廊已开放':(left>0?'再营业 '+left+' 天可扩建':'可扩建')+' · '+flowers[nextBloom(s)].name
+ return '<div class="gardenRank"><div><b>'+wingNames[level]+' · '+floorArea(s)+' ㎡ · '+s.stock.length+' 种主花</b><small>'+next+'</small></div>'+
+  (cta?button('expandView',level===3?'花廊':'扩店',left<=0?'main mini':'mini'):'')+'</div>'
+}
+function expandView(){
+ if(shift||choose||!deskPlan||!$('morning'))return
+ if(shop().buy.some((_,i)=>!$('crate'+i).checkValidity()))return note('先调整进货数量')
+ priceCart()
+ const s=shop(),n=wingCount(s),fee=extensionCost(s),unlock=s.days>=buildingDays[n]
+ const balance=g.cash-Math.max(reserve(g),planStatus().budget)
+ const rows=buildingDays.map((d,j)=>{
+  const f=flowers[27+s.tier*3+j]
+  return '<div class="annexLine '+(j===n?'current':'')+'">'+bloom(f)+'<div><b>'+wingNames[j+1]+' · '+f.name+'</b><small>'+Math.round((12+(j+1)*bayWidth)*8)+' ㎡　'+(5+j)+' 种主花　花价 '+yen(f.price)+'</small></div><b>'+(j<n?'已建成':j===n&&unlock?'可建造':'满 '+d+' 天')+'</b></div>'
+ }).join('')
+ const allowed=unlock&&balance>=fee+bayRent(s)&&accessToBays(plan,n+1)
+ const rule=!unlock?'本店再营业 '+(buildingDays[n]-s.days)+' 天，就能搭起下一座玻璃花廊。':balance<fee+bayRent(s)?'预留各店开支后还差 '+yen(fee+bayRent(s)-balance)+'，可先继续营业。':!allowed?'右侧通道不够宽，请先到设计模式调整家具。':'扩建费现在从游戏余额扣除，预留各店开支后还可用 '+yen(balance-fee-bayRent(s))+'。'
+ popup('扩建玻璃花廊','<section class="gardenPlan"><p>'+areas[s.area].name+' · '+tiers[s.tier].name+'　已营业 '+s.days+' 天</p>'+rows+
+  (n===3?'<p>三座花廊都建成了。新花可以在本店接定制单，所有分店都能用来自由插花。</p>':'<div class="card">向右扩出一间花房，新增一个固定花架。'+flowers[nextBloom(s)].name+' 可进货、接定制，也可用于自由插花。<br>一次性扩建费 <b>'+yen(fee)+'</b> · 日租增加 '+yen(bayRent(s))+'</div><small>'+rule+'</small>')+
+  '<div class="row">'+button('backMarket','回花市')+(n===3?'':button('expandShop:'+n,'扩建 '+yen(fee),'main',!allowed))+'</div></section>',false)
+}
+function expandShop(n){
+ if(choose||shift||!deskPlan||deskPlan.day!==g.day||deskPlan.index!==active||!$('modal').querySelector('.gardenPlan'))return
+ const s=shop(),draft=deskPlan.stores[active],fee=extensionCost(s)
+ if(n!==wingCount(s)||n>=3||s.days<buildingDays[n]||!accessToBays(plan,n+1)||
+  g.cash-Math.max(reserve(g),planStatus().budget)<fee+bayRent(s))return
+ const f=flowers[nextBloom(s)]
+ g.cash-=fee
+ s.stock=s.stock.concat([[]]);draft.stock=s.stock
+ for(const row of [s,draft]){row.prices.push(f.price);row.buy.push(0)}
+ const i=s.stock.length-1,k=market(g,draft).lines[i]
+ draft.buy[i]=Math.min(needed(draft,k,i,1),Math.floor((g.cash-planStatus().budget)/k.cost))
+ s.buy[i]=Math.min(draft.buy[i],Math.floor((g.cash-reserve(g))/k.cost))
+ deskPlan.feature=i;deskPlan.rollback={}
+ stageView();save();render3d();sound('wish')
+ morningMarket()
+}
+function mainFlower(s,m){
+ const i=deskPlan.feature
+ return m.lines[i]?i:wingCount(s)&&g.day%2===0?4+(Math.floor(g.day/2)-1)%wingCount(s):m.trend.pick
+}
+function featureMessage(s,m){
+ const j=mainFlower(s,m),k=m.lines[j],free=k.have+s.buy[j]-(s.deal?k.dealQ:0)
+ const ready=free>0&&customerCount(g,s,k)>0
+ const wish=commission(g.day,s.area,s.tier,0,k.id,guestFor(g.day,s))
+ const lead=$('leadOrder')
+ lead.textContent=ready?'首单意向 · '+requirement(wish).join(' · '):'这款暂无可接订单，首单将改用有货且有需求的花材'
+ const margin=s.buy.reduce((t,q,i)=>t+q*(s.prices[i]-m.lines[i].cost),0)
+ $('cartMargin').textContent='新货按标价售罄毛利 '+yen(margin)
+}
 function buyFlowers(){
  if(shift||choose||!shop())return
  deskPlan={day:g.day,index:active,stores:g.shops.map(copyShop),tab:'stock',rollback:{}}
@@ -6939,18 +7993,21 @@ function buyFlowers(){
 }
 function morningMarket(){
  const s=deskPlan.stores[deskPlan.index],m=market(g,s),d=today(g.day)
+ freshThumbnails(shelfIds(s))
  const rows=m.lines.map((k,i)=>{
   const ordered=s.deal?k.dealQ:0
   const want=needed(s,k,i,1)
   const btn=(v,label)=>'<button aria-label="'+label+k.name+'一束" data-act="crate:'+v+i+'">'+(v==='p'?'＋':'−')+'</button>'
-  return '<div class="crateLine">'+bloom(k)+'<div class="crateDesc"><b>'+k.name+'</b><span>'+yen(k.cost)+' / 束 · 花期 '+(k.life+(s.cool?1:0))+' 天</span><small>存 '+k.have+' · 预计售 '+k.demand+(ordered?' · 团购 '+ordered:'')+'</small></div>'+
+  return '<div class="crateLine"><button class="heroFlower" data-act="feature:'+i+'" aria-label="主推'+k.name+'" aria-pressed="'+(mainFlower(s,m)===i)+'">'+flowerTile(k)+'</button><div class="crateDesc"><b>'+k.name+'</b><span>进 '+yen(k.cost)+' · 售 '+yen(s.prices[i])+' · '+(k.life+(s.cool?1:0))+' 天</span><small>存 '+k.have+' · 预计售 '+k.demand+(ordered?' · 团购 '+ordered:k.expired?' · 临期 '+k.expired:'')+'</small></div>'+
    '<div class="crateQty">'+btn('m','少进')+'<input type="number" min="0" max="120" required step="1" inputmode="numeric" aria-label="'+k.name+'进货量" id="crate'+i+'" value="'+s.buy[i]+'">'+btn('p','多进')+'<small>建议进 '+want+' 束</small></div><b id="subtotal'+i+'"></b></div>'
  }).join('')
- popup('花市进货','<section id="morning">'+counterSteps(0)+'<div class="marketSky">'+weatherIcon(d.sky)+'<div><strong>第 '+g.day+' 天 · '+areas[s.area].name+'　'+d.w+' '+d.degrees+'℃</strong><small>'+(d.festivalName?d.festivalName+' · ':'')+'主推 '+m.lines[m.trend.pick].name+' · '+footText(m.foot)+'</small></div></div>'+
-  '<div class="crateHead"><b>选花材和数量</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div>'+
-  rows+'<div class="marketMoney"><span id="crateCost"></span><b id="crateTotal"></b></div><small id="crateHint" role="status"></small>'+
+ popup('花市进货','<section id="morning">'+counterSteps(0)+'<div class="marketSky">'+weatherIcon(d.sky)+'<div><strong>第 '+g.day+' 天 · '+areas[s.area].name+'　'+d.w+' '+d.degrees+'℃</strong><small>'+(d.festivalName?d.festivalName+' · ':'')+'热销 '+m.lines[m.trend.pick].name+' · '+footText(m.foot)+'</small></div></div>'+
+  shopProgress(s,true)+'<div class="crateHead"><b>点花选今日主推</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div><div id="leadOrder"></div>'+
+  '<div class="morningLots">'+rows+'</div><div id="cartMargin"></div><div class="marketMoney"><span id="crateCost"></span><b id="crateTotal"></b></div><small id="crateHint" role="status"></small>'+
   '<div class="marketActions">'+button('crate:more','定价与经营计划')+button('crate:buy','确认进货','main')+'</div></section>')
  priceCart()
+ const lots=$('morning').querySelector('.morningLots'),pick=lots.querySelector('[aria-pressed=true]')
+ if(pick&&pick.getBoundingClientRect().bottom>lots.getBoundingClientRect().bottom)lots.scrollTop=lots.scrollHeight
 }
 function priceCart(){
  if(!deskPlan||!$('morning'))return false
@@ -6958,6 +8015,7 @@ function priceCart(){
  const inputs=s.buy.map((_,i)=>$('crate'+i)),valid=inputs.every(el=>el.checkValidity())
  if(valid)s.buy=inputs.map(el=>el.valueAsNumber)
  const m=market(g,s),{budget,message}=planStatus()
+ if(valid)featureMessage(s,m)
  const problem=valid?message:'进货数量请填 0 到 120 之间的整数'
  const other=budget-m.total
  m.lines.forEach((k,i)=>{
@@ -6984,7 +8042,7 @@ function changeCart(op){
  if(op==='none'||op==='fill'){
   const m=market(g,s)
   m.lines.forEach((k,i)=>$('crate'+i).value=op==='fill'?needed(s,k,i,1):0)
- }else if(/^[pm][0-3]$/.test(op)){
+ }else if(/^[pm][0-6]$/.test(op)){
   const el=$('crate'+op[1])
   el.value=clamp((Number(el.value)||0)+(op[0]==='p'?1:-1),0,120)
  }
@@ -7006,6 +8064,7 @@ function planSave(mode){
 function commitPlan(mode){
  if(!deskPlan||shift||choose||deskPlan.day!==g.day||planStatus().message)return
  const {index,stores}=deskPlan
+ const preferred=index===active?mainFlower(stores[index],market(g,stores[index])):undefined
  for(const [j,d] of stores.entries()){
   const {prices,buy,cool,ad,deal}=d
   Object.assign(g.shops[j],{prices,buy,cool,ad,deal,[standChoice]:d[standChoice]||0})
@@ -7015,7 +8074,7 @@ function commitPlan(mode){
  if(active!==index){active=index;stageView()}else hud()
  save()
  if(mode==='run'){sound('cash');return settleDay()}
- if(mode==='start')return start()
+ if(mode==='start')return start(preferred)
  note(saved?'已保存全部门店的经营计划':'已应用计划，本机存档不可用')
 }
 function manage(index=active,tab='stock'){
@@ -7072,7 +8131,7 @@ function marketSignal(s,view){
 const tagPrices=[.90,1,1.10]
 function priceTrial(s,i){
  const test=copyShop(s)
- test.prices=stockIds(s.area,s.tier).map(id=>Math.round(flowers[id].price*tagPrices[i]))
+ test.prices=shelfIds(s).map(id=>Math.round(flowers[id].price*tagPrices[i]))
  fill(g,test)
  return test
 }
@@ -7106,7 +8165,7 @@ function planDecisions(s,m){
   pair(label,'请补足预约用花'):key==='deal'&&m.order.have+s.buy[m.offer]<m.order.dealQ?
    pair(label,'缺 '+(m.order.dealQ-m.order.have-s.buy[m.offer])+' 束'):
    pair(label+(s[key]?' · 已选':''),delta(compareChoice(g,s,key)))).join('')
- return pair('房租与人工',yen(areas[s.area].rent+tiers[s.tier].wage))+pair('配送、推广与冷藏',yen(m.total-m.spend-(m.stand?.fees||0)-areas[s.area].rent-tiers[s.tier].wage))+(m.stand?pair(salesChannels[m.stand.mode]+'服务费',yen(m.stand.fees)):'')+
+ return pair('房租与人工',yen(areas[s.area].rent+tiers[s.tier].wage+bayRent(s)*wingCount(s)))+pair('配送、推广与冷藏',yen(m.total-m.spend-(m.stand?.fees||0)-areas[s.area].rent-tiers[s.tier].wage-bayRent(s)*wingCount(s)))+(m.stand?pair(salesChannels[m.stand.mode]+'服务费',yen(m.stand.fees)):'')+
   '<div class="impactRows"><b>今天能多赚多少？</b>'+rows+'</div>'+
   '<small>进货量不变，分别比较开与关的预计利润，已扣费用。团购和推广只管今天，冷藏保住的库存可在次日出售。</small>'
 }
@@ -7195,7 +8254,7 @@ function planRender(restore=false){
   '<div class="bizLine bizColumns"><span>花材 / 进价</span><span>存 / 需</span><span>进货</span><span>售价</span><span>预估</span></div>'+
   m.lines.map(row).join('')+
   '<div class="bizQuick">'+button('biz:lower','少备 20%')+button('biz:fill','按需补货')+button('biz:higher','多备 20%')+'</div>'+
-  '<div id="priceChoices"></div><div id="bizRisk"></div><details class="bizGuide"><summary>怎么看预估利润和花期？</summary>「季」代表应季，进价降低 11%，需求提高 13%。「热」是主推花，「季热」两项同时生效。试价对比的是按需备货后的经营利润。按参考需求试算，零售实际需求在参考值的 70% 到 130% 之间浮动。价差为售价减今日进价。利润扣除售出花材的实际进价、报损、租金、人工及选用的服务，不含手作奖励和橱窗试卖。<br>进货当天付钱，未售完的花留作库存，临期花优先卖。按需补货会扣除库存，团购始终优先备足。</details></div>'+
+  '<div id="priceChoices"></div><div id="bizRisk"></div><details class="bizGuide"><summary>怎么看预估利润和花期？</summary>「季」代表应季，进价降低 11%，需求提高 13%。「热」是商圈热销花，「季热」两项同时生效。试价对比的是按需备货后的经营利润。按参考需求试算，零售实际需求在参考值的 70% 到 130% 之间浮动。价差为售价减今日进价。利润扣除售出花材的实际进价、报损、租金、人工及选用的服务，不含手作奖励和橱窗试卖。<br>进货当天付钱，未售完的花留作库存，临期花优先卖。按需补货会扣除库存，团购始终优先备足。</details></div>'+
   '<div class="bizStrategy"><div class="bizTop"><h3>经营策略</h3>'+button('biz:reset','还原本店')+'</div>'+
   '<div class="bizSwitches">'+bizControls(s,m)+'</div><div id="bizFees"></div></div></div>'+
   '<div class="bizBottom"><div class="bizBudget"><span id="bizFunds"></span>'+button('biz:balance','全店按余额备货')+'</div>'+
@@ -7294,7 +8353,7 @@ function dayCards(rec){
  }).join('')
 }
 function recap(rec){
- const rows=rec.shops.flatMap(s=>s.detail.map((row,i)=>({...row,stand:i===4,name:areas[s.area].name+'的'+flowers[i===4?today(rec.day).flower:stockIds(s.area,s.tier)[i]].name})))
+ const rows=rec.shops.flatMap(s=>s.detail.flatMap((row,i)=>row?[{...row,stand:i===4,name:areas[s.area].name+'的'+flowers[reportFlower(s,i,rec.day)].name}]:[]))
  const top=key=>rows.reduce((a,b)=>a[key]>=b[key]?a:b)
  const loss=top('bad'),gap=top('missed')
  const best=top('rev'),next=today(rec.day+1)
@@ -7350,7 +8409,7 @@ function chain(){
  popup('我的连锁花店','<p>在任意三个商圈开店，让所有门店在同一天盈利。'+(g.won?'已完成！':'')+'</p>'+button('network','查看连锁总览','wide')+g.shops.map((s,i)=>'<div class="card">'+pair(areas[s.area].name,tiers[s.tier].name)+pair('口碑 '+s.rep+' · 累计利润',delta(s.total))+pair('设计投入',yen(s.layout?.spent||0))+pair('本店预算 / 预估利润',yen(market(g,s).total)+' / '+delta(outlook(s).profit))+'<div class="row">'+button('visit:'+i,i===active?'当前门店':'去这家店','mini')+button('branchPlan:'+i,'经营计划','mini main')+button('transfer:'+i,'转让','mini')+'</div></div>').join('')+button('add','＋ 选址开分店','wide',!hasLot()))
 }
 function help(){
- popup('怎么玩','<p><b>亲手经营一天。</b> 签约租店后，在花市调整进货量，点「确认进货」再开门。把每批花拖到同名花架，或选中花材再点花架。摆好花才会有客人进店。</p><p><b>接单和扎花。</b> 看订单，点「接下订单」。去花架取一份主花包，再到包装台逐枝插花、选配花和包装纸。按单配齐后包好，指针进入绿色区域时系结。去收银台核对小票，收下现金后点钱箱里的面额找零。可撤回、清空，也可退回现金重新收。找对后交花，才计入收入。客人付整款时直接交花。最后一单完成后自动显示当天营业总结。每单消耗一份主花包，辅材已含。三单全中另有奖励。</p><p><b>花店手记。</b>亲自营业时，首单点「聊一聊」听客人的来意。系蝴蝶结前可选花卡或专属手作。手作三项全中才有额外酬谢。节日当天酬谢三倍，店员代营不会代接约定。回「顾客评价」给熟客回信，在「花店手记」查预约、来信和最近的来访。</p><p><b>先选地段和定位。</b> 点「选址测算」比较不同商圈的成本和利润。社区和大学城适合大众花束，商街和写字楼适合精品，澜庭湾和星港广场适合高端花艺。</p><p><b>四季花历。</b> 每 7 天换季，点「四季花历」查看未来五天。雨雪影响到店客流，同城订单变多。酷暑让常规新货的花期缩短一天，最短一天。带「季」的花进价降低 11%，需求提高 13%。</p><p><b>限定花摊。</b> 春樱花枝、夏荷花、秋金桂、冬红山茶。开门前在经营计划选花摊、花车或同城预订，也可不开摊。每天单独选，卖不完按进价报损，花摊不占常规库存，也不受冷藏和推广影响。自由插花可用当季花，换季后可一键换掉草稿里的过季花。</p><p><b>定价与经营计划。</b> 按门店调整进货和售价，比较利润与现金。库存优先留给团购，推广只增加零售客流，冷藏只延长新货花期。团购有配送包装费，推广成本按店型计算。试价按钮会按新售价同步调整进货，可撤回。保存时会一起应用各店计划，并回到当前选中的店。</p><p><b>每日挑战。</b> 观察当天商圈行情和主推花。完成目标可让本店次日零售需求增加 8%，连续两天增加 12%，三天及以上增加 16%。定制、团购和店员销售都算入主推花束数。缺货、报损和评价会改变口碑，口碑影响后续客流。</p><p><b>选择经营方式。</b> 「店员代营」直接结算所有门店。选「确认进货」后开门可在当前店赚定制奖励、卖橱窗作品，其他门店照常由店员经营。中途想结束时可点「交班 / 打烊」交给店员。</p><p><b>设计花店。</b> 开店前或营业中都能设计。点「保存当前布局」给设计命名，到「方案」页随时套用或更新。方案保存在当前浏览器，分店通用，每家店按已有家具和材质单独算差价。移动家具免费，材质和摆件首次购置使用游戏币，费用从现金中扣除，不计入日常经营利润。编辑时营业暂停，点击应用才生效。平均动线按四组花架各走一次，计算收银、取花、包装、收银的平均距离。</p><p>点花架、包装台或收银台可自动走过去。也可用 WASD 或方向键移动，按 E 互动、空格系结。看订单和扎花时暂停计时，手作速度和花结会影响奖励。店员会处理其余散客。</p><p><b>自由插花。</b> 拖花头换位置，搭配花纸、缎带或花盒。营业时每天最多试卖 3 束，谈妥后计入花款与材料成本。点顾客心愿查看主花、花型和包装，三项全部满足后成交会多收设计费。可在顾客评价里回复游戏顾客，或制作花束卡分享给好友。</p><p><b>次日营业前</b>可以改售价、进货量，选择亲自经营哪一家，或开新店。其他门店同步营业。周末、雨天、节日、口碑都会改变需求。</p><p>拖动旋转视角，滚轮缩放。点菜单「音乐与音效」或花艺台的 ♫ 可分别调音量。点顶部收入、评价或连锁总览可暂停查看经营看板，最近 30 天的报表自动保存在当前浏览器。</p>'+button('close','继续游戏','main wide'))
+ popup('怎么玩','<p><b>亲手经营一天。</b> 每家店累计营业 1、3、6 天后，可以在花市花游戏币扩建，每次多一架新花。签约租店后，在花市调整进货量，点「确认进货」再开门。在花市点花选今日主推，合适的首位客人会订这一款。开门后可给新花摘叶、斜剪、补水，延长一天花期。也可直接拖到同名花架，或选中花材再点花架。摆好花才会有客人进店。</p><p><b>接单和扎花。</b> 看订单，点「接下订单」。去花架取一份主花包，再到包装台逐枝插花、选配花和包装纸。按单配齐后包好，轻拉缎带或点三下，慢慢系好蝴蝶结。去收银台核对小票，收下现金后点钱箱里的面额找零。可撤回、清空，也可退回现金重新收。找对后交花，才计入收入。客人付整款时直接交花。最后一单完成后自动显示当天营业总结。每单消耗一份主花包，辅材已含。三单全中另有奖励。</p><p><b>花店手记。</b>亲自营业时，首单点「聊一聊」听客人的来意。系蝴蝶结前可选花卡或专属手作。手作三项全中才有额外酬谢。节日当天酬谢三倍，店员代营不会代接约定。回「顾客评价」给熟客回信，在「花店手记」查预约、来信和最近的来访。</p><p><b>先选地段和定位。</b> 点「选址测算」比较不同商圈的成本和利润。社区和大学城适合大众花束，商街和写字楼适合精品，澜庭湾和星港广场适合高端花艺。</p><p><b>四季花历。</b> 每 7 天换季，点「四季花历」查看未来五天。雨雪影响到店客流，同城订单变多。酷暑让常规新货的花期缩短一天，最短一天。带「季」的花进价降低 11%，需求提高 13%。</p><p><b>限定花摊。</b> 春樱花枝、夏荷花、秋金桂、冬红山茶。开门前在经营计划选花摊、花车或同城预订，也可不开摊。每天单独选，卖不完按进价报损，花摊不占常规库存，也不受冷藏和推广影响。自由插花可用当季花，换季后可一键换掉草稿里的过季花。</p><p><b>定价与经营计划。</b> 按门店调整进货和售价，比较利润与现金。库存优先留给团购，推广只增加零售客流，冷藏只延长新货花期。团购有配送包装费，推广成本按店型计算。试价按钮会按新售价同步调整进货，可撤回。保存时会一起应用各店计划，并回到当前选中的店。</p><p><b>每日挑战。</b> 观察当天商圈行情和主推花。完成目标可让本店次日零售需求增加 8%，连续两天增加 12%，三天及以上增加 16%。定制、团购和店员销售都算入主推花束数。缺货、报损和评价会改变口碑，口碑影响后续客流。</p><p><b>选择经营方式。</b> 「店员代营」直接结算所有门店。选「确认进货」后开门可在当前店赚定制奖励、卖橱窗作品，其他门店照常由店员经营。中途想结束时可点「交班 / 打烊」交给店员。</p><p><b>设计花店。</b> 开店前或营业中都能设计。点「保存当前布局」给设计命名，到「方案」页随时套用或更新。方案保存在当前浏览器，分店通用，每家店按已有家具和材质单独算差价。移动家具免费，材质和摆件首次购置使用游戏币，费用从现金中扣除，不计入日常经营利润。编辑时营业暂停，点击应用才生效。平均动线按四组花架各走一次，计算收银、取花、包装、收银的平均距离。</p><p>点花架、包装台或收银台可自动走过去。也可用 WASD 或方向键移动，按 E 互动、空格系结。看订单和扎花时暂停计时，手作速度和花结会影响奖励。店员会处理其余散客。</p><p><b>自由插花。</b> 拖花头换位置，搭配花纸、缎带或花盒。营业时每天最多试卖 3 束，谈妥后计入花款与材料成本。点顾客心愿查看主花、花型和包装，三项全部满足后成交会多收设计费。可在顾客评价里回复游戏顾客，或制作花束卡分享给好友。</p><p><b>次日营业前</b>可以改售价、进货量，选择亲自经营哪一家，或开新店。其他门店同步营业。周末、雨天、节日、口碑都会改变需求。</p><p>拖动旋转视角，滚轮缩放。点菜单「音乐与音效」或花艺台的 ♫ 可分别调音量。点顶部收入、评价或连锁总览可暂停查看经营看板，最近 30 天的报表自动保存在当前浏览器。</p>'+button('close','继续游戏','main wide'))
 }
 function books(){
  dashboard('income',shift?g.day:g.records[0]?.day||g.day)
@@ -7375,7 +8434,19 @@ document.addEventListener('click',e=>{
  if(flowerDesk)return deskAction(a,i)
  if(studio){if(a==='ds'&&!pointer)designAction(no);return}
  switch(a){
+ case 'expandView':return expandView()
+ case 'backMarket':if(deskPlan&&!shift&&!choose)return morningMarket();return
+ case 'expandShop':return expandShop(i)
+ case 'feature':{
+  if(!deskPlan||!$('morning')||!s.stock[i]||s.stock.some((_,j)=>!$('crate'+j).checkValidity()))return
+  deskPlan.feature=i;sound('leaf');priceCart()
+  document.querySelectorAll('.heroFlower').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));return
+ }
+ case 'follow':frameShop=!frameShop;hud();return
+ case 'fold':b.textContent=$('tools').classList.toggle('expanded')?'收起':'更多';return
  case 'forecast':return openCalendar()
+ case 'pace':return choosePace(no)
+ case 'care':return prepareStems(i)
  case 'seasonSample':m.close();return showSpecimen(i)
  case 'seasonArt':m.close();return openArt()
  case 'seasonPlan':return manage(active,'season')
@@ -7385,7 +8456,7 @@ document.addEventListener('click',e=>{
  case 'chat':return guestDialog()
  case 'promise':return choosePromise(no)
  case 'storyCraft':if(guestJob()&&[0,1,2,AT_BENCH].includes(shift.stage)){m.close();visit(needs())}return
- case 'catalogue':if(closeup>=0)showSpecimen(stockIds(preview().area,preview().tier)[closeup]);return
+ case 'catalogue':if(closeup>=0)showSpecimen(shelfIds(preview())[closeup]);return
  case 'openArt':return openArt()
  case 'shareOrder':case 'shareArt':return shareReview(a==='shareArt',i)
  case 'craft':return openFlowerDesk()
@@ -7399,8 +8470,8 @@ document.addEventListener('click',e=>{
  case 'reset':return popup('重新开始？','只清除 3D 版的这一局进度，旧版存档保留。<div class="row">'+button('close','取消')+button('fresh','确认重开','red')+'</div>')
  case 'fresh':{const muted=g.mute;m.close();gallery={sales:[],replies:{}};craftBook={};proposal=null;closeup=-1;g=fresh();receiptLog=[];heldCash=null;saveTill();trendStart=1;climateStart=1;if(muted)g.mute=true;tier=slot=active=0;shift=null;choose=true;save();stageView();return}
  case 'near':return viewDetail(closeup<0?(order()?.i??0):-1)
- case 'prev':return viewDetail((closeup+3)%4)
- case 'next':return viewDetail((closeup+1)%4)
+ case 'prev':return viewDetail((closeup+preview().stock.length-1)%preview().stock.length)
+ case 'next':return viewDetail((closeup+1)%preview().stock.length)
  case 'home':return viewDetail(-1)
  case 'compare':return compareSites(no===undefined?tier:i)
  case 'site':return visitSite(i)
@@ -7425,7 +8496,7 @@ document.addEventListener('click',e=>{
   if(choose)return note('先选商圈和档次，签约后就能进货')
   if(!shift)return buyFlowers()
   return visit(i)
- case 'interact':return visit(sorting()?selectedBatch:needs())
+ case 'interact':return visit(sorting()?rackPlace(selectedBatch):needs())
  case 'start':return buyFlowers()
  case 'finish':return closeOptions()
  case 'handoff':return handoff()
