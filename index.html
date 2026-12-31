@@ -1289,39 +1289,19 @@ img.bloom{object-fit:cover;border-radius:9px}
 button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-select:none}
 .workPanel .brief small{line-height:1.55}
 
-#modal:has(.silkDesk){width:min(442px,94vw);padding:18px;max-height:94dvh}
-#modal:has(.silkDesk)>.between{margin-bottom:10px}
-.silkDesk{display:grid;gap:12px;justify-items:stretch}
-.silkDesk button{min-height:44px}
-.silkDesk .silkPull{position:relative;isolation:isolate;display:block;overflow:hidden;touch-action:none;cursor:grab;border:none;padding:0;width:min(100%,56dvh);aspect-ratio:1;justify-self:center;box-shadow:inset 0 0 0 1px #a5855230;border-radius:18px;background:#ece7db;transform:none;transition:none;-webkit-tap-highlight-color:transparent}
-.silkDesk .silkPull:active{cursor:grabbing}
-.silkDesk .silkPull:focus-visible{outline:3px solid #c18d49;outline-offset:2px}
-.silkPull canvas,.silkPull svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
-.silkPull svg{filter:drop-shadow(0 2px 2px #381d124a)}
 .silkPanel{display:grid;gap:9px;align-content:center;text-align:center}
-.silkPanel>b{font-size:15px}
 .silkPanel small{line-height:1.6;display:block;font-weight:400}
 .silkDesk .silkGuide{height:48px;touch-action:none;cursor:ew-resize;background:#f1ebdb;display:block;position:relative;width:100%;padding:0;border:1px solid #cbbd9e77;box-shadow:none;border-radius:30px;transform:none;overflow:hidden;transition:none;font-size:14px}
 .silkGuide span{position:absolute;top:0;bottom:0;left:0;display:grid;place-items:center;width:100%;pointer-events:none;color:#3d5346}
 .silkGuide span+span{color:#fffdeb;background:var(--silk);clip-path:inset(0 calc(100% - var(--t)) 0 0)}
 .silkGuide i{position:absolute;left:var(--t);top:4px;bottom:4px;width:38px;margin-left:-19px;display:grid;place-items:center;pointer-events:none;color:var(--silk);background:#fffcf2;box-shadow:1px 1px 6px #41332144;border-radius:100%;font:700 21px Georgia}
-.silkGuide.silkMoving span{color:transparent}
+.silkGuide.silkMoving span{color:transparent;text-shadow:none}
 .silkGuide.silkMoving span:first-child{background:repeating-linear-gradient(90deg,transparent 0 13px,#c6bca3 13px 14px) center / 100% 8px no-repeat}
 .silkDone .silkGuide span+span{clip-path:none}
 .silkDone .silkGuide i{display:none}
 .silkPanel .silkQuick{background:transparent;border:0;box-shadow:none;color:#6b6554;padding:5px 9px;font-size:13px;justify-self:center;text-decoration:underline;text-underline-offset:4px}
 .silkDone .silkQuick{visibility:hidden}
-@media(max-width:420px),(max-height:650px){
- #modal:has(.silkDesk){padding:12px}
- .silkDesk,.silkPanel{gap:6px}
- .silkDesk .silkPull{width:min(100%,51dvh)}
- .silkPanel small{font-size:12px}
-}
-@media(max-height:530px) and (min-width:500px){
- #modal:has(.silkDesk){width:min(720px,95vw);padding:12px 16px}
- .silkDesk{grid-template-columns:1fr 1fr;gap:14px}
- .silkDesk .silkPull{width:min(100%,66dvh)}
-}
+
 
 /* 醒花台。操作中的临时花枝不占库存，整批完成后再将保鲜期写入。 */
 #modal:has(.stemCare){width:min(478px,96vw);max-height:96dvh;padding:17px}
@@ -1847,6 +1827,48 @@ button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-se
  .till .changePiece.dropCash{animation:dropCash .21s ease-out}
  @keyframes dropCash{from{transform:translate(3px,-15px) rotate(7deg);opacity:.25}}
 }
+/* 手工包装。每张色样都直接对应 3D 纸面或缎带。 */
+#flowerBench .benchPanel:is(.paperPanel,.silkDesk){height:auto;overflow-y:auto;gap:10px}
+#flowerBench .paperPanel .foldRail{flex-shrink:0;margin:2px 0}
+#flowerBench .paperPanel .row{margin:0 0 3px}
+.wrapSamples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.wrapSamples button{border:1px solid #ded9cc;background:#fffef9;color:#475448;font-size:12px;font-weight:500;display:grid;align-content:center;justify-items:center;gap:6px;min-height:64px;box-shadow:none;padding:6px 0;border-radius:9px;position:relative;line-height:1.1}
+.wrapSamples button:hover:enabled{background:#edece1}
+.wrapSamples button[aria-pressed=true]{color:#184735;font-weight:700;background:#e2eee3;box-shadow:inset 0 0 0 1px #286046;border-color:#286046}
+.wrapSamples button[aria-pressed=true]:after{content:'✓';position:absolute;top:-2px;right:0;color:white;background:#285b44;border:1px solid #f3f6e8;width:15px;height:15px;line-height:15px;border-radius:100%;font-size:11px}
+.wrapSamples i{display:block;width:27px;height:26px;position:relative}
+.sheets i{transform:rotate(-8deg);background:linear-gradient(135deg,#fff3,#0000 44%,#43322117 45%,#fff2),var(--tone);box-shadow:-2px 2px 0 #ddd1bc,0 2px 4px #4e372c38;border:1px solid #45301722;border-radius:2px}
+.sheets i:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,#fff5,#0002),var(--tone);box-shadow:0 1px 3px #0003}
+.reels i{height:24px;width:29px;transform:rotate(-10deg);border-radius:50% / 17%;background:linear-gradient(90deg,#29171d59,#fff2 25%,#fff8 34%,#fff0 58%,#1f0b1e30 90%,#fff2),var(--tone);box-shadow:0 2px 3px #5138275c,inset 0 -2px #efdabc,inset 0 -3px #52331d40}
+.reels i:before{content:'';position:absolute;inset:-1px 0 auto;height:7px;border-radius:100%;background:radial-gradient(ellipse 26% 50%,#59392b 42%,#e0b77f 54%,#e5dbb9 84%,var(--tone) 96%);border:1px solid #b7946a66}
+.reels i:after{content:'';position:absolute;width:14px;height:9px;bottom:2px;right:-4px;background:linear-gradient(110deg,transparent,#fff6 35%,#3b1e1738 65%,transparent),var(--tone);transform:rotate(22deg);clip-path:polygon(0 0,100% 0,73% 50%,100% 100%,0 100%)}
+.tieScene .silkPull,.tieScene .silkPull:hover:enabled,.tieScene .silkPull:active{pointer-events:auto;position:absolute;inset:0;width:100%;height:100%;background:transparent;box-shadow:none;border:none;touch-action:none;cursor:grab;transform:none}
+.tieScene .silkPull:active{cursor:grabbing}
+.silkDesk .paperSwap{margin-top:3px}
+.silkDesk .silkPanel{border-top:1px solid #e4dbc9;margin-top:4px;padding-top:12px}
+.silkGuide span+span{background:linear-gradient(176deg,#fff2,#071d1855),var(--silk);text-shadow:0 1px 2px #001b0d}
+.silkGuide i{color:#204733;border:2px solid var(--silk);line-height:1}
+.packCaption{margin:12px 0;text-align:center;font-size:15px}
+@media(max-width:700px),(pointer:coarse),(max-height:660px){
+ #flowerBench .silkDesk .counterSteps{display:none}
+ #flowerBench .benchPanel:is(.paperPanel,.silkDesk){gap:7px;padding:12px}
+ .silkDesk .silkPanel{gap:5px;margin:0;padding-top:8px}
+ .wrapSamples button{min-height:56px;padding-block:5px;font-size:11px}
+ .silkDesk .paperSwap{margin:0;font-size:14px}
+ .silkDesk .silkQuick{font-size:12px}
+}
+@media(max-width:360px),(max-height:700px) and (orientation:portrait),(max-height:410px){
+ #flowerBench .benchPanel:is(.paperPanel,.silkDesk){gap:4px;padding:8px}
+ .silkDesk .silkPanel{gap:3px;padding-top:4px}
+ .silkDesk .silkPanel small{display:none}
+ .wrapSamples{gap:3px}
+ .wrapSamples button{min-height:48px;gap:4px;font-size:11px}
+ .wrapSamples i{height:21px;width:23px}
+ .silkDesk .paperSwap b{font-size:13px}
+ .silkDesk .silkQuick{font-size:11px}
+ .silkDesk .silkPanel .between button{min-height:34px;padding-block:4px}
+}
+
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -2525,6 +2547,18 @@ void main(){
   col=vec3(1.,.963,.815);shadow=0.;bounce=1.28;
  }else if(id>8.5&&id<9.5){
   col*=.89+.138*n(wall*136.)+.055*n(uv*75.);
+ }else if(id>13.5){
+  // 细纹纸面保留折痕阴影，淡色衬纸稍透光。
+  col*=.965+.044*n(wall*310.)+.018*n(uv*117.);
+  shadow*=.55;
+  bounce=1.03;
+ }else if(id>12.5){
+  // 丝线的窄高光随结耳翻折，布面仍保留原色。
+  float band=sin(79.*abs(place.x)+53.*place.z+12.*height);
+  col*=.978+.038*n(wall*290.);
+  shine=.015+.21*pow(max(0.,band),8.);
+  bounce=1.045;
+  shadow*=.36;
  }else if(id>11.5){
   float a=atan(uv.y,uv.x);
   float ny=clamp((height-.122)*10.,-1.,.72)*(1.-smoothstep(.202,.252,height));
@@ -2650,7 +2684,7 @@ function group(x,y,z,r,scale,fn){
  T=[...point(x,y,z),old[3]*cos(r)-old[4]*sin(r),old[4]*cos(r)+old[3]*sin(r),old[5]*scale]
  fn();T=old
 }
-const materials={wood:2,oak:3,glass:4,metal:5,plaster:6,stone:7,lamp:8,linen:9,leaf:10,petal:11,porcelain:12}
+const materials={wood:2,oak:3,glass:4,metal:5,plaster:6,stone:7,lamp:8,linen:9,leaf:10,petal:11,porcelain:12,satin:13,cardstock:14}
 let mat=1
 function material(name,fn){const prev=mat;mat=materials[name]||1;fn();mat=prev}
 let used=0,buffer=new Float32Array(262144)
@@ -2664,7 +2698,7 @@ function face(p,q,r,s,c){
  let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx
  const inv=1/(Math.sqrt(x*x+y*y+z*z)||1)
  let light=(-x*.43+y*.8+z*.42)*inv
- const f=mat===12?1:mat===11?.875+.133*Math.abs(light):mat===10?.765+.28*Math.abs(light):.791+.214*Math.max(0,light)+.045*y*inv
+ const f=mat===13?.88+.16*Math.abs(light):mat===14?.87+.15*Math.abs(light):mat===12?1:mat===11?.875+.133*Math.abs(light):mat===10?.765+.28*Math.abs(light):.791+.214*Math.max(0,light)+.045*y*inv
  let [a,b,d]=Array.isArray(c)?c:rgb(c);a*=f;b*=f;d*=f
  if(used+42>buffer.length){const next=new Float32Array(buffer.length*2);next.set(buffer);buffer=next}
  vert(p,a,b,d);vert(q,a,b,d);vert(r,a,b,d)
@@ -4107,9 +4141,100 @@ function freeBouquet(q,part=null){
   ball(0,.185,waist+.033,.023,.022,.02,mixer(silk,.1),10)
  })
 }
+// 里外两层纸共用同一组折线。取花、手折、成品和收银台用同一个包纸形状。
+function foldedWrap(q,size,left=1,right=1,detail=true){
+ const {wrap,inner}=packColors(q)
+ const n=detail?32:10
+ for(let layer=0;layer<2;layer++)for(const side of [-1,1]){
+  const close=side<0?left:right,open=1-close
+  const body=layer?wrap:inner
+  let prev
+  for(let j=0;j<=n;j++){
+   const t=j/n,a=PI-side*PI*t,bend=Math.max(0,(t-.24)/.76),flap=open*bend
+   const fold=a+side*(flap*1.8-(.29+.08*layer)*t*t)
+   const pleat=cos(6*a+layer*2),grain=.005*sin(15*a+layer)*sin(PI*t)
+   const corner=1-2*Math.abs(((t*2.5+.14*layer)%1)-.5)
+   const rise=.441-.052*cos(a)+.08*(corner-.46)-.045*layer+.01*side*sin(a*2)
+   const rim=.228+size*.014+pleat*.012+grain+layer*.032
+   const waist=.045+layer*.006+pleat*.0015
+   const shift=.006*t*t*close*(side===1?1:0)
+   const p=(r,y,dx)=>{
+    const arc=fold+.2*y
+    return point(sin(arc)*(r+shift)+side*flap*dx,y,cos(arc)*(r+shift)+flap*.025)
+   }
+   const points=[
+    p(.066+.021*layer+pleat*.006,.044+.008*sin(4*a)-layer*.012,.122),
+    p(waist,.181,.051),
+    p(.103+layer*.019+pleat*.006,.277+flap*.013,.15),
+    p(rim,rise+flap*.044,.172),
+    p(rim-.003,rise+.004+flap*.044,.172)]
+   if(prev)for(let k=0;k<4;k++){
+    const shade=.015+.059*(1-pleat)+.017*cos(9*a)
+    const col=k===3?mixer(body,.46,'#fff9ed'):mixer(body,shade,'#674332')
+    if(side<0)face(prev[k],points[k],points[k+1],prev[k+1],col)
+    else face(points[k],prev[k],prev[k+1],points[k+1],col)
+   }
+   // 右面叠在左面上，留一条翻折的亮边。
+   if(detail&&j===n){
+    const hem=points.map(([x,y,z],k)=>point(x+side*(k===1?.003:.008),y+.001,z+.003))
+    for(let k=0;k<3;k++)face(points[k],hem[k],hem[k+1],points[k+1],mixer(body,.38))
+   }
+   prev=points
+  }
+ }
+}
+function satinBow(silk,detail=true,t=1){
+ const tight=t*t*(3-2*t),slack=1-tight
+ const seam=mixer(silk,.36,'#fff0db'),shadow=mixer(silk,.26,'#170e17')
+ // 沿布纹扫出曲面，最外两条窄带作为缎边。
+ function strip(steps,cols,at,shade,reverse=false,hem=true){
+  let prev
+  for(let i=0;i<=steps;i++){
+   const t=i/steps,row=cols.map(u=>at(t,u))
+   if(prev){
+    const body=shade((i-.5)/steps)
+    for(let j=1;j<cols.length;j++){
+     const c=detail&&hem&&(j===1||j===cols.length-1)?mixer(body,.65,seam):body
+     if(reverse)face(prev[j],row[j],row[j-1],prev[j-1],c)
+     else face(prev[j-1],row[j-1],row[j],prev[j],c)
+    }
+   }
+   prev=row
+  }
+ }
+ // 腰带沿包纸收窄，接头藏在蝴蝶结下。
+ const edge=detail?[-1,-.9,0,.9,1]:[-1,1]
+ strip(detail?24:10,edge,(t,u)=>{
+  const a=TAU*t,r=.057+.017*Math.max(0,u)+.004*Math.abs(u)+.002*cos(6*a)
+  return point(sin(a)*r,.184+.021*u+.0015*sin(2*a),cos(a)*r)
+ },t=>mixer(silk,.14*Math.max(0,cos(TAU*t+.8))**7))
+ for(const side of [-1,1]){
+  // 两片尾带旋转下垂，剪口沿布宽向中央退让。
+  strip(detail?12:5,detail?edge:[-1,0,1],(t,u)=>{
+   const v=t-.119*(1-Math.abs(u))*Math.max(0,2*t-1)**4
+   const a=PI*v,bend=.62*sin(2*a+side*.63),w=.013+.009*sin(a*.6)
+   const drop=slack*(.052+.018*side)*sin(a*.65)+tight*(side<0?.15:.134)*v
+   return point(side*(.007+(.07+.265*slack)*v+.014*sin(a)+u*w*cos(bend)*tight),
+    .183-drop+u*w*(.46-.21*v+.69*slack)+slack*.018*sin(2*a)*v,
+    .088+.016*sin(a*1.8)+u*w*sin(bend)+.004*(1-u*u)+slack*.029*sin(2.2*a+side*.3)*v)
+  },t=>mixer(silk,.04+.22*Math.max(0,sin(3*PI*t+side*.41))**6),side<0)
+  // 同一条缎带从结心向外鼓起，再翻回结后，保留环内的暗面。
+  if(tight>.02)strip(detail?22:8,edge,(t,u)=>{
+   const a=PI*t,h=sin(a),twist=sin(2*a),w=.010+.021*h
+   return point(side*(.008+tight*((.119+.006*side)*h-.009*u*h)),
+    .189+tight*((.038+.005*side)*h-.015*twist+u*w),
+    .096+tight*(.014*h+.033*twist+u*w*(.19-.48*cos(a))+.006*(1-u*u)))
+  },t=>t>.53?mixer(shadow,.55*sin(PI*t)):mixer(silk,.035+.33*Math.max(0,sin(2*PI*t))**9),side<0)
+ }
+ // 缠结沿短轴包住两侧的褶，结心留一道浅斜纹。
+ strip(detail?14:7,detail?[-1,-.83,-.34,.39,.83,1]:[-1,0,1],(t,u)=>{
+  const a=TAU*t,r=.026-.003*u*u+.0014*sin(5*u)
+  return point(-u*.021+.004*sin(a),.188+r*sin(a),.098+r*cos(a))
+ },t=>mixer(silk,.27*Math.max(0,cos(TAU*t-.51))**8))
+}
 function arrangedBouquet(id,recipe,detail=true){
  const {size,accent,paper}=recipe
- const [wrap,inner,silk]=[['#c69b6a','#faf1da','#285749'],['#f9f0de','#e6d7be','#88334a'],['#dca9ae','#fae6dd','#564462']][Math.max(0,paper)]
+ const {silk}=packColors(recipe)
  const rand=rng(751+size*53+id*443), n=[3,4,6][size],rad=[.126,.181,.191][size]
  const polar=(a,r,y)=>[sin(a)*r,y,cos(a)*r]
  const green=['#416655','#688151','#465e45','#5b7853']
@@ -4177,40 +4302,8 @@ function arrangedBouquet(id,recipe,detail=true){
   }
  }
  if(paper<0)return
- material('linen',()=>{
-  const N=detail?36:14
-  for(let layer=0;layer<=(detail?1:0);layer++){
-   let prev
-   for(let i=0;i<=N;i++){
-    const a=i*TAU/N,fold=cos(a*6+layer*2),rim=.426-.045*cos(a)+.041*cos(a*5+layer*3)-layer*.044
-    const edge=.232+size*.014+fold*.014+layer*.021,waist=.051+fold*.003
-    const pts=[[.078,.035+.009*sin(3*a)],[waist,.181],[.117+layer*.016,.286],[edge,rim],[edge-.008,rim+.006]].map(([r,h])=>point(...polar(a+.26*h,r,h)))
-    if(prev)for(let k=0;k<4;k++)face(prev[k],pts[k],pts[k+1],prev[k+1],k===3?inner:layer||!detail||!k?wrap:inner)
-    prev=pts
-   }
-  }
-  if(recipe.count!==undefined||recipe.untied)return
-  cyl(0,.187,0,.061,.072,.046,silk,detail?22:10)
-  // Two curved satin loops, a central knot, and loose cut ends.
-  for(const d of [-1,1]){
-   let prev
-   const steps=detail?18:7
-   for(let i=0;i<=steps;i++){
-    const t=i/steps,l=sin(t*PI),x=d*(.009+.099*l),y=.19+.037*l+.013*sin(t*TAU),z=.095+.04*sin(t*TAU)
-    const w=.01+.015*l,L=point(x,y+w,z+.006),R=point(x,y-w,z-.006)
-    if(prev)face(prev[0],prev[1],R,L,mixer(silk,.07+.19*l))
-    prev=[L,R]
-   }
-   let last
-   for(let i=0;i<=6;i++){
-    const t=i/6,x=d*(.008+.072*t+.017*sin(PI*t)),y=.18-(d>0?.129:.151)*t,z=.087+.022*sin(PI*t)
-    const L=point(x-.016,y-.007,z),R=point(x+.016,y+.007,z+.006*cos(PI*t))
-    if(last)face(last[0],last[1],R,L,silk)
-    last=[L,R]
-   }
-  }
-  ball(0,.188,.1,.025,.022,.022,mixer(silk,.12),detail?10:5)
- })
+ material('cardstock',()=>foldedWrap(recipe,size,1,1,detail))
+ if(recipe.count===undefined&&!recipe.untied)material('satin',()=>satinBow(silk,detail))
 }
 function bouquet(id,size=1,bare=false){
  group(0,0,0,0,size,()=>{
@@ -5783,7 +5876,7 @@ function customSales(s,closing=false){
 const flowerOptions=[
  {key:'size',label:'主花',names:['3 枝 · 迷你','5 枝 · 经典','7 枝 · 丰盛'],prices:[0,2,5],colors:[],clues:['单手能握的小小一束就好','大小适中，五枝最合适','想要饱满又有气势的大花束']},
  {key:'accent',label:'配花',names:['尤加利叶','白满天星','淡紫小花'],prices:[0,2,3],colors:['#6a8c77','#fffdf1','#ad90c8'],clues:['配些银绿色的圆叶子','想有点点白色小花，像星星一样','点缀一点淡紫色的小花']},
- {key:'paper',label:'包装',names:['牛皮纸','奶油白','雾粉纸'],prices:[0,1,3],colors:['#bd9162','#fff5dd','#e3b1b3'],clues:['包纸要原木色的质朴感','外面用温柔的奶白色','喜欢浅粉色的包装']}
+ {key:'paper',label:'衬纸',names:['牛皮纸','奶油白','雾粉纸'],prices:[0,1,3],colors:['#bd9162','#fff5dd','#e3b1b3'],clues:['里面衬一层牛皮纸','内衬用柔和的奶油白','再衬一层淡粉色的纸']}
 ]
 const occasions=['给餐桌添一束花','送给妈妈的礼物','毕业典礼上要用','周末约会的小惊喜','祝朋友乔迁愉快','送给喜欢花的朋友','庆祝我们的纪念日','春日婚礼的捧花','海边派对的花礼','给新店送开业花礼','今晚要送给贵宾','庆贺结婚周年','还记得湖边那天吗','两人份的下午茶花礼','想给朋友打打气','舞会上用的花束','海滨礼堂的捧花','接站的第一束花','窗台上的晚香','野餐日的小惊喜','工作室开张','给远行的人送别','星空下的生日','想把春天寄给朋友','给外婆的夏日花礼','带回老家的秋香','雪天里的探望','书桌边的一点蓝','给毕业生的祝福','新年的第一束花','送给温柔的她','春风里的约会','新娘的捧花','为老师庆生','一池宁静','开幕式的焦点']
 const craftUnit=t=>[1,2,5][t]
@@ -5804,9 +5897,55 @@ try{
  const journal=JSON.parse(localStorage.getItem(craftStorage))
  if(journal?.seed===g.seed&&journal.entries&&typeof journal.entries==='object'&&!Array.isArray(journal.entries))craftBook=journal.entries
 }catch{}
+// 顾客指定衬纸，外包纸与缎带可自由搭配；用原报价，不参与手工费计算。
+const outerPapers=[['原木棕','#cc9c69'],['象牙白','#fff4dc'],['樱花粉','#e9a5b0'],['鼠尾草','#8db19c'],['雾霭蓝','#8aaaca'],['午夜蓝','#344663']]
+const silkRolls=[['松柏绿','#246456'],['酒红','#9d3048'],['丁香紫','#8063a2'],['香槟金','#d7a35a'],['玫瑰粉','#df839b'],['珍珠白','#fff6dd']]
+function packColors(q){
+ const def=[0,1,2].includes(q.paper)?q.paper:0
+ const outer=Number.isInteger(q.outer)&&outerPapers[q.outer]?q.outer:def
+ const ribbon=Number.isInteger(q.ribbon)&&silkRolls[q.ribbon]?q.ribbon:def
+ const [paperName,wrap]=outerPapers[outer],[silkName,silk]=silkRolls[ribbon]
+ return {outer,ribbon,wrap,silk,inner:['#e2bc86','#fff8ea','#ffcfce'][def],paperName,silkName}
+}
+function finishLabel(q){
+ const {paperName,silkName}=packColors(q)
+ return paperName+'包装 · '+silkName+'丝带'
+}
+function wrapSamples(q,key){
+ const cloth=key==='ribbon',list=cloth?silkRolls:outerPapers
+ const value=packColors(q)[key]
+ return '<div class="wrapSamples '+(cloth?'reels':'sheets')+'" role="group" aria-label="'+(cloth?'丝带颜色':'外层包装纸颜色')+'">'+list.map(([name,col],i)=>
+  '<button type="button" data-act="tint'+key+':'+i+'" aria-pressed="'+(i===value)+'" style="--tone:'+col+'"><i aria-hidden="true"></i>'+name+'</button>'
+ ).join('')+'</div>'
+}
+// 配色随订单单独记在本地手作簿，保留原来的配方和档案格式。
+function dressOrder(job,q){
+ const tint=craftBook[job.key+'-finish']
+ if(!tint)return q
+ const {outer,ribbon}=packColors({paper:q.paper,outer:tint.paper,ribbon:tint.ribbon})
+ return {...q,outer,ribbon}
+}
+function chooseTint(d,key,i){
+ if(!order()||currentCommission().key!==d.job.key||!Number.isInteger(i)||!(key==='outer'?outerPapers:silkRolls)[i])return
+ if(d.fold){
+  if(key!=='outer'||shift.stage!==AT_BENCH||d.fold.side==='right'&&d.fold.busy||d.fold.drag)return
+ }else if(!d.tying||d.tying.done||d.tying.drag||shift.stage!==2)return
+ const {q,job}=d
+ if(packColors(q)[key]===i)return
+ q[key]=i
+ const {outer,ribbon,paperName,silkName,silk}=packColors(q)
+ craftBook[job.key+'-finish']={paper:outer,ribbon}
+ if(!saveRecipes())saved=false
+ const root=$('flowerBench')
+ for(const btn of root.querySelectorAll('[data-act^="tint'+key+':"]'))btn.setAttribute('aria-pressed',String(btn.dataset.act==='tint'+key+':'+i))
+ root.querySelector('.benchTitle h2').textContent=d.fold?paperName+'包装纸':paperName+' × '+silkName
+ if(d.tying)root.querySelector('.silkDesk').style.setProperty('--silk',silk)
+ d.renderKey=null
+ sound(key==='outer'?'rustle':'ribbon')
+}
 function chosenRecipe(job){
  const q=craftBook[job.key]
- if(q&&flowerOptions.every(f=>[0,1,2].includes(q[f.key]))&&studioFee(q,job.tier)<=job.limit)return q
+ if(q&&flowerOptions.every(f=>[0,1,2].includes(q[f.key]))&&studioFee(q,job.tier)<=job.limit)return dressOrder(job,q)
  return null
 }
 function saveRecipes(){
@@ -5837,7 +5976,7 @@ function craftReview(r,day,sales){
  const reaction=result.hits===3?'花量、配花和包装全是我想要的！':
   '我想要的'+result.missed.map(f=>f.names[job.wish[f.key]]).join('、')+'没有配上。'
  return reaction+(r.seconds>=24?'等了好一会儿。':r.ribbon?'蝴蝶结也很精致。':result.hits===3?'取花也很快。':'取花倒是很快。')+
-  '<small class="craftReceipt">手作 '+result.hits+'/3 · '+(3+2*q.size)+' 枝 · '+flowerOptions[1].names[q.accent]+' · '+flowerOptions[2].names[q.paper]+' · 设计费 '+yen(result.fee)+'</small>'
+  '<small class="craftReceipt">手作 '+result.hits+'/3 · '+(3+2*q.size)+' 枝 · '+flowerOptions[1].names[q.accent]+' · '+finishLabel(q)+' · 设计费 '+yen(result.fee)+'</small>'
 }
 
 // 橱窗作品用散枝现采，订单的整束库存独立计算。只在成交时记一次材料和花款。
@@ -6429,7 +6568,7 @@ let postcard=null
 function openPostcard(q,title,id,returnDay,message=''){
  if(q?.stems&&!q.stems.length)return
  const photo=flowerPhoto(q,id)
- const info=q?.stems?artDescription(q):q?[flowers[id].name+' · '+(3+q.size*2)+' 枝',accents[q.accent],papers[q.paper]].join('　/　'):flowers[id].name
+ const info=q?.stems?artDescription(q):q?[flowers[id].name+' · '+(3+q.size*2)+' 枝',accents[q.accent],finishLabel(q)].join('　/　'):flowers[id].name
  postcard={photo,info,returnDay}
  popup('分享花束','<div class="giftCard"><div id="giftImage"></div><div class="giftOptions">'+
   '<label>作品名<input id="giftTitle" maxlength="22" value="'+esc(title)+'"></label>'+
@@ -6478,6 +6617,12 @@ async function giftAction(a){
 }
 // 工作中的散枝另存为草稿。只有按单包好后，才写入可计费的成品配方。
 
+// 折纸的连续触摸可能使下一次轻点只有 pointerup。色样重复选中没有副作用。
+$('flowerBench').addEventListener('pointerup',e=>{
+ if(!e.isPrimary||e.pointerType!=='touch'||!flowerDesk||$('modal').open)return
+ const swatch=e.target.closest('.wrapSamples button')
+ if(swatch&&!swatch.disabled&&swatch.contains(document.elementFromPoint(e.clientX,e.clientY)))swatch.click()
+})
 // 长按自动逐枝插至订单数量。轻点、拖动与减枝仍可单独操作。
 let gathering=null,ignoreHoldTap=false
 $('flowerBench').addEventListener('click',e=>{
@@ -6513,8 +6658,8 @@ function loadBundle(job){
  const saved=craftBook[job.key+'-draft']
  const ready=chosenRecipe(job)
  if(saved&&Number.isInteger(saved.count)&&saved.count>=0&&saved.count<=7&&
-    [saved.paper,saved.accent].every(v=>[-1,0,1,2].includes(v)))return {count:saved.count,accent:saved.accent,paper:saved.paper}
- if(ready)return {count:3+ready.size*2,accent:ready.accent,paper:ready.paper}
+    [saved.paper,saved.accent].every(v=>[-1,0,1,2].includes(v)))return dressOrder(job,{count:saved.count,accent:saved.accent,paper:saved.paper})
+ if(ready)return dressOrder(job,{count:3+ready.size*2,accent:ready.accent,paper:ready.paper})
  return {count:0,accent:-1,paper:-1}
 }
 
@@ -6522,35 +6667,7 @@ function loadBundle(job){
 function paperMesh(d){
  const f=d.fold
  if(f.sheet)gl.deleteBuffer(f.sheet.v)
- const [wrap,inner]=[['#c69b6a','#faf1da'],['#f9f0de','#e6d7be'],['#dca9ae','#fae6dd']][d.q.paper]
- const size=d.job.wish.size
- f.sheet=build(()=>material('linen',()=>{
-  for(let layer=0;layer<2;layer++)for(const side of [-1,1]){
-   const close=side<0?f.left:f.right
-   const opening=1-close
-   let prev
-   for(let j=0;j<=24;j++){
-    const t=j/24,a=PI-side*PI*t,bend=Math.max(0,(t-.28)/.72)
-    const angle=a+side*(opening*bend*1.97-.135*t*t)
-    const crease=cos(a*6+layer*2),peak=.426-.045*cos(a)+.041*cos(a*5+layer*3)-layer*.044
-    const edge=.232+size*.014+crease*.014+layer*.021,waist=.051+crease*.003
-    const points=[[.078,.035+.009*sin(3*a)],[waist,.181],[.117+layer*.016,.286],[edge,peak],[edge-.008,peak+.006]].map(([r,y],k)=>{
-     const arc=angle+.26*y,flap=opening*bend
-     const radius=r+.009*t*t*close*(side===1?1:0)
-     // 下缘留出紧握的位置，上缘向外展开；两侧合拢后，右边压住左边。
-     return point(sin(arc)*radius+side*flap*(k===1?.055:k===0?.126:k===2?.159:.19),
-      y+flap*(k<2?0:k===2?.011:.048),cos(arc)*radius+flap*.025)
-    })
-    if(prev)for(let k=0;k<4;k++){
-     const c=k===3?inner:layer||!k?wrap:inner
-     const ink=mixer(c,.055*(1-crease)+.021*layer,'#855f40')
-     if(side<0)face(prev[k],points[k],points[k+1],prev[k+1],ink)
-     else face(points[k],prev[k],prev[k+1],points[k+1],ink)
-    }
-    prev=points
-   }
-  }
- }))
+ f.sheet=build(()=>material('cardstock',()=>foldedWrap(d.q,d.job.wish.size,f.left,f.right)))
  return f.sheet
 }
 function openPaper(d){
@@ -6558,12 +6675,12 @@ function openPaper(d){
  releaseStems()
  if(pointer)cancelBenchGesture()
  const f=d.fold={left:0,right:0,side:'left',start:[cam,pitch,zoom]}
- cam=0;pitch=.19;zoom=1
+ cam=0;pitch=.19;zoom=.94
  d.meshKey='';d.renderKey=null
- const paper=flowerOptions[2].names[d.q.paper]
- $('flowerBench').innerHTML='<div class="benchScene foldScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+paper+'</h2></div>'+
+ const paper=packColors(d.q).paperName
+ $('flowerBench').innerHTML='<div class="benchScene foldScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+paper+'包装纸</h2></div>'+
   '<span class="paperCue" aria-hidden="true"></span></div><section class="benchPanel paperPanel">'+counterSteps(4)+
-  '<div class="between"><h2>收拢包装纸</h2><small>'+clientName()+' · '+paper+'</small></div>'+
+  '<div class="between"><h2>选包装纸</h2><small>'+flowerOptions[2].names[d.q.paper]+'内衬 · 外层自选</small></div>'+wrapSamples(d.q,'outer')+
   '<div class="foldRail"><i></i><i></i></div><div class="foldTip" role="status"></div>'+
   '<div class="row">'+button('foldBack','再调整')+button('foldSheet','收左侧','main')+'</div></section>'
  const stage=$('flowerBench').querySelector('.foldScene')
@@ -6665,7 +6782,7 @@ function updateBundle(key,v){
   q[key]=v;sound(key==='accent'?'leaf':'wrap')
  }
  if(!q.count)q.accent=q.paper=-1
- craftBook[job.key+'-draft']={...q}
+ craftBook[job.key+'-draft']={count:q.count,accent:q.accent,paper:q.paper}
  if(!saveRecipes())saved=false
  showFlowerDesk()
 }
@@ -6693,7 +6810,7 @@ function showFlowerDesk(){
   '<div class="benchOrbit">'+button('spinLeft','↶')+'<span>拖动旋转 · 双指缩放</span>'+button('spinRight','↷')+button('benchReset','复位','benchReset')+audioButton+'</div></div>'+
   '<span id="bundleDrop" hidden></span><section class="benchPanel workPanel">'+counterSteps(locked?5:4)+'<div class="between"><h2>'+(locked?'成品回看':'按单扎花')+'</h2><small>第 '+(shift.at+1)+' 单 · '+clientName()+' · '+yen(price+fee)+'</small></div>'+
   '<div class="orderChit" aria-label="顾客要求">'+ticket+'</div>'+
-  '<div class="benchScroll">'+(locked?button('shareBouquet','分享给好友','wide mini'):flowersRow+fields)+'</div>'+
+  '<div class="benchScroll">'+(locked?'<p class="packCaption">'+finishLabel(q)+'</p>'+button('shareBouquet','分享给好友','wide mini'):flowersRow+fields)+'</div>'+
   '<div class="benchPay">'+(locked?'':'<div class="checkWork'+(bad?' adjust':!errors.length?' complete':'' )+'" role="status">'+(errors.length?message:'已按单备齐，可以包花了')+'</div>')+
   '<div class="row">'+button('backDesk',locked?'返回花店':'暂存离开')+(locked?'':button('makeBouquet','铺纸包花','main',!!errors.length))+'</div></div></section>'
  $('flowerBench').querySelector('.benchScroll').scrollTop=top
@@ -6705,6 +6822,7 @@ function closeFlowerDesk(apply){
  $('flowerBench').classList.remove('typing')
  if(flowerDesk.free)saveSketch()
  if(flowerDesk.fold?.sheet)gl.deleteBuffer(flowerDesk.fold.sheet.v)
+ if(flowerDesk.tying?.mesh)gl.deleteBuffer(flowerDesk.tying.mesh.v)
  for(const part of flowerDesk.parts||[])gl.deleteBuffer(part.v)
  if(mesh)gl.deleteBuffer(mesh.v)
  ;[cam,pitch,zoom]=angles
@@ -6723,6 +6841,7 @@ function closeFlowerDesk(apply){
 
 function deskAction(a,i){
  if(pointer?.touch)return
+ if(a==='tintouter'||a==='tintribbon')return chooseTint(flowerDesk,a.slice(4),i)
  if(flowerDesk.botany){
   if(a==='specimen'&&flowers[i])return showSpecimen(i)
   if(a==='useSample'){
@@ -6922,10 +7041,10 @@ function workInProgress(id,job,q){
  })
 }
 function paintBouquet(){
- const d=flowerDesk,k=d.free?null:JSON.stringify(d.q)
+ const d=flowerDesk,k=d.free?null:d.tying?[d.q.size,d.q.accent,d.q.paper,d.q.outer].join(','):JSON.stringify(d.q)
  if(!d.free&&d.meshKey!==k){
   if(d.mesh)gl.deleteBuffer(d.mesh.v)
-  d.meshKey=k;d.mesh=build(()=>d.botany?sampleVase(d.job.id):d.q.stems?freeBouquet(d.q):d.plain?bouquet(d.job.id):d.fold?arrangedBouquet(d.job.id,{...d.q,paper:-1,size:d.job.wish.size}):d.q.count!==undefined?workInProgress(d.job.id,d.job,d.q):arrangedBouquet(d.job.id,d.q))
+  d.meshKey=k;d.mesh=build(()=>d.botany?sampleVase(d.job.id):d.q.stems?freeBouquet(d.q):d.plain?bouquet(d.job.id):d.tying?arrangedBouquet(d.job.id,{...d.q,untied:true}):d.fold?arrangedBouquet(d.job.id,{...d.q,paper:-1,size:d.job.wish.size}):d.q.count!==undefined?workInProgress(d.job.id,d.job,d.q):arrangedBouquet(d.job.id,d.q))
  }
  const stand=model('bouquet-stand',()=>{
   material('plaster',()=>cyl(0,-.128,0,.366,.353,.184,'#b5ab95',72))
@@ -6935,6 +7054,12 @@ function paintBouquet(){
  })
  const scene=[[stand],...(d.free?artMeshes(d):[[d.mesh]])]
  if(d.fold)scene.push([paperMesh(d)])
+ if(d.tying){
+  const z=d.tying
+  if(z.mesh)gl.deleteBuffer(z.mesh.v)
+  z.mesh=build(()=>material('satin',()=>satinBow(packColors(d.q).silk,true,z.t)))
+  scene.push([z.mesh])
+ }
  if($('bundleDrop'))$('bundleDrop').hidden=true
  liftedStem(d,scene)
  paint(scene,0)
@@ -8112,7 +8237,7 @@ function showRequest(){
  popup('顾客订单　'+(shift.at+1)+' / '+s.orders.length,
   counterSteps(3)+'<div class="slip ticket6"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||visitorVoices[clientName()]?.role||'到店定制')+'</small><h3>'+(v?.title||visitorVoices[clientName()]?.title||f.gift)+'</h3></div></div>'+
   '<p>“'+customerWords('ask',clientName(),f.name)+job.brief+'”</p><ul>'+
-  line('主花',f.name+' × '+count+' 枝',f.color,'swFlower')+line('配花',w[1],flowerOptions[1].colors[job.wish.accent],'swLeaf')+line('包装纸',w[2],flowerOptions[2].colors[job.wish.paper],'swPaper')+'</ul>'+
+  line('主花',f.name+' × '+count+' 枝',f.color,'swFlower')+line('配花',w[1],flowerOptions[1].colors[job.wish.accent],'swLeaf')+line('指定衬纸',w[2],flowerOptions[2].colors[job.wish.paper],'swPaper')+'</ul><small>外层包装纸和丝带由你搭配，已含在报价里。</small>'+
   '<div class="orderPrice"><small>花材 '+yen(price)+' ＋ 手工 '+yen(fee)+'</small><b>报价 '+yen(price+fee)+'</b></div></div>'+
   '<div class="row">'+button('close','稍后接单')+button('acceptOrder:'+shift.at,'接下订单','main')+'</div>')
 }
@@ -8127,9 +8252,9 @@ function serviceHUD(s,o){
  const stepName=waiting?'待接单':step===0?'取花':step===3||step===AT_TILL?'结账':'扎花'
  const inStock=rackQty(s,o.i)
  const amount=visitorPrice(o.i,s)+studioFee(job.wish,job.tier)
- const ribbon='<div class="goal"><b>最后一道手工</b><br><small>拉动缎带，给花束系个蝴蝶结</small></div>'
+ const ribbon='<div class="goal"><b>最后一道手工</b><br><small>选纸和丝带颜色，拉紧蝴蝶结</small></div>'
  $('side').innerHTML='<section class="panel orderNote ticketBrief"><div class="badge guestBadge">'+stepName+'　'+(shift.at+1)+' / '+s.orders.length+' · '+clientName()+'</div>'+
-  '<h3>'+w[0]+'</h3><div>'+w[1]+' · '+w[2]+'</div><small>'+(step===0?'余 '+inStock+' 份 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
+  '<h3>'+w[0]+'</h3><div>'+(step===3||step===AT_TILL?finishLabel(chosenRecipe(job)):w[1]+' · '+w[2]+'内衬')+'</div><small>'+(step===0?'余 '+inStock+' 份 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
   (!waiting?(gentleDay?'':'<div class="time"><div id="patience" class="fill"></div></div>')+'':'')+
   (step===3||step===AT_TILL?button('craft','查看成品','mini wide'):'')+'</section>'
  $('bottom').innerHTML='<div class="panel workRoute">'+counterSteps(step===3||step===AT_TILL?5:waiting||step===0?3:4)+'<div class="actions">'+(step===2?ribbon:
@@ -8244,9 +8369,11 @@ function visit(i){
 }
 function tie(manual){
  if(shift.stage!==2||!readyBouquet())return
+ showTieDesk.progress=null
+ if(flowerDesk?.tying)closeFlowerDesk(false)
  shift.ribbon=manual===true
  if(shift.ribbon)shift.perfect++
- sound('ribbon');shift.stage=3;save();hud();note('花束已包好，去收银台交花')
+ sound(manual?'place':'ribbon');shift.stage=3;save();hud();note('花束已包好，去收银台交花')
 }
 function perform(i){
  if(sorting())return stockShelf(rackSlot(i))
@@ -8420,99 +8547,92 @@ function fanNotes(){
 function showTieDesk(){
  if(!order()||shift.stage!==2||!readyBouquet()||flowerDesk||$('modal').open)return
  const sale=order(),job=currentCommission(),recipe=craftResult(job).recipe
- const photo=flowerPhoto({...recipe,untied:true},job.id)
- const [silk,dark,light]=[['#285749','#133427','#91b4a5'],['#88334a','#4b1426','#e69ea8'],['#564462','#32243d','#bbaacb']][recipe.paper]
  const memo=showTieDesk.progress
- let target=memo?.sale===sale?memo.value:0,shown=target,drag=null,frameId=0,done=false,blockClick=false
- const modal=$('modal')
- popup('系上蝴蝶结',
-  '<section class="silkDesk" style="--silk:'+silk+'">'+
-  '<button type="button" class="silkPull" aria-label="横向拉动丝带，或点按系结">'+
-  '<svg aria-hidden="true" viewBox="0 0 360 360"><defs>'+
-  '<linearGradient id="satinFold" x2="10%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".16" stop-color="'+silk+'"/><stop offset=".47" stop-color="'+dark+'"/><stop offset=".76" stop-color="'+silk+'"/><stop offset=".96" stop-color="'+light+'"/><stop offset="1" stop-color="'+silk+'"/></linearGradient>'+
-  '<linearGradient id="satinShine"><stop stop-color="'+dark+'"/><stop offset=".38" stop-color="'+silk+'"/><stop offset=".66" stop-color="'+light+'"/><stop offset=".86" stop-color="'+silk+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient></defs>'+
-  '<g transform="translate(183 241) rotate(-3)">'+
-  '<path d="M-22-8 Q-4-3 19-8 L17 6 Q-1 10 -20 6Z" fill="url(#satinFold)"/>'+
-  [-1,1].map(d=>'<g transform="scale('+d+' 1) rotate('+(d>0?3:-4)+')">'+
-   '<path class="silkEnd" fill="url(#satinFold)"/><g class="silkLoop">'+
-   '<path d="M0-2 Q29-29 38-24 C48-18 41 5 34 7 Q24 10 2 3Z" fill="url(#satinShine)"/>'+
-   '<path d="M3 1 Q34-9 39-3 Q43 11 9 4Z" fill="'+dark+'"/>'+
-   '<path d="M7 3 Q42-7 39 0 Q37 9 11 4Z" fill="url(#satinFold)"/>'+
-   '<path d="M3-1 Q22-19 37-22 M3 1 Q21-9 26-8" stroke="'+light+'" opacity=".66" fill="none" stroke-width=".7"/>'+
-  '</g></g>').join('')+
-  '<path d="M-9-6 Q-5-11 8-8 Q12-3 7 7 Q0 11-7 6Z" fill="url(#satinShine)"/></g></svg></button>'+
-  '<div class="silkPanel"><b>'+esc(clientName())+' · '+flowers[job.id].name+' '+requestedCount(job)+' 枝</b>'+
-  '<button type="button" class="silkGuide"><span></span><span aria-hidden="true"></span><i aria-hidden="true">›</i></button>'+
-  '<small role="status"></small><button type="button" class="silkQuick">快速系好 · 不加手工奖</button></div></section>')
- const desk=modal.querySelector('.silkDesk'),pull=desk.querySelector('.silkPull'),guide=desk.querySelector('.silkGuide')
- const ends=desk.querySelectorAll('.silkEnd'),loops=desk.querySelectorAll('.silkLoop'),hint=desk.querySelector('small')
- pull.prepend(photo)
- const valid=()=>modal.open&&desk.isConnected&&order()===sale&&shift.stage===2
+ let target=memo?.sale===sale?memo.value:0,shown=target,frameId=0,blockClick=false
+ const {silk,paperName,silkName}=packColors(recipe)
+ const root=$('flowerBench'),z={t:target,done:false,drag:null,mesh:null}
+ keys.clear()
+ const d=flowerDesk={job,q:{...recipe},angles:[cam,pitch,zoom],locked:true,tying:z,mesh:null,meshKey:''}
+ cam=-.075;pitch=.19;zoom=1.12
+ $('overlay').hidden=true;root.hidden=false
+ root.innerHTML='<div class="benchScene tieScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+paperName+' × '+silkName+'</h2></div>'+
+  '<button type="button" class="silkPull" aria-label="在花束上向两侧拉丝带，或点按系结"></button></div>'+
+  '<section class="benchPanel silkDesk" style="--silk:'+silk+'">'+counterSteps(4)+
+  '<div class="between"><h2>选丝带</h2><small>'+esc(clientName())+' · '+flowers[job.id].name+' '+requestedCount(job)+' 枝</small></div>'+
+  wrapSamples(recipe,'ribbon')+
+  '<div class="between paperSwap"><b>包装纸</b><small>系好前还可以换色</small></div>'+wrapSamples(recipe,'outer')+
+  '<div class="silkPanel"><button type="button" class="silkGuide"><span></span><span aria-hidden="true"></span><i aria-hidden="true">›</i></button>'+
+  '<small role="status"></small><div class="between">'+button('backDesk','暂存离开','mini')+
+  '<button type="button" class="silkQuick">快速系好 · 不加手工奖</button></div></div></section>'
+ const desk=root.querySelector('.silkDesk'),pull=root.querySelector('.silkPull'),guide=desk.querySelector('.silkGuide')
+ const hint=desk.querySelector('[role=status]')
+ const valid=()=>flowerDesk===d&&order()===sale&&shift.stage===2
  function finish(manual){
-  if(!valid())return
-  showTieDesk.progress=null
-  modal.close()
-  tie(manual)
+  if(valid())tie(manual)
  }
  function draw(t){
-  // 缎带两端收短时，折叠的两耳同时向两侧展开。
-  ends.forEach((tail,i)=>{
-   const x=122-90*t,y=19+22*t+(i?0:6),dip=44-31*t
-   tail.setAttribute('d','M2 0 C25 '+dip+' '+(x-19)+' '+(y-12)+' '+x+' '+(y-6)+' l-6 6 3 7 C'+(x-26)+' '+(y+1)+' 17 '+(dip+17)+' -2 6Z')
-   loops[i].setAttribute('transform','rotate('+(32*(1-t)+(i?1:0))+') scale('+(.12+.88*t)+' '+(.18+.82*t)+')')
-  })
+  z.t=t
+  d.renderKey=null
   guide.style.setProperty('--t','calc('+t*100+'% + '+(23-46*t)+'px)')
  }
  function labels(){
   const left=3-Math.floor(target*3)
-  const msg=target===1?'✓ 蝴蝶结系好了':target?'继续拉紧，或点 '+left+' 下':'向右轻拉，或点 3 下'
+  const msg=target===1?'✓ 蝴蝶结系好了':target?'继续拉紧，或点 '+left+' 下':'向右拉紧丝带，或点 3 下'
   guide.classList.toggle('silkMoving',target>0&&target<1)
   for(const el of guide.querySelectorAll('span'))el.textContent=msg
-  hint.textContent=target===1?'花束已包好，去收银台交给客人。':target?'继续向右拉，或轻点 '+left+' 下系好蝴蝶结。':'松手也能接着系，亲手系好有额外奖励。'
+  hint.textContent=target===1?'花束包好了，可以去收银台了。':target?'松手会保留进度，再向右拉就好。':'也可以直接拉花束上的丝带，亲手系好有奖励。'
  }
  function animate(){
   frameId=0
   if(!valid())return
-  shown+=(target-shown)*(drag?.52:.26)
+  shown=lessMotion.matches?target:shown+(target-shown)*(z.drag?.52:.26)
   if(Math.abs(shown-target)<.006)shown=target
   draw(shown)
   if(shown!==target)frameId=requestAnimationFrame(animate)
   else if(shown===1){
    desk.classList.add('silkDone')
-   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)pull.querySelector('svg').animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:330})
-   setTimeout(()=>finish(true),420)
+   setTimeout(()=>finish(true),660)
   }
  }
  function advance(value){
-  if(done||!valid()||value<=target)return
+  if(z.done||!valid()||value<=target)return
   const prev=target
   target=value>.995?1:value
   showTieDesk.progress={sale,value:target}
-  if(Math.floor(target*3)!==Math.floor(prev*3))sound(target===1?'place':'leaf')
+  if(Math.floor(target*3)!==Math.floor(prev*3))sound(target===1?'ribbon':'leaf')
   if(prev===0||Math.floor(target*3)!==Math.floor(prev*3))labels()
-  done=target===1
+  z.done=target===1
+  if(z.done)for(const b of desk.querySelectorAll('button:not(.silkGuide)'))b.disabled=true
   if(!frameId)frameId=requestAnimationFrame(animate)
  }
  for(const el of [pull,guide]){
   el.onpointerdown=e=>{
-   if(!e.isPrimary||e.button!==0||drag||done)return
+   if(!e.isPrimary||e.button!==0||z.drag||z.done)return
    blockClick=false
-   drag={id:e.pointerId,x:e.clientX,start:target,len:el===pull?el.clientWidth*.36:el.clientWidth-46}
+   z.drag={id:e.pointerId,x:e.clientX,start:target,len:el===pull?Math.min(195,el.clientWidth*.36):el.clientWidth-46}
    el.setPointerCapture(e.pointerId)
   }
   el.onpointermove=e=>{
-   if(drag?.id!==e.pointerId)return
-   const dx=e.clientX-drag.x
+   if(z.drag?.id!==e.pointerId)return
+   const dx=e.clientX-z.drag.x
    if(Math.abs(dx)<5&&!blockClick)return
    blockClick=true
-   advance(drag.start+(el===pull?Math.abs(dx):dx)/drag.len)
+   advance(z.drag.start+(el===pull?Math.abs(dx):dx)/z.drag.len)
   }
-  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+  el.onpointerup=e=>{
+   if(z.drag?.id!==e.pointerId)return
+   z.drag=null
+   if(e.pointerType==='touch'&&!blockClick&&el.contains(document.elementFromPoint(e.clientX,e.clientY))){
+    blockClick=true
+    advance(target+1/3)
+   }
+  }
+  el.onpointercancel=el.onlostpointercapture=e=>{if(z.drag?.id===e.pointerId)z.drag=null}
   el.onclick=e=>{if(e.detail&&blockClick)return;advance(target+1/3)}
  }
- desk.querySelector('.silkQuick').onclick=()=>{if(!done)finish(false)}
+ desk.querySelector('.silkQuick').onclick=()=>{if(!z.done)finish(false)}
  draw(target);labels()
- if(target===1){done=true;animate()}
+ if(target===1){z.done=true;animate()}
 }
 function showBill(){
  const q=cashQuote()
@@ -8523,7 +8643,7 @@ function showBill(){
  const photo=flowerPhoto(result.recipe,job.id)
  const thumb=document.createElement('canvas')
  thumb.width=thumb.height=240;thumb.getContext('2d').drawImage(photo,0,0,240,240)
- popup('收银台',counterSteps(5)+'<section class="slip till" data-sale="'+q.id+'"><div class="clientHead"><img alt="本单成品" src="'+thumb.toDataURL('image/jpeg',.9)+'"><div><small>第 '+g.day+' 天 · '+esc(q.who)+' · 第 '+q.no+' 单</small><h3>'+q.name+'</h3>'+requirement(job).slice(1).join(' · ')+'</div></div>'+
+ popup('收银台',counterSteps(5)+'<section class="slip till" data-sale="'+q.id+'"><div class="clientHead"><img alt="本单成品" src="'+thumb.toDataURL('image/jpeg',.9)+'"><div><small>第 '+g.day+' 天 · '+esc(q.who)+' · 第 '+q.no+' 单</small><h3>'+q.name+'</h3>'+requirement(job)[1]+'<br><small>'+finishLabel(result.recipe)+'</small>'+'</div></div>'+
   '<div class="billLines">'+pair(q.name,yen(price))+pair('扎花与包装',yen(result.fee))+
   (thanks?pair(guest.choice==='card'?'花卡酬谢':'专属手作酬谢',yen(thanks)):'')+'</div>'+
   pair('顾客应付','<strong class="billAmount">'+yen(q.due)+'</strong>')+
@@ -9067,7 +9187,7 @@ function render3d(){
  function person(style,x,z,rot,walk,id=-1,working=0,height=0,recipe=null,sample=false){
   const r=Math.round(rot*10)/10,w=Math.round(walk*3)/3,k=Math.round(working*4)/4
   const bare=sample||style===0&&shift&&![3,AT_TILL].includes(shift.stage)
-  const m=model([style,r,w,id,k,bare,recipe?.size,recipe?.accent,recipe?.paper].join(','),()=>group(0,0,0,r,1,()=>{
+  const m=model([style,r,w,id,k,bare,recipe?.size,recipe?.accent,recipe?.paper,recipe?.outer,recipe?.ribbon].join(','),()=>group(0,0,0,r,1,()=>{
    shadow(0,0,.58,.43)
    actor(style,w,1,id,k,bare,recipe)
   }))
@@ -10524,7 +10644,7 @@ function chain(){
  popup('我的连锁花店','<p>在任意三个商圈开店，让所有门店在同一天盈利。'+(g.won?'已完成！':'')+'</p>'+button('network','查看连锁总览','wide')+g.shops.map((s,i)=>'<div class="card">'+pair(areas[s.area].name,tiers[s.tier].name)+pair('口碑 '+s.rep+' · 累计利润',delta(s.total))+pair('设计投入',yen(s.layout?.spent||0))+pair('本店预算 / 预估利润',yen(market(g,s).total)+' / '+delta(outlook(s).profit))+'<div class="row">'+button('visit:'+i,i===active?'当前门店':'去这家店','mini')+button('branchPlan:'+i,'经营计划','mini main')+button('transfer:'+i,'转让','mini')+'</div></div>').join('')+button('add','＋ 选址开分店','wide',!hasLot()))
 }
 function help(){
- const steps=[['进货','看花期、存货和进价，点花选主推，用 ＋ 和 − 调整份数。'],['开店','核对到货单，上滑翻开门牌。'],['整理花','捋去底叶，斜剪枝脚，补水后拖到同名花架。'],['订单','记下主花枝数、配花和包装纸。接单后到对应花架取花。'],['扎花','去包装台逐枝插好，核对要求，折好花纸，拉紧缎带。'],['结账','收现金，按面额找零，再把花交给顾客。最后一单结束后看当天对账单。']]
+ const steps=[['进货','看花期、存货和进价，点花选主推，用 ＋ 和 − 调整份数。'],['开店','核对到货单，上滑翻开门牌。'],['整理花','捋去底叶，斜剪枝脚，补水后拖到同名花架。'],['订单','记下主花枝数、配花和衬纸。接单后到对应花架取花。'],['扎花','选外层包装纸，左右收拢。挑一卷丝带，轻拉系好蝴蝶结。'],['结账','收现金，按面额找零，再把花交给顾客。最后一单结束后看当天对账单。']]
  popup('花店的一天','<div class="shiftGuide">'+steps.map(([n,t],i)=>'<div><b>0'+(i+1)+'　'+n+'</b><span>'+t+'</span></div>').join('')+'</div><small>日常零售由店员处理，亲手接的定制单逐笔收银。点右上角菜单查看店务和账本。</small><div class="row">'+button('close','回到花店','main')+'</div>')
 }
 function books(){
