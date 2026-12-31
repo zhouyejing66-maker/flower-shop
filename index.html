@@ -1073,6 +1073,88 @@ body:has(#designer:not([hidden])) #view{cursor:move}
  .workPanel .brief small{display:none}
 }
 .pailTip{font-size:13px;display:inline-block;margin-top:6px;color:#496040;background:#fffdf0a8;border-radius:12px;padding:3px 10px}#bundleDrop{position:fixed;transform:translate(-50%,-50%);padding:9px 14px;color:#375b46;background:#fef9e8e8;border:2px dashed #8a784a;border-radius:20px;pointer-events:none;font-weight:600}#bundleDrop.acceptStem{background:#285b43;color:#fff9e8;border-color:#e9dfbb}@media(max-height:520px),(max-width:700px){.pailTip{font-size:11px;margin-top:1px;padding:2px 7px}}
+
+/* 收银台和打烊小票 */
+.till,.paidSlip,.registerRows,.closeStats{font-variant-numeric:tabular-nums}
+.till small,.paidSlip small,.closeReport small,.tenderReceipt small{display:block;font-size:13px;line-height:1.6;color:#68715e}
+.till .rewardLine{margin-top:-4px}
+.cashOffer,.tillGuest,.countBox,.paidStamp,.lastPayment{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cashOffer{margin-top:13px;padding:12px 14px;background:#f2eddf;border-radius:15px}
+.cashOffer small,.paidStamp small{margin-top:4px}
+.tenderSlip{flex:none;color:#735130;white-space:nowrap;font:700 22px Georgia,serif;background:linear-gradient(115deg,#f7e7c5,#ead3a4);border:1px solid #ceb380;outline:1px solid #fff5db;outline-offset:-5px;padding:12px 14px;box-shadow:1px 4px 6px #7d522323;transform:rotate(-4deg);border-radius:5px}
+.tenderSlip i{margin-right:6px;font-style:normal;color:#ac8654}
+.tillGuest{font-size:14px;margin-bottom:12px;color:#616b54;flex-wrap:wrap}
+.tillDisplay,.storeStats,.closeStats,.closeActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.tillDisplay,.closeHead{background:linear-gradient(115deg,#214639,#315c49);border-radius:15px;color:#fffdf3;overflow-wrap:anywhere}
+.tillDisplay{padding:17px 0}
+.tillDisplay small,.closeHead small,.closeCaption{color:#deebde}
+.tillDisplay b,.closeStats strong,.storeStats strong{display:block;font:700 26px/1.3 Georgia,serif;margin-top:4px}
+.tillDisplay>div+div,.closeStats>div+div{border-left:1px solid #f5e8be42}
+.tillDisplay>div:last-child b,.closeHead .good{color:#ffdfa2}
+.closeHead .bad{color:#ffc4b5}
+.cashKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.cashKeys .noteKey{position:relative;display:grid;justify-items:center;grid-template-rows:22px 33px 21px;align-items:center;padding:8px 0;overflow:hidden;border:1px solid #0001;border-radius:10px;outline:1px solid #fffc;outline-offset:-5px;background:linear-gradient(145deg,#fff7,transparent),var(--paper);color:var(--ink);box-shadow:0 3px 4px #45361d18;touch-action:manipulation}
+.noteKey:before{content:"✿";position:absolute;right:-9px;bottom:-15px;opacity:.09;font:60px Georgia,serif;transform:rotate(17deg)}
+.noteKey small{font-size:11px;letter-spacing:2px;color:inherit;opacity:.83}
+.noteKey b{font:700 24px Georgia,serif}
+.noteKey span{font-size:13px}
+.val50{--paper:#eac4ad;--ink:#843e2e}.val20{--paper:#b8d6ce;--ink:#235541}.val10{--paper:#bdd2e0;--ink:#2d5471}.val5{--paper:#d2c5df;--ink:#5d436e}.val1{--paper:#e7d6a6;--ink:#6b5224}
+.cashKeys .noteKey.picked{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);opacity:1}
+.cashKeys .noteKey:active:not(:disabled){transform:translateY(2px)}
+.countBox{margin-bottom:8px;padding-top:10px;border-top:1px dashed #ccbea3}
+.countBox strong{font:700 26px Georgia,serif}
+.countBox button.mini{padding:8px 11px;margin-left:5px;min-height:40px}
+#amountHint,.exactNote{background:#f3eddf;padding:10px 7px;text-align:center;border-radius:10px;color:#6d522e;font-size:14px;font-weight:600}
+#amountHint.overCount{background:#f8e4da;color:#a23c28}
+#amountHint.balanced,.exactNote{background:#e3efdf;color:#25553b}
+.exactNote{margin-top:14px}
+dialog .tillActions button,.closeActions button{min-height:46px;padding:10px 4px}
+dialog .tillActions .main{flex:1.55}
+.paidStamp{justify-content:start;margin:6px 0 16px}
+.paidStamp>span{background:#2c5b44;border-radius:50%;color:#fff9e6;font-size:24px;text-align:center;line-height:48px;width:48px}
+.paidStamp b{font-size:18px}
+.tenderReceipt{border-block:1px dashed #cdbfa8;padding:12px 0;margin:10px 0;font-size:15px;line-height:1.7;font-weight:600}
+.todayStrip{background:#efeee1;padding:15px;border-radius:13px;font-size:14px}
+.todayStrip .between{margin:8px 0;flex-wrap:wrap}
+.closeHead{padding:14px 6px 11px;text-align:center}
+.closeCaption,.closeFoot{font-size:13px;line-height:1.6}
+.closeFoot{color:#fbedd0}
+.closeStats{margin:11px 0}
+.closeStats>div,.storeStats>div{padding:0 3px}
+.storeStats{padding:14px 0}
+.storeStats strong{font:600 17px/1.4 system-ui,sans-serif}
+.storeStats>div+div{border-left:1px solid #e6dfcb}
+.costRows{border-block:1px dashed #cdbfa8;padding:5px 0;margin-bottom:12px}
+.lastPayment{flex-wrap:wrap;font-size:14px;background:#e7efdf;border-radius:10px;padding:11px 13px;gap:4px}
+.registerRows{padding:11px 1px 4px}
+.registerRows summary{cursor:pointer;font-weight:600}
+.registerRows table,.registerRows small{margin-top:8px}
+.closeActions{gap:8px;margin:12px 0}
+.ledger .recapLink{margin:0 0 12px;padding:10px}
+@media(max-width:540px),(max-height:540px){
+ #modal:has(.till,.paidSlip,.closeReport){padding:15px;max-height:94dvh}
+ .tillDisplay b,.closeStats strong{font-size:clamp(17px,5.9vw,23px)}
+ .tillDisplay{padding:13px 0}
+ .cashKeys{gap:5px;margin:14px 0}
+ .noteKey b{font-size:clamp(18px,5.5vw,23px)}
+ .cashOffer{padding:11px 9px;font-size:14px}
+ .tenderSlip{padding:11px;font-size:19px}
+ .till small,.paidSlip small,.closeReport small,.closeCaption,.closeFoot,.tenderReceipt small{font-size:12px}
+ .tillGuest,.lastPayment,.tenderReceipt,.todayStrip,#amountHint{font-size:13px}
+ .todayStrip{padding:11px}
+ .storeStats strong{font-size:15px}
+ .closeActions{gap:5px;grid-template-columns:1fr 1fr 1.25fr}
+ .ledger .closeActions button{padding:8px 2px;min-height:44px;font-size:13px}
+ .registerRows td,.registerRows th{padding:7px 1px;font-size:12px}
+}
+@media(max-height:490px) and (min-width:560px){
+ #modal:has(.drawer){width:min(650px,96vw)}
+ .drawer{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 14px;align-items:center}
+ .drawer .tillGuest,.drawer .cashKeys,.drawer .countBox,.drawer .tillActions,.drawer .exactNote{margin:0}
+ .drawer .cashKeys,.drawer .exactNote{grid-column:2;grid-row:1/3}
+ .drawer .countBox{grid-row:3;grid-column:2;padding:0;border:0}
+ .drawer .tillActions{grid-column:1/-1}
+}
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -4099,7 +4181,11 @@ const floristAudio=(()=>{
   lastFx=t
   const bell=(n,lag,amp)=>key(piano,n,t+lag,amp,.86,0,channels.fx)
   const r=.92+Math.random()*.16
-  if(kind==='cash'||kind==='wish'){
+  if(kind==='takeCash'){
+   brush(t,.14,3000,930,.26);pop(t+.08,520,170,.07,.07)
+  }else if(kind==='countNote'){
+   brush(t,.07,3700,1600,.14);pop(t+.025,1290,710,.034,.025)
+  }else if(kind==='cash'||kind==='wish'){
    pop(t,1350,930,.07,.051);bell(76,.01,.22);bell(83,.117,.17)
    if(kind==='wish'){bell(86,.205,.142);bell(88,.315,.182)}
   }else if(kind==='door'){
@@ -4378,7 +4464,7 @@ function jumpWish(i){
 function artReview(sale){
  return {art:sale,stars:sale.stars,index:sale.no}
 }
-function prepareSale(){
+function prepareSale(restoring=false){
  const d=flowerDesk,q=d.q,v=artVisitor(q)
  if(!q.stems.length||outOfSeason(q)||!shift||choose||v.idx>=3||d.sold)return
  if(!Number.isInteger(d.price)||d.price<=v.cost||d.price>9999)return note('售价请填高于成本的整数，最高 9999 游戏币')
@@ -4388,22 +4474,24 @@ function prepareSale(){
  const comment=bonus?'这一束就是我想要的！'+w.name+'配上'+wrapNames[v.style]+'，尤其喜欢'+w.title+'。':(v.crowded?'有几朵花挤在一起了，错开一点会更好。':v.varied?'不同花材搭起来很有层次。':q.stems.every(o=>o.id===q.stems[0].id)?'这束'+flowers[q.stems[0].id].name+'很有自己的风格。':'花材很丰富，颜色再统一一点会更好。')+
   (v.match?'包装正合我心意！':price<v.max*.8?'价格也很实惠。':'下次还想试试'+wrapNames[v.style]+'。')
  d.offer={q:clonePlan(q),day:g.day,area:shop().area,no:v.idx+1,name:d.title.trim()||'今日花束',cost:v.cost,buyer:v.buyer,price,stars,comment}
+ if(restoring)return
  const words=!accept?'这束花超出我的预算啦，能不能换几枝平价花？':(base<d.price?'我能出 '+yen(base)+' 的花款，可以吗？':'花款就按 '+yen(base)+' 吧！')+(bonus?'三个心愿都满足了，再加 '+yen(bonus)+' 设计费。':'')
- popup('橱窗试卖','<p><b>'+v.buyer+'</b> · 店内顾客</p><div class="card">“'+words+'”</div>'+
+ popup('橱窗试卖','<section class="till" data-sale="'+(accept?cashQuote().id:'')+'"><p><b>'+v.buyer+'</b> · 店内顾客</p><div class="card">“'+words+'”</div>'+
   pair('你的标价',yen(d.price))+(accept?pair('顾客花款',yen(base)):'')+(bonus?pair('心愿设计费',delta(bonus)):'')+
   pair('材料和包装',yen(v.cost))+(accept?pair('成交毛利',delta(price-v.cost)):'')+
-  '<p class="muted">成交时才计入营业收入和材料成本，打烊统一结账。</p><div class="row">'+button('artBack','再调整')+(accept?button('artAccept','按 '+yen(price)+' 成交','main'):'')+'</div>',false)
+  (accept?pair('顾客应付','<strong class="billAmount">'+yen(price)+'</strong>')+takeNotes(cashQuote()):button('artBack','再调整','main wide'))+'</section>',false)
 }
-function acceptSale(){
+function acceptSale(q){
+ if(!sameTender(q)||countedCash()!==q.change||cashQuote()?.id!==q.id)return
  const d=flowerDesk,s=d?.offer
  if(!s||d.sold||outOfSeason(s.q)||!shift||s.area!==shop().area||s.day!==g.day||s.price<=s.cost||s.no>3||s.no!==showcase(g.day,s.area).count+1)return
  const bonus=windowWish(s.q)?.bonus||0
  if(s.price-bonus<=s.cost)return
  gallery.sales.push(s)
  if(!keepGallery()){
-  gallery.sales.pop();$('modal').close();note('未能保存成交记录，请检查浏览器存储空间');return
+  gallery.sales.pop();heldCash=null;saveTill();$('modal').close();note('存档失败，现金已退还，本单未成交');return
  }
- saveSketch();d.offer=null;d.sold=s;d.bonus=bonus
+ saveSketch();d.offer=null;d.sold=s;d.bonus=bonus;d.receipt=q;finishTender(q)
  $('modal').close();save();sound(bonus?'wish':'cash');showArt()
 }
 function saveSketch(){
@@ -4476,6 +4564,7 @@ const starsText=n=>'★'.repeat(n)+'☆'.repeat(5-n)
 function soldCard(s){
  return '<div class="brief"><div class="between"><b>已售出 · '+esc(s.name)+'</b><b>'+yen(s.price)+'</b></div><p>材料 '+yen(s.cost)+'　·　毛利 '+yen(s.price-s.cost)+'</p>'+(flowerDesk.bonus?'<b class="wishBill">♡ 心愿达成 · 已含设计费 '+yen(flowerDesk.bonus)+'</b>':'')+'</div>'+
  '<div class="between"><b>'+esc(s.buyer)+' 的评价</b><span class="stars">'+starsText(s.stars)+'</span></div><p>'+esc(s.comment)+'</p>'+
+  (flowerDesk.receipt?tenderReceipt(flowerDesk.receipt)+'<b>今日累计入账 '+yen(todayIncome())+'</b>':'')+
  responseBox(s.day,s.area,artReview(s))+'<p class="craftNote">以后可以从「顾客评价」再次分享这束花。</p>'
 }
 function artSelling(){
@@ -4983,7 +5072,6 @@ function deskAction(a,i){
   return openPostcard(q,free?title:flowers[job.id].gift,job.id,undefined,!free&&guestJob()?guestMessage(g.day,shop().area):'')
  }
  if(a==='artBack'){flowerDesk.offer=null;$('modal').close();return}
- if(a==='artAccept')return acceptSale()
  if(a==='insert')return updateBundle('count',i)
  if(a==='backDesk'||a==='makeBouquet')return closeFlowerDesk(a==='makeBouquet')
  if(a==='spinLeft'||a==='spinRight'){cam+=a==='spinLeft'?.53:-.53;return}
@@ -5509,6 +5597,45 @@ function networkPanel(rec,sales){
  return result
 }
 let ledgerTab='income',ledgerDay=0
+// 总结只读取当天的正式报表；钱箱流水用于对账，不再参与利润或余额运算。
+function registerReport(rec){
+ const sales=rec.service,art=showcase(rec.day)
+ const rows=receiptLog.filter(r=>r.day===rec.day)
+ const manual=(sales?.base||0)+(sales?.bonus||0)+art.revenue
+ const count=(sales?.paid||0)+art.count
+ if(!sales)return '<small>这天的旧存档没有收银明细。</small>'
+ if(!count)return '<small>今天没有手动收银的订单。</small>'
+ if(rows.length!==count||sumOf(rows,'total')!==manual)
+  return '<small>手动成交 '+count+' 单，合计 '+yen(manual)+'。部分订单没有保留找零明细。</small>'
+ const paid=sumOf(rows,'paid'),due=sumOf(rows,'due'),last=rows[rows.length-1]
+ const labels=(r,i)=>'<tr><td>'+(i+1)+' · '+(r.id.startsWith('art-')?'橱窗':'定制')+'</td><td>'+yen(r.paid)+'</td><td>'+yen(r.paid-r.due)+'</td><td>'+yen(r.total-r.due)+'</td><td>'+yen(r.total)+'</td></tr>'
+ return '<div class="lastPayment"><b>末单已结清</b><span>收 '+yen(last.paid)+' · 找 '+yen(last.paid-last.due)+' · 净收 '+yen(last.due)+'</span></div>'+
+  '<details class="registerRows"><summary>收银对账 · '+count+' 单　共找零 '+yen(paid-due)+'</summary>'+
+  '<table><thead><tr><th>顺序</th><th>收现</th><th>找零</th><th>奖励</th><th>入账</th></tr></thead><tbody>'+rows.map(labels).join('')+'</tbody></table>'+
+  '<small>收现 '+yen(paid)+' − 找零 '+yen(paid-due)+' ＋ 奖励 '+yen(manual-due)+' ＝ 手动入账 '+yen(manual)+'。店员和其他渠道另计 '+yen(rec.revenue-manual)+'。</small></details>'
+}
+function closingReport(day){
+ const rec=g.records.find(r=>r.day===day)
+ if(!rec||heldCash)return
+ const d=today(day),s=rec.service,art=showcase(day)
+ const reviews=(s?.reviews||[]).concat(art.sales.map(artReview))
+ const before=g.records.find(r=>r.day===day-1),deltaProfit=before?rec.profit-before.profit:0
+ const salesCost=sumOf(rec.shops,'cogs'),fees=sumOf(rec.shops,'fees'),loss=sumOf(rec.shops,'loss')
+ const canBuy=day+1===g.day&&!shift&&!choose
+ const subtitle=rec.shops.length+' 家店 · '+(d.festivalName||'周'+d.week)+' · '+d.w+(d.modern?' '+d.degrees+'℃':'')
+ const statistic=(name,value)=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>'
+ const focus='<div class="closeHead"><div class="closeCaption">'+subtitle+'</div><div class="closeStats">'+
+  statistic('营业收入',yen(rec.revenue))+statistic('经营成本',yen(salesCost+fees+loss))+statistic('经营利润',delta(rec.profit))+'</div>'+
+  '<div class="closeFoot">结余现金 '+yen(rec.cash)+'　'+(before?'利润较上日 '+delta(deltaProfit):'现金变动 '+delta(rec.net))+'</div></div>'
+ const review=(reviews.length?meanStars(reviews)+' / 5':'暂无')
+ const split='<div class="storeStats">'+statistic('售出花束',rec.sold+' 束')+statistic('定制交付',(s?.paid||0)+' 单')+statistic('顾客评分',review)+'</div>'
+ const details='<div class="costRows">'+pair('已售花材和包装',yen(salesCost))+pair('报损 · '+rec.waste+' 束',yen(loss))+pair('租金、人工及服务费',yen(fees))+'</div>'
+ const news=(rec.win?'<p>连锁目标达成，至少三家店同时盈利！</p>':'')+unlockNews(day+1)+guestPostscript(day,s)
+ popup('第 '+day+' 天 · 营业总结','<section class="ledger closeReport">'+focus+split+details+registerReport(rec)+
+  (s?.unfilled?'<p>本日未交付定制单 '+s.unfilled+' 笔。</p>':'')+
+  '<div class="closeActions">'+button('reportIncome:'+day,'营业明细')+button('visitLog:'+day,'顾客评价')+(canBuy?button('start','第 '+g.day+' 天进货','main'):button('close','返回花店','main'))+'</div>'+
+  recap(rec)+news+'</section>')
+}
 function dashboard(tab='income',day=g.day){
  const rec=g.records.find(r=>r.day===day),sales=rec?rec.service:customSales(shop()||{})
  ledgerDay=rec?.day||g.day;ledgerTab=tab
@@ -5521,7 +5648,7 @@ function dashboard(tab='income',day=g.day){
  foot+=button('close',shift?'继续营业':'返回花店',shift||choose?'main':'')
  if(!shift&&!choose)foot+=button('market','第 '+g.day+' 天经营计划','main')
  const notice=rec?.win?'<p class="tag">已达成连锁目标，至少三家门店同时盈利！</p>':''
- popup(rec?'第 '+day+' 天打烊':'经营看板 · 第 '+g.day+' 天','<div class="ledger">'+tabs+notice+content+'<div class="actions">'+foot+'</div></div>')
+ popup(rec?'第 '+day+' 天打烊':'经营看板 · 第 '+g.day+' 天','<div class="ledger">'+tabs+(rec?button('dayReport:'+day,'查看当天营业总结','wide recapLink'):'')+notice+content+'<div class="actions">'+foot+'</div></div>')
 }
 
 // 0–3 沿用已接单的取花、去工作台、系结、交付。
@@ -5726,6 +5853,7 @@ function start(){
  resetHero();revealStock();save();hud()
 }
 function settleDay(){
+ if(heldCash)return
  $('modal').close()
  const service=customSales(shop(),true)
  const rec=run(g)
@@ -5733,7 +5861,7 @@ function settleDay(){
  rec.service=service
  shift=null;resetHero();if(today(g.day).date===0||g.day===climateStart)furnishRoom();else revealStock();hud();save()
  rememberRecaps()
- dashboard('income',rec.day)
+ closingReport(rec.day)
 }
 let needle=0,workStart=0
 function visit(i){
@@ -5780,41 +5908,174 @@ function currentBill(){
  const tip=extra+result.fee+prize+thanks
  return {job,result,price,guest,thanks,prize,extra,tip,total:price+tip}
 }
+// 现金只在找零核对完后入账。找零盘单独保存，原营业存档仍只记录成交额。
+const tenderValues=[50,20,10,5,1]
+const tillKey=storageKey+'.cashier'
+let heldCash=null,receiptLog=[]
+function saveTill(){
+ receiptLog=receiptLog.filter(r=>r.day>=g.day-30)
+ try{localStorage.setItem(tillKey,JSON.stringify({seed:g.seed,heldCash,receiptLog}))}
+ catch{saved=false}
+}
+function tendered(due,no,art){
+ // 首单练习找零。之后有时会付整款，其余顾客用常见面额凑整。
+ const roll=Game.roll(g.seed,g.day,shop().area,no,art?807:806)
+ if(no>1&&roll<.17)return due
+ const unit=due<20?20:due<50&&roll<.64?50:due<100?100:roll<.6?50:100
+ return due%100===0?due:Math.ceil((due+1)/unit)*unit
+}
+function cashQuote(){
+ if(!shift||choose)return null
+ const art=!!flowerDesk?.free
+ const s=shop(),offer=art&&flowerDesk.offer,bill=art?null:currentBill()
+ if(art){
+  if(!offer||flowerDesk.sold||outOfSeason(offer.q)||offer.area!==s.area||offer.day!==g.day||
+     offer.no!==showcase(g.day,s.area).count+1||offer.no>3||offer.price<=offer.cost)return null
+ }else if(!bill||flowerDesk)return null
+ const no=art?offer.no:shift.at+1
+ const id=art?'art-'+g.day+'-'+s.area+'-'+no:bill.job.key
+ const total=art?offer.price:bill.total
+ const reward=art?0:bill.extra+bill.prize
+ const due=total-reward,paid=tendered(due,no,art)
+ if(!Number.isSafeInteger(due)||due<=0)return null
+ return {id,day:g.day,no,art,bill,offer,due,paid,total,reward,change:paid-due,
+  who:art?offer.buyer:clientName(),name:art?offer.name:requirement(bill.job)[0]}
+}
+function sameTender(q){
+ return !!q&&heldCash?.id===q.id&&heldCash.due===q.due&&heldCash.paid===q.paid&&heldCash.total===q.total
+}
+function restoreTill(){
+ let store
+ try{store=JSON.parse(localStorage.getItem(tillKey))}catch{return}
+ if(store?.seed!==g.seed)return
+ if(Array.isArray(store.receiptLog))receiptLog=store.receiptLog.filter(r=>r&&typeof r.id==='string'&&
+  [r.day,r.total,r.due,r.paid].every(Number.isSafeInteger)&&r.total>=r.due&&r.due>0&&r.paid>=r.due&&r.day<=g.day)
+ const p=store.heldCash
+ if(!p||!shift||p.day!==g.day||!Array.isArray(p.notes)||p.notes.length>100||!p.notes.every(v=>tenderValues.includes(v)))return
+ if(p.art){
+  if(preparing()||p.no!==showcase(g.day,shop().area).count+1)return
+  openArt()
+  if(!flowerDesk?.free)return
+  flowerDesk.step=2;showArt();prepareSale(true)
+ }
+ heldCash=p
+ const q=cashQuote()
+ if(sameTender(q)){showDrawer(q);return}
+ heldCash=null;saveTill()
+ if(p.art&&flowerDesk?.free){flowerDesk.offer=null;note('作品或价格有变，请重新试卖。本次未入账。')}
+}
+function takeNotes(q){
+ return '<div class="cashOffer"><div><b>'+esc(q.who)+' 递来 '+yen(q.paid)+'</b><small>'+(q.change?'收下后，从钱箱里点选零钱':'刚好付清，无需找零')+'</small></div><span class="tenderSlip"><i>✿</i>'+yen(q.paid)+'</span></div>'+
+  '<div class="row tillActions">'+button(q.art?'artBack':'close',q.art?'再调整':'返回')+button('money:take','收下 '+yen(q.paid),'main')+'</div>'
+}
 function showBill(){
- const bill=currentBill()
- if(!bill)return
- const {job,result,price,guest,thanks,prize,extra,total}=bill
+ const q=cashQuote()
+ if(!q)return
+ if(sameTender(q))return showDrawer(q)
+ const {job,result,price,guest,thanks,prize,extra}=q.bill
+ const awards=[extra?(shift.ribbon?'花结与速度奖 ':'速度奖 ')+yen(extra):'',prize?'商圈奖 '+yen(prize):''].filter(Boolean)
  const photo=flowerPhoto(result.recipe,job.id)
  const thumb=document.createElement('canvas')
  thumb.width=thumb.height=240;thumb.getContext('2d').drawImage(photo,0,0,240,240)
- popup('收银台',counterSteps(5)+'<div class="slip"><div class="clientHead"><img alt="本单成品" src="'+thumb.toDataURL('image/jpeg',.9)+'"><div><small>第 '+g.day+' 天 · '+clientName()+' · 第 '+(shift.at+1)+' 单</small><h3>'+requirement(job)[0]+'</h3>'+requirement(job).slice(1).join(' · ')+'</div></div>'+
+ popup('收银台',counterSteps(5)+'<section class="slip till" data-sale="'+q.id+'"><div class="clientHead"><img alt="本单成品" src="'+thumb.toDataURL('image/jpeg',.9)+'"><div><small>第 '+g.day+' 天 · '+esc(q.who)+' · 第 '+q.no+' 单</small><h3>'+q.name+'</h3>'+requirement(job).slice(1).join(' · ')+'</div></div>'+
   '<div class="billLines">'+pair('主花包 × 1',yen(price))+pair('按单扎花 · 设计费',yen(result.fee))+
-  pair(shift.ribbon?'精准花结与速度奖励':'速度奖励',yen(extra))+(thanks?pair(guest.choice==='card'?'手写花卡酬谢':'专属手作酬谢',yen(thanks)):'')+
-  (prize?pair('三单全中 · 商圈奖励',yen(prize)):'')+'</div>'+
-  pair('本单合计入账','<strong class="billAmount">'+yen(total)+'</strong>')+'<small>确认收款后交花并计入今日营业收入。</small></div>'+
-  '<div class="row">'+button('close','再核对')+button('collect:'+job.key,'确认收款 '+yen(total),'main')+'</div>')
+  (thanks?pair(guest.choice==='card'?'花卡酬谢':'专属手作酬谢',yen(thanks)):'')+'</div>'+
+  pair('顾客应付','<strong class="billAmount">'+yen(q.due)+'</strong>')+
+  (q.reward?'<small class="rewardLine">'+awards.join(' · ')+'，另计入账</small>':'')+
+  takeNotes(q)+'</section>')
 }
-function collectBill(key){
- const bill=currentBill()
- if(!bill||key!==bill.job.key||!$('modal').open||!$('modal').querySelector('[data-act^="collect:"]'))return
- const {result,price,tip,guest,thanks,prize,total}=bill
+function showDrawer(q){
+ const cards=tenderValues.map(v=>'<button class="noteKey val'+v+'" data-act="money:n'+v+'" aria-label="找 '+v+' 元"><small>花间</small><b>¥'+v+'</b><span id="notes'+v+'"></span></button>').join('')
+ popup('收银台 · 找零','<section class="till drawer" data-sale="'+q.id+'">'+
+  '<div class="tillGuest"><span>'+esc(q.who)+' · '+esc(q.name)+'</span><b>第 '+q.no+' 单</b></div>'+
+  '<div class="tillDisplay"><div><small>顾客应付</small><b>'+yen(q.due)+'</b></div><div><small>已收现金</small><b>'+yen(q.paid)+'</b></div><div><small>应找零钱</small><b>'+yen(q.change)+'</b></div></div>'+
+  (q.change?'<div class="cashKeys">'+cards+'</div><div class="countBox"><div><small>已选零钱</small><strong id="cashCount"></strong></div><div>'+button('money:undo','撤回一张','mini')+button('money:clear','清空','mini')+'</div></div>'+
+  '<div id="amountHint" aria-live="polite"></div>':'<div class="exactNote">客人刚好付了 '+yen(q.due)+'，可以直接交花。</div>')+
+  '<div class="row tillActions">'+button('money:return','退回现金')+button('money:finish',q.change?'找零 '+yen(q.change)+' 并交花':'确认交花','main')+'</div></section>',false)
+ updateDrawer(q)
+}
+const countedCash=()=>heldCash.notes.reduce((n,v)=>n+v,0)
+function updateDrawer(q){
+ const n=countedCash(),gap=q.change-n
+ const key=act=>$('modal').querySelector('[data-act="money:'+act+'"]')
+ key('finish').disabled=gap!==0
+ if(!q.change)return
+ for(const v of tenderValues){
+  const count=heldCash.notes.filter(x=>x===v).length
+  $('notes'+v).textContent=count?'× '+count:''
+  key('n'+v).classList.toggle('picked',!!count)
+  key('n'+v).disabled=gap<=0
+ }
+ $('cashCount').textContent=yen(n)
+ key('undo').disabled=key('clear').disabled=!n
+ $('amountHint').className=gap<0?'overCount':gap?'':'balanced'
+ $('amountHint').textContent=gap<0?'多选了 '+yen(-gap)+'，撤回后再试':gap?'还差 '+yen(gap)+'，点面额取零钱':'✓ 找零正确，可以把花和零钱交给客人了'
+}
+function cashAction(op){
+ const q=cashQuote(),el=$('modal').querySelector('.till')
+ if(!q||!el||el.dataset.sale!==q.id||!$('modal').open)return
+ if(op==='take'&&!heldCash){
+  if(q.art)saveSketch()
+  heldCash={id:q.id,day:q.day,no:q.no,art:q.art,due:q.due,paid:q.paid,total:q.total,notes:[]}
+  saveTill();sound('takeCash');showDrawer(q);return
+ }
+ if(!sameTender(q)||!el.classList.contains('drawer'))return
+ if(op==='return'){
+  heldCash=null;saveTill();sound('leaf')
+  if(q.art)return prepareSale()
+  return showBill()
+ }
+ if(op==='finish'){
+  if(countedCash()!==q.change)return
+  if(q.art)acceptSale(q)
+  else collectBill(q)
+  return
+ }
+ if(op==='clear')heldCash.notes=[]
+ else if(op==='undo')heldCash.notes.pop()
+ else if(op[0]==='n'&&tenderValues.includes(Number(op.slice(1)))&&countedCash()<q.change)heldCash.notes.push(Number(op.slice(1)))
+ else return
+ sound('countNote');saveTill();updateDrawer(q)
+}
+$('modal').addEventListener('cancel',e=>{if(heldCash)e.preventDefault()})
+function finishTender(q){
+ heldCash=null
+ receiptLog=receiptLog.filter(r=>r.id!==q.id)
+ receiptLog.push({day:q.day,id:q.id,due:q.due,paid:q.paid,total:q.total})
+ saveTill()
+}
+function tenderReceipt(q){
+ return '<div class="tenderReceipt"><div>收现 '+yen(q.paid)+'　−　找零 '+yen(q.change)+'　＝　净收 '+yen(q.due)+'</div>'+
+  (q.reward?'<small>另计奖励 '+yen(q.reward)+'</small>':'')+'</div>'
+}
+function paidNotice(q,stars){
+ popup('结算完成','<section class="paidSlip"><div class="paidStamp"><span>✓</span><div><b>'+esc(q.who)+' 已取花</b><small>'+esc(q.name)+' · '+starsText(stars)+'</small></div></div>'+
+  tenderReceipt(q)+pair('本单入账','<strong class="billAmount">'+yen(q.total)+'</strong>')+
+  '<div class="todayStrip"><b>第 '+g.day+' 天 · 营业小结</b>'+pair('已完成定制 '+shift.at+' / '+shop().orders.length+' 单','累计入账 '+yen(todayIncome()))+
+  '<small>含橱窗成交。店员和分店的收入在打烊时结算。</small></div>'+
+  '<div class="row tillActions">'+button('close','回花店')+button('nextGuest','接待下一位','main')+'</div></section>')
+}
+
+function collectBill(q){
+ if(!sameTender(q)||countedCash()!==q.change||!order()||order().served||currentBill()?.job.key!==q.id)return
+ const {result,guest,thanks,total}=q.bill
  const o=order()
  $('modal').close();hero.goal=null
  rewardGuest(guest,result)
- o.served=true;o.tip=tip
+ o.served=true;o.tip=q.bill.tip
  o.feedback=customerFeedback(shift.age,shift.ribbon)
  o.feedback.stars=clamp(o.feedback.stars+1+(thanks?1:0),1,5)
  sound('cash')
  depart={id:o.id,style:o.style,age:0,recipe:result.recipe}
  shift.at++;shift.stage=WAITING;shift.age=0;shift.ribbon=false;shift.earned+=total
- save()
+ save();finishTender(q)
  const joy=document.createElement('div'),p=project(places[5][2],2,places[5][4])
  joy.className='joy';joy.textContent='+'+yen(total)+'  '+o.feedback.stars+'★';joy.style.left=p[0]+'px';joy.style.top=p[1]+'px';$('overlay').append(joy)
  requestAnimationFrame(()=>{joy.style.transform='translateY(-90px)';joy.style.opacity='0'});setTimeout(()=>joy.remove(),1600)
  if(!order()){
   linger=1.15;hud();$('bottom').innerHTML='';$('side').innerHTML='';$('labels').innerHTML='';return
  }
- hud();note('已收 '+yen(total)+(prize?'，含三单全中奖励 '+yen(prize):'')+' · 下一位客人到了')
+ hud();paidNotice(q,o.feedback.stars)
 }
 
 function press(){ 
@@ -7071,6 +7332,7 @@ function visitSite(id){
  $('modal').close();stageView()
 }
 function closeOptions(){
+ if(heldCash)return
  if(!shift||!order())return
  const left=shop().orders.length-shift.at
  popup('今天还剩 '+left+' 单','<p>可让店员按标价交付剩余订单，不收手作或速度奖励。已经收到的花款、设计费和评价保留。</p>'+
@@ -7078,6 +7340,7 @@ function closeOptions(){
   '<div class="bizActionRow">'+button('close','继续接待')+(shift.stage===WAITING?'':button('skip','直接打烊','red'))+button('handoff','交给店员','main')+'</div>')
 }
 function handoff(){
+ if(heldCash)return
  if(!shift||!order()||limits(g))return
  shop().orders=shop().orders.filter(o=>o.served)
  sound('cash');settleDay()
@@ -7087,7 +7350,7 @@ function chain(){
  popup('我的连锁花店','<p>在任意三个商圈开店，让所有门店在同一天盈利。'+(g.won?'已完成！':'')+'</p>'+button('network','查看连锁总览','wide')+g.shops.map((s,i)=>'<div class="card">'+pair(areas[s.area].name,tiers[s.tier].name)+pair('口碑 '+s.rep+' · 累计利润',delta(s.total))+pair('设计投入',yen(s.layout?.spent||0))+pair('本店预算 / 预估利润',yen(market(g,s).total)+' / '+delta(outlook(s).profit))+'<div class="row">'+button('visit:'+i,i===active?'当前门店':'去这家店','mini')+button('branchPlan:'+i,'经营计划','mini main')+button('transfer:'+i,'转让','mini')+'</div></div>').join('')+button('add','＋ 选址开分店','wide',!hasLot()))
 }
 function help(){
- popup('怎么玩','<p><b>亲手经营一天。</b> 签约租店后，在花市调整进货量，点「确认进货」再开门。把每批花拖到同名花架，或选中花材再点花架。摆好花才会有客人进店。</p><p><b>接单和扎花。</b> 看订单，点「接下订单」。去花架取一份主花包，再到包装台逐枝插花、选配花和包装纸。按单配齐后包好，指针进入绿色区域时系结。去收银台核对小票，点「确认收款」才交花。每单消耗一份主花包，辅材已含。三单全中另有奖励。</p><p><b>花店手记。</b>亲自营业时，首单点「聊一聊」听客人的来意。系蝴蝶结前可选花卡或专属手作。手作三项全中才有额外酬谢。节日当天酬谢三倍，店员代营不会代接约定。回「顾客评价」给熟客回信，在「花店手记」查预约、来信和最近的来访。</p><p><b>先选地段和定位。</b> 点「选址测算」比较不同商圈的成本和利润。社区和大学城适合大众花束，商街和写字楼适合精品，澜庭湾和星港广场适合高端花艺。</p><p><b>四季花历。</b> 每 7 天换季，点「四季花历」查看未来五天。雨雪影响到店客流，同城订单变多。酷暑让常规新货的花期缩短一天，最短一天。带「季」的花进价降低 11%，需求提高 13%。</p><p><b>限定花摊。</b> 春樱花枝、夏荷花、秋金桂、冬红山茶。开门前在经营计划选花摊、花车或同城预订，也可不开摊。每天单独选，卖不完按进价报损，花摊不占常规库存，也不受冷藏和推广影响。自由插花可用当季花，换季后可一键换掉草稿里的过季花。</p><p><b>定价与经营计划。</b> 按门店调整进货和售价，比较利润与现金。库存优先留给团购，推广只增加零售客流，冷藏只延长新货花期。团购有配送包装费，推广成本按店型计算。试价按钮会按新售价同步调整进货，可撤回。保存时会一起应用各店计划，并回到当前选中的店。</p><p><b>每日挑战。</b> 观察当天商圈行情和主推花。完成目标可让本店次日零售需求增加 8%，连续两天增加 12%，三天及以上增加 16%。定制、团购和店员销售都算入主推花束数。缺货、报损和评价会改变口碑，口碑影响后续客流。</p><p><b>选择经营方式。</b> 「店员代营」直接结算所有门店。选「确认进货」后开门可在当前店赚定制奖励、卖橱窗作品，其他门店照常由店员经营。中途想结束时可点「交班 / 打烊」交给店员。</p><p><b>设计花店。</b> 开店前或营业中都能设计。点「保存当前布局」给设计命名，到「方案」页随时套用或更新。方案保存在当前浏览器，分店通用，每家店按已有家具和材质单独算差价。移动家具免费，材质和摆件首次购置使用游戏币，费用从现金中扣除，不计入日常经营利润。编辑时营业暂停，点击应用才生效。平均动线按四组花架各走一次，计算收银、取花、包装、收银的平均距离。</p><p>点花架、包装台或收银台可自动走过去。也可用 WASD 或方向键移动，按 E 互动、空格系结。看订单和扎花时暂停计时，手作速度和花结会影响奖励。店员会处理其余散客。</p><p><b>自由插花。</b> 拖花头换位置，搭配花纸、缎带或花盒。营业时每天最多试卖 3 束，谈妥后计入花款与材料成本。点顾客心愿查看主花、花型和包装，三项全部满足后成交会多收设计费。可在顾客评价里回复游戏顾客，或制作花束卡分享给好友。</p><p><b>次日营业前</b>可以改售价、进货量，选择亲自经营哪一家，或开新店。其他门店同步营业。周末、雨天、节日、口碑都会改变需求。</p><p>拖动旋转视角，滚轮缩放。点菜单「音乐与音效」或花艺台的 ♫ 可分别调音量。点顶部收入、评价或连锁总览可暂停查看经营看板，最近 30 天的报表自动保存在当前浏览器。</p>'+button('close','继续游戏','main wide'))
+ popup('怎么玩','<p><b>亲手经营一天。</b> 签约租店后，在花市调整进货量，点「确认进货」再开门。把每批花拖到同名花架，或选中花材再点花架。摆好花才会有客人进店。</p><p><b>接单和扎花。</b> 看订单，点「接下订单」。去花架取一份主花包，再到包装台逐枝插花、选配花和包装纸。按单配齐后包好，指针进入绿色区域时系结。去收银台核对小票，收下现金后点钱箱里的面额找零。可撤回、清空，也可退回现金重新收。找对后交花，才计入收入。客人付整款时直接交花。最后一单完成后自动显示当天营业总结。每单消耗一份主花包，辅材已含。三单全中另有奖励。</p><p><b>花店手记。</b>亲自营业时，首单点「聊一聊」听客人的来意。系蝴蝶结前可选花卡或专属手作。手作三项全中才有额外酬谢。节日当天酬谢三倍，店员代营不会代接约定。回「顾客评价」给熟客回信，在「花店手记」查预约、来信和最近的来访。</p><p><b>先选地段和定位。</b> 点「选址测算」比较不同商圈的成本和利润。社区和大学城适合大众花束，商街和写字楼适合精品，澜庭湾和星港广场适合高端花艺。</p><p><b>四季花历。</b> 每 7 天换季，点「四季花历」查看未来五天。雨雪影响到店客流，同城订单变多。酷暑让常规新货的花期缩短一天，最短一天。带「季」的花进价降低 11%，需求提高 13%。</p><p><b>限定花摊。</b> 春樱花枝、夏荷花、秋金桂、冬红山茶。开门前在经营计划选花摊、花车或同城预订，也可不开摊。每天单独选，卖不完按进价报损，花摊不占常规库存，也不受冷藏和推广影响。自由插花可用当季花，换季后可一键换掉草稿里的过季花。</p><p><b>定价与经营计划。</b> 按门店调整进货和售价，比较利润与现金。库存优先留给团购，推广只增加零售客流，冷藏只延长新货花期。团购有配送包装费，推广成本按店型计算。试价按钮会按新售价同步调整进货，可撤回。保存时会一起应用各店计划，并回到当前选中的店。</p><p><b>每日挑战。</b> 观察当天商圈行情和主推花。完成目标可让本店次日零售需求增加 8%，连续两天增加 12%，三天及以上增加 16%。定制、团购和店员销售都算入主推花束数。缺货、报损和评价会改变口碑，口碑影响后续客流。</p><p><b>选择经营方式。</b> 「店员代营」直接结算所有门店。选「确认进货」后开门可在当前店赚定制奖励、卖橱窗作品，其他门店照常由店员经营。中途想结束时可点「交班 / 打烊」交给店员。</p><p><b>设计花店。</b> 开店前或营业中都能设计。点「保存当前布局」给设计命名，到「方案」页随时套用或更新。方案保存在当前浏览器，分店通用，每家店按已有家具和材质单独算差价。移动家具免费，材质和摆件首次购置使用游戏币，费用从现金中扣除，不计入日常经营利润。编辑时营业暂停，点击应用才生效。平均动线按四组花架各走一次，计算收银、取花、包装、收银的平均距离。</p><p>点花架、包装台或收银台可自动走过去。也可用 WASD 或方向键移动，按 E 互动、空格系结。看订单和扎花时暂停计时，手作速度和花结会影响奖励。店员会处理其余散客。</p><p><b>自由插花。</b> 拖花头换位置，搭配花纸、缎带或花盒。营业时每天最多试卖 3 束，谈妥后计入花款与材料成本。点顾客心愿查看主花、花型和包装，三项全部满足后成交会多收设计费。可在顾客评价里回复游戏顾客，或制作花束卡分享给好友。</p><p><b>次日营业前</b>可以改售价、进货量，选择亲自经营哪一家，或开新店。其他门店同步营业。周末、雨天、节日、口碑都会改变需求。</p><p>拖动旋转视角，滚轮缩放。点菜单「音乐与音效」或花艺台的 ♫ 可分别调音量。点顶部收入、评价或连锁总览可暂停查看经营看板，最近 30 天的报表自动保存在当前浏览器。</p>'+button('close','继续游戏','main wide'))
 }
 function books(){
  dashboard('income',shift?g.day:g.records[0]?.day||g.day)
@@ -7102,6 +7365,8 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return
  const [a,no]=b.dataset.act.split(':'),i=Number(no),s=shop(),m=$('modal')
  if(linger>0)return
+ if(a==='money')return cashAction(no)
+ if(heldCash)return
  if(a==='mixer'&&!pointer)return floristAudio.panel()
  if(a==='sound')return floristAudio.toggle()
  if(a==='listen')return sound(['place','wrap','cash'][i])
@@ -7132,7 +7397,7 @@ document.addEventListener('click',e=>{
  case 'tab':return dashboard(no,ledgerDay)
  case 'history':return dashboard(ledgerTab,i)
  case 'reset':return popup('重新开始？','只清除 3D 版的这一局进度，旧版存档保留。<div class="row">'+button('close','取消')+button('fresh','确认重开','red')+'</div>')
- case 'fresh':{const muted=g.mute;m.close();gallery={sales:[],replies:{}};craftBook={};proposal=null;closeup=-1;g=fresh();trendStart=1;climateStart=1;if(muted)g.mute=true;tier=slot=active=0;shift=null;choose=true;save();stageView();return}
+ case 'fresh':{const muted=g.mute;m.close();gallery={sales:[],replies:{}};craftBook={};proposal=null;closeup=-1;g=fresh();receiptLog=[];heldCash=null;saveTill();trendStart=1;climateStart=1;if(muted)g.mute=true;tier=slot=active=0;shift=null;choose=true;save();stageView();return}
  case 'near':return viewDetail(closeup<0?(order()?.i??0):-1)
  case 'prev':return viewDetail((closeup+3)%4)
  case 'next':return viewDetail((closeup+1)%4)
@@ -7150,7 +7415,9 @@ document.addEventListener('click',e=>{
   return
  }
  case 'back':proposal=null;choose=false;stageView();save();return
- case 'collect':return collectBill(no)
+ case 'reportIncome':return dashboard('income',i)
+ case 'dayReport':return closingReport(i)
+ case 'nextGuest':return showRequest()
  case 'acceptOrder':return takeRequest(i)
  case 'doors':return openDoors()
  case 'batch':return selectBatch(i)
@@ -7186,6 +7453,7 @@ document.addEventListener('click',e=>{
 if(order()&&[2,3,AT_TILL].includes(shift.stage)&&!readyBouquet()){
  shift.stage=1;shift.ribbon=false
 }
+stageView();restoreTill()
 if(shift&&!preparing()&&!order())settleDay()
-stageView();requestAnimationFrame(frame)
+requestAnimationFrame(frame)
 </script></body></html>
