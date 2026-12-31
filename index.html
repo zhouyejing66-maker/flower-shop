@@ -7455,5 +7455,7 @@ if(order()&&[2,3,AT_TILL].includes(shift.stage)&&!readyBouquet()){
 }
 stageView();restoreTill()
 if(shift&&!preparing()&&!order())settleDay()
+// 恢复收银或打烊弹窗时，动画是暂停的。先绘制店内，交花时才能定位入账提示。
+if($('modal').open)render3d()
 requestAnimationFrame(frame)
 </script></body></html>
