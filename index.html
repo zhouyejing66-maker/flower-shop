@@ -1551,6 +1551,302 @@ button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-se
 }
 .tillSky{display:flex;align-items:center;gap:6px;font-size:12px;color:#365548;margin-top:6px;line-height:1.45;flex-wrap:wrap}
 .tillSky svg{width:18px;height:18px}
+
+#overlay #heads{align-items:flex-start;flex-wrap:nowrap;gap:6px;pointer-events:none}
+#heads .shopWallet,#heads .shopTime{border-radius:14px;padding:9px 14px}
+#heads .shopTime h1{font:600 19px/1.34 "Songti SC","SimSun",serif;letter-spacing:.04em}
+#heads .shopWallet{display:flex;gap:14px;align-items:center;white-space:nowrap}
+#heads .shopWallet b{display:block;font-size:18px;line-height:1.28;font-family:Georgia,"Songti SC",serif;font-variant-numeric:tabular-nums}
+#heads .shopWallet small{color:#766e58;display:block;font-size:12px}
+#heads .shopWallet .liveRegister{padding:0 14px 0 0;background:none;border:none;border-right:1px solid #dbd6c7;border-radius:0;text-align:left;color:#27513f;box-shadow:none}
+#heads .shopWallet [data-act=menu]{padding:6px 10px;min-width:39px;min-height:39px}
+.shopMenu #ledgerBar{display:flex;margin:14px auto;gap:5px;width:100%;justify-content:space-between}
+.shopMenu #ledgerBar button{flex:1;font-size:13px;white-space:normal;padding:8px 4px}
+.shopMenu #ledgerBar b{display:block}
+.shopMenu .pauseGrid{margin:12px 0}
+.shopMenu details,.dayExtra{border-top:1px solid #dfd9c9;margin-top:12px;padding-top:10px}
+.shopMenu summary,.dayExtra summary,.extraStock summary{cursor:pointer;color:#68624f;font-size:13px;padding:7px 0}
+.shiftGuide>div{display:grid;grid-template-columns:85px 1fr;align-items:start;gap:8px;padding:9px 0;line-height:1.65;border-top:1px solid #ded7c9}
+#hint:empty{display:none}
+#overlay #side,#overlay #tools{top:max(94px,calc(env(safe-area-inset-top) + 82px))}
+#overlay .ticketBrief h3,#overlay .receivingTag h3{font-size:17px}
+#overlay #tools:not(:has(button)){display:none}
+#overlay #tools:has([data-act=greet]){width:auto;display:block}
+#overlay #tools [data-act=greet]{width:auto;padding:7px 13px}
+#bottom .workRoute.dawnWork{min-width:min(94vw,420px)}
+#modal:has(#morning.wholesale){width:min(536px,96vw);padding:17px 20px;background:#fffdf7}
+#morning.wholesale .crateHead{margin:9px 0 8px}
+#morning.wholesale .crateHead b{font-size:14px}
+#morning.wholesale .tradeCaption{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2dac8;border-bottom:1px solid #e2dac8;background:#f3efe3;color:#746140;padding:6px 8px;font-size:13px}
+#morning.wholesale #leadOrder{font:inherit;background:none;padding:0;text-align:right;color:#2b5843;font-weight:600}
+#morning.wholesale .morningLots{max-height:clamp(170px,100dvh - 406px,460px);padding:0;position:relative;scrollbar-width:thin}
+#morning.wholesale .crateLine{padding:9px 1px;gap:6px;grid-template-columns:51px minmax(0,1fr) 136px 58px;border-bottom:1px solid #eae4d8}
+#morning.wholesale .crateQty{font-variant-numeric:tabular-nums}
+#morning.wholesale .crateQty small{font-size:11px}
+#morning.wholesale .crateDesc small{font-size:12px}
+#morning.wholesale .shortLife{color:#a04d37}
+#morning.wholesale .extraStock{margin-top:5px}
+#morning.wholesale .extraStock summary{font-size:13px;padding:7px 0}
+#morning.wholesale .tradeFoot{border-top:1px dashed #ccc5ad;padding-top:6px;background:#fffdf7}
+#morning.wholesale .marketMoney{margin:2px 0;line-height:1.45}
+#morning.wholesale .marketMoney,#morning.wholesale #cartMargin{font-size:15px;color:#304b3b}
+#morning.wholesale .overhead,#morning.wholesale .overhead b{font-size:13px;font-weight:400;color:#716650}
+#morning.wholesale .marketActions{margin-top:8px}
+#morning.wholesale .marketActions button{min-height:45px}
+#morning.wholesale #crateHint{font-size:12px}
+#side:has(.consignment){width:230px}
+#side .consignment{font-family:ui-monospace,"PingFang SC",monospace;padding:14px 16px 19px;border-radius:7px;background:#fffcf0f5;transform:rotate(-1deg);clip-path:polygon(0 0,100% 0,100% 100%,97% 98%,93% 100%,89% 98%,85% 100%,81% 98%,77% 100%,73% 98%,69% 100%,65% 98%,61% 100%,57% 98%,53% 100%,49% 98%,45% 100%,41% 98%,37% 100%,33% 98%,29% 100%,25% 98%,21% 100%,17% 98%,13% 100%,9% 98%,5% 100%,0 98%)}
+.consignment .invoiceId{font-size:12px;color:#896444}
+.consignment h3{font:600 18px/1.45 "Songti SC",serif;margin:4px 0 7px}
+.consignment ol{margin:5px 0;padding:6px 0;border-block:1px dashed #cfc6ac;list-style:none}
+.consignment li{display:grid;grid-template-columns:1fr auto 48px;font-size:12px;line-height:1.9;gap:6px}
+.consignment li b{font-weight:400}
+.consignment li span:last-child{text-align:right}
+.consignment small{font-size:11px}
+.invoiceSum{font-weight:600;margin:6px 0;color:#264735}
+#bottom .unbolt .actions{gap:12px}
+#bottom .unbolt .signButton{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;height:62px;padding:6px 10px;touch-action:none;perspective:360px;border-radius:10px;background:#f0e1c7;box-shadow:none}
+.signButton span{display:grid;position:relative;width:85px;height:44px;transform-style:preserve-3d;transform:rotateX(var(--turn,0deg));transition:transform .11s}
+.signButton.turning span{transition:transform .24s}
+.signButton span b{display:grid;position:absolute;inset:0;place-items:center;font-size:15px;font-weight:600;letter-spacing:.14em;color:#fff4d7;background:#845743;border:1px solid #f9dcab;outline:2px solid #744e34;border-radius:4px;backface-visibility:hidden}
+.signButton span b+ b{background:#254938;transform:rotateX(180deg)}
+.signButton em{font-size:13px;font-weight:600;font-style:normal}
+.sortingPad .stemActions{gap:9px}
+.sortingPad #how{margin-right:auto;font-size:12px}
+.sortingPad .stemActions button{min-height:43px}
+#bottom .sortingPad .stemActions .main{flex:0 0 auto;min-width:108px}
+#bottom .sortingPad .batchRow{margin:6px 0 8px}
+#bottom .sortingPad .batchRow button{display:flex;align-items:center;justify-content:center}
+.ticket6 ul{padding:12px 2px;margin:8px 0 12px;border-block:1px dashed #c5bfae}
+.ticket6 li,.orderPrice{display:flex;justify-content:space-between;align-items:center;gap:5px;line-height:2}
+.ticket6 li span{color:#736751;font-size:13px}
+.ticket6 li strong{display:flex;align-items:center;gap:9px}
+.ticket6 i{width:17px;height:17px;display:inline-block;background:var(--sample);border:1px solid #80543238;box-shadow:inset -3px -2px 4px #70381b1f}
+.ticket6 i.swLeaf{border-radius:100% 20%;transform:rotate(-17deg)}
+.ticket6 i.swFlower{border-radius:50%}
+.ticket6 i.swPaper{border-radius:2px;transform:rotate(-8deg);box-shadow:-2px 2px #cdb89e}
+.ticket6 p{font-size:15px;line-height:1.7;margin:12px 0}
+.orderPrice b{color:#2c533d;font-size:18px}
+.daySales{padding:7px 12px;background:#e7ede1;border-radius:10px;font-size:13px;margin:10px 0;line-height:1.8}
+@media(max-width:700px){
+ #heads .shopWallet,#heads .shopTime{padding:7px 9px}
+ #heads .shopTime h1{font-size:15px;letter-spacing:0}
+ #heads .shopTime small{font-size:11px}
+ #heads .shopWallet{gap:9px}
+ #heads .shopWallet .liveRegister{padding-right:8px;min-width:0}
+ #heads .shopWallet b{font-size:16px}
+ #heads .shopWallet small{font-size:11px}
+ #overlay #side,#overlay #tools{top:calc(env(safe-area-inset-top) + 72px)}
+ #overlay #side:has(.consignment){max-width:54vw;width:198px}
+ #side .consignment{padding:10px 10px 15px}
+ .consignment li{grid-template-columns:1fr auto 42px;line-height:1.7;font-size:11px}
+ .consignment h3{font-size:15px;margin:2px 0}
+ #modal:has(#morning.wholesale){padding:12px 13px}
+ #morning.wholesale .crateLine{grid-template-columns:40px minmax(0,1fr) 111px 47px;gap:4px;padding:9px 0}
+ #morning.wholesale .crateDesc small,#morning.wholesale .crateDesc span{font-size:11px;line-height:1.5}
+ #morning.wholesale .crateHead button{font-size:12px;min-height:34px}
+ #morning.wholesale .tradeCaption{font-size:12px}
+ #morning.wholesale .tradeFoot{position:sticky;bottom:-1px;z-index:1}
+ #morning.wholesale .marketActions{position:static;padding:0}
+ #morning.wholesale .marketMoney,#morning.wholesale #cartMargin{font-size:14px}
+ #morning.wholesale .morningLots{max-height:clamp(156px,100dvh - 375px,410px)}
+ .sortingPad .stemActions{gap:6px}
+ #bottom .sortingPad .stemActions button{padding:7px 10px;font-size:13px}
+ .sortingPad #how{font-size:11px}
+ #bottom .unbolt .signButton{gap:6px;height:56px;padding:6px 8px}
+ .signButton span{width:70px;height:38px}
+ .signButton span b{font-size:14px}
+ #bottom .unbolt .goal{flex:1}
+ #bottom .unbolt .goal small{display:block}
+}
+@media(max-width:365px){
+ #heads .shopWallet b{font-size:14px}
+ #heads .shopWallet{gap:6px}
+ #heads .shopTime small{font-size:10px}
+ #heads .shopWallet [data-act=menu]{min-width:33px;padding-inline:4px}
+ #heads .shopWallet small{font-size:10px}
+ #morning.wholesale .crateLine{grid-template-columns:35px minmax(0,1fr) 104px}
+ #morning.wholesale .crateLine>b{display:none}
+ #morning.wholesale .crateDesc small,#morning.wholesale .crateDesc span{font-size:10px}
+ .sortingPad #how{max-width:86px}
+ #bottom .unbolt .signButton{padding:4px 6px;min-width:70px}
+ .signButton em{font-size:11px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #overlay #side,#overlay #tools{top:64px}
+ #heads .shopWallet,#heads .shopTime{padding:4px 8px}
+ #overlay #side:has(.consignment){max-height:calc(100dvh - 147px);overflow:auto}
+ #bottom .unbolt .signButton{height:47px}
+ .signButton span{height:31px}
+ #modal:has(#morning.wholesale){max-height:96dvh}
+ #morning.wholesale .tradeFoot{position:static}
+ #morning.wholesale .morningLots{max-height:none}
+}
+
+#overlay .consignment{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#overlay .consignment .invoiceId{font-weight:600}
+#overlay .consignment .invoiceSum{font-size:15px}
+#overlay .consignment li{font-size:13px}
+@media(max-width:700px){
+ #overlay .consignment li{font-size:12px}
+ #overlay #side:has(.consignment){width:min(210px,57vw)}
+ #overlay .invoiceSum{font-size:14px}
+ #overlay .ticketBrief{max-width:196px}
+ #overlay #side:has(.ticketBrief){width:min(52vw,200px)}
+ #overlay #side:has(.ticketBrief) small{font-size:11px}
+ #morning.wholesale .crateQty input{font-size:16px}
+}
+@media(max-height:570px) and (orientation:portrait){
+ #overlay .consignment li{font-size:11px;line-height:1.5}
+ #overlay .consignment h3{margin:0}
+ #overlay #side .consignment{padding:7px 10px}
+}
+@media(max-width:365px){
+ #morning.wholesale .crateQty small{font-size:10px}
+ #morning.wholesale .crateDesc small{white-space:normal}
+ #overlay .ticketBrief h3,#overlay .receivingTag h3{font-size:14px}
+ #bottom .sortingPad .stemActions button{padding:6px 7px;font-size:12px}
+}
+
+.orderChit{display:grid;grid-template-columns:1.38fr 1fr 1fr;align-items:stretch;gap:4px;margin:10px 0 7px;font-size:13px;font-weight:600;flex-shrink:0}
+.orderChit span{background:#f3ead6;border-block:1px dashed #d8c5a3;color:#735633;display:flex;justify-content:center;align-items:center;padding:9px 2px;text-align:center;line-height:1.35}
+.orderChit .verified{background:#e4eddf;color:#255b40;border-color:#afc9a7}
+.orderChit .mismatch,.checkWork.adjust{background:#fce9dd;color:#913f28;border-color:#db9a7e}
+.benchPanel.workPanel .wrongPick[aria-pressed=true]{border-color:#b77a58;color:#904326;background:#fbefe5;box-shadow:none}
+.benchPanel.workPanel .swatch{background:var(--material);width:16px;height:16px;vertical-align:middle}
+.benchPanel.workPanel .swatch[class*=paper]{width:18px;height:19px;border-radius:2px;transform:rotate(-8deg);background:linear-gradient(130deg,#fff5 52%,#87533230 53%,transparent 60%),var(--material);box-shadow:2px 1px 0 #9f795656}
+.benchPanel.workPanel .accent0{border-radius:14px 1px;box-shadow:inset -3px -1px 3px #305f4677}
+.benchPanel.workPanel .accent1,.benchPanel.workPanel .accent2{width:9px;height:9px;margin-inline:4px 9px;box-shadow:4px 3px 0 var(--material),-3px 3px 0 var(--material),3px -4px 0 var(--material),0 0 0 4px #d8d8c6}
+.benchPanel.workPanel .checkWork{border-radius:7px;padding:5px 7px;line-height:1.35}
+.benchPanel.workPanel .checkWork.complete{color:#286043}
+.foldScene{touch-action:none;cursor:grab;pointer-events:auto;user-select:none}
+.foldScene:active{cursor:grabbing}
+.paperCue{pointer-events:none;position:absolute;left:7%;top:56%;width:43px;height:43px;line-height:39px;font-size:26px;font-weight:600;border-radius:50%;box-shadow:0 3px 18px #38240f2c;text-align:center;background:#fcfbf3eb;color:#385a46}
+.paperCue.right{left:auto;right:7%}
+.paperPanel .row{margin:5px 0 0;display:flex;gap:8px}
+.paperPanel .row button{min-height:44px;flex:1}
+.paperPanel .row .main{flex:1.4}
+.paperPanel .foldTip{font-size:14px;line-height:1.5;color:#495f4b;text-align:center}
+.foldRail{display:flex;gap:5px;margin:14px 0}
+.foldRail i{background:#eae0d1;height:6px;border-radius:4px;flex:1;overflow:hidden}
+.foldRail i:before{content:"";display:block;background:#598765;transform:scaleX(var(--amount,0));transform-origin:left;height:100%}
+.foldRail i+i:before{transform-origin:right}
+@media(max-width:700px),(max-height:620px),(pointer:coarse){
+ #flowerBench .benchPanel.workPanel{gap:5px}
+ #flowerBench .workPanel .orderChit{margin:0;gap:3px;font-size:12px}
+ #flowerBench .workPanel .orderChit span{padding:7px 1px}
+ #flowerBench .workPanel .benchPay{margin-top:0;padding-top:3px}
+ #flowerBench .workPanel .checkWork{margin:0 0 3px;padding:4px}
+ #flowerBench .workPanel fieldset{margin:7px 0 3px}
+ #flowerBench .workPanel fieldset button{height:42px;padding:5px 0}
+ #flowerBench .workPanel .counterSteps,#flowerBench .paperPanel .counterSteps{display:none}
+ #flowerBench .paperPanel .foldRail{margin:5px 0}
+ #flowerBench .paperPanel .foldTip{font-size:13px}
+ #flowerBench .paperPanel h2{font-size:17px}
+}
+@media(orientation:portrait) and (max-width:700px),(orientation:portrait) and (pointer:coarse){
+ #flowerBench .benchPanel.workPanel{height:clamp(315px,47dvh,402px);max-height:60dvh}
+ #flowerBench .benchPanel.paperPanel{height:auto;padding:13px}
+}
+@media(max-width:360px),(max-height:680px) and (orientation:portrait),(max-height:380px){
+ #flowerBench .workPanel .orderChit{font-size:11px}
+ #flowerBench .workPanel fieldset button{font-size:11px;height:37px;min-height:37px}
+ #flowerBench .workPanel .orderChit span{padding:5px 1px}
+ #flowerBench .workPanel fieldset{margin:4px 0}
+ #flowerBench .workPanel legend{font-size:11px;margin-bottom:2px}
+ #flowerBench .workPanel .swatch{margin-right:2px}
+ #flowerBench .workPanel .swatch[class*=paper]{width:14px;height:15px}
+ #flowerBench .workPanel .checkWork{font-size:11px}
+ #flowerBench .workPanel .benchPay button{min-height:39px;font-size:13px}
+ #flowerBench .workPanel .benchScroll{padding-block:0}
+ #flowerBench .benchPanel.workPanel{padding:7px;gap:3px}
+}
+
+/* 收银台只显示本次顾客递来的票面和实际找零。 */
+.till .billLines .between{margin:0}
+.till .billLines{gap:6px}
+.till .cashOffer{margin:11px 0 0;padding:11px 13px;border:1px solid #e7dbc4;gap:5px;background:linear-gradient(115deg,#f6f1e6,#eee3cd)}
+.cashOffer>div{font-size:15px;min-width:0}
+.cashOffer .issuedNotes{color:#654d2a;line-height:1.35;font-size:12px;margin-top:4px}
+.till .tenderBundle,.till .tenderBundle:hover:enabled{background:transparent;box-shadow:none;transform:none;padding:0;margin:2px 4px 8px 2px;position:relative;border:0;flex:none;cursor:grab}
+.till .tenderBundle,.till .noteKey{touch-action:none;-webkit-touch-callout:none;user-select:none}
+.val100{--paper:#e7b2b4;--ink:#7c3040}
+.moneyLeaf,.till .cashKeys .noteKey,.till button.changePiece{
+ color:var(--ink);border:1px solid #40280925;outline:1px solid #ffffffe3;outline-offset:-4px;border-radius:5px;
+ background:repeating-radial-gradient(ellipse at 13% 80%,transparent 0 2px,#fff3 2px 3px,transparent 3px 5px),linear-gradient(105deg,#fff5,transparent 65%),var(--paper)
+}
+.moneyLeaf{display:flex;position:relative;justify-content:space-between;align-items:center;gap:3px;padding:8px 9px;min-width:100px;height:54px;transform:rotate(-4deg);box-shadow:0 3px 4px #5b351323}
+.moneyLeaf i,.till .noteKey i{font-size:11px;font-weight:600;line-height:1.3;font-style:normal;letter-spacing:1px}
+.moneyLeaf b{font:bold 22px Georgia,serif}
+.moneyLeaf svg,.noteKey svg{position:absolute;right:5%;top:4%;height:92%;width:62%;opacity:.21;pointer-events:none}
+.tenderBundle.stacked:before,.tenderBundle.stacked:after{content:"";position:absolute;inset:0;transform:translate(4px,4px) rotate(5deg);background:var(--paper);outline:1px solid #fffb;outline-offset:-3px;border-radius:4px;border:1px solid #5f481826;box-shadow:1px 2px 4px #51311522}
+.tenderBundle.stacked:after{transform:translate(3px,2px) rotate(1deg)}
+.moneyLeaf{z-index:1}
+#modal .receiveSlot{display:grid;justify-items:center;grid-template-rows:8px auto;gap:4px;flex:2}
+.receiveSlot:before{content:"";width:76%;background:#132b25;box-shadow:inset 0 2px 3px #0006,0 1px #dde7c176;border-radius:10px}
+.till .cashKeys{margin:12px 0 0;padding:11px 9px 9px;gap:6px;border-radius:12px;background:linear-gradient(#43332a,#665140);box-shadow:inset 0 4px 6px #301f17a6}
+.till .cashKeys .noteKey{grid-template-rows:16px 31px 18px;padding:5px 0;cursor:grab;box-shadow:0 -1px #fff9,0 -3px var(--paper),0 3px 4px #2415068c}
+.till .cashKeys .noteKey:before{display:none}
+.till .cashKeys .noteKey b,.till .cashKeys .noteKey i,.till .cashKeys .noteKey span,.moneyLeaf b{z-index:1}
+.till .cashKeys .noteKey b{font-size:clamp(16px,5.2vw,23px);text-shadow:0 0 3px #fff7}
+.till .cashKeys .noteKey i{letter-spacing:2px}
+.till .cashKeys .noteKey:disabled{cursor:default}
+.changeTray{display:flex;align-items:center;justify-content:center;gap:4px;padding:7px;margin:10px 0;background:#e4ddcb;border-radius:12px;box-shadow:inset 0 2px 6px #4d402b40,0 1px #fff;border:1px solid #cabc9d;height:71px;position:relative;text-align:center;font-size:13px;color:#695b41}
+.till button.changePiece{font:700 clamp(13px,4.2vw,19px) Georgia,serif;flex:1;max-width:81px;min-width:0;height:48px;padding:5px 0;box-shadow:0 2px 4px #45371c33;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;transform:rotate(-2deg)}
+.till .changePiece:nth-child(even){transform:rotate(2deg)}
+.till .changePiece small{font-size:11px;color:inherit;line-height:1.1;margin-top:2px}
+.till .countBox{padding:0;border:none}
+#modal .cashCatch{outline:3px solid #cda156;outline-offset:2px;box-shadow:0 0 12px #b47b254d}
+#modal .cashLifted{opacity:.52}
+#modal .flyingNote{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-76%) rotate(-9deg);filter:drop-shadow(1px 8px 6px #492e2342)}
+#modal:has(.cashLifted) *{user-select:none;cursor:grabbing}
+.tenderReceipt small.ticketCount{font-weight:400;font-size:12px}
+@media(max-width:390px){
+ .till .cashKeys{gap:4px;padding:10px 6px 6px}
+ .cashOffer>div{font-size:13px}
+ .till .cashOffer{padding-inline:8px}
+ .cashOffer .issuedNotes{font-size:11px}
+ .till .tillGuest{font-size:12px}
+ .till .countBox button.mini{padding:7px}
+}
+@media(max-height:650px){
+ #modal:has(.till){max-height:97dvh;padding:11px 13px}
+ #modal:has(.till)>.between,.till .between{margin-bottom:6px}
+ .till .clientHead img{width:67px;height:67px}
+ .till .billLines,.till .cashOffer{margin-block:6px;padding-block:6px}
+ .till .tillActions{margin-top:7px}
+ .till .tillDisplay{padding:6px 0}
+ .till .tillGuest{margin-bottom:6px}
+ .till .changeTray{margin-block:6px;height:60px}
+ .till #amountHint{padding:5px}
+ .till .cashKeys{margin-top:7px}
+}
+@media(max-height:490px) and (min-width:560px){
+ #modal:has(.till){width:min(710px,98vw)}
+ #modal:has(.till) h2{font-size:19px}
+ #modal:has(.till) .counterSteps{display:none}
+ .till.drawer{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"who cash" "price cash" "count tray" "hint hint" "buttons buttons";gap:5px 12px}
+ .till.drawer .tillGuest{grid-area:who}
+ .till.drawer .cashKeys,.till.drawer .exactNote{grid-area:cash;margin:0}
+ .till.drawer .tillDisplay{grid-area:price}
+ .till.drawer .tillDisplay b{font-size:19px}
+ .till.drawer .countBox{grid-area:count;margin:0}
+ .till.drawer #amountHint{grid-area:hint}
+ .till.drawer .changeTray{grid-area:tray;margin:0}
+ .till.drawer .tillActions{grid-area:buttons;margin:0}
+ #modal .slip.till{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+ .slip.till .clientHead{grid-column:1;grid-row:1}
+ .slip.till .billLines{grid-column:1;grid-row:2/5;margin:0}
+ .slip.till>.between,.slip.till .cashOffer,.slip.till .tillActions,.slip.till .rewardLine{grid-column:2;margin:0}
+ .slip.till>.between{grid-row:1;align-self:center}
+ .slip.till .rewardLine{grid-row:2}
+ .slip.till .cashOffer{grid-row:3}
+ .slip.till .tillActions{grid-row:4}
+}
+@media(prefers-reduced-motion:no-preference){
+ .till .changePiece.dropCash{animation:dropCash .21s ease-out}
+ @keyframes dropCash{from{transform:translate(3px,-15px) rotate(7deg);opacity:.25}}
+}
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -1707,9 +2003,7 @@ function finishCare(i){
   tended={seed:g.seed,day:g.day,area:shop().area,mask:0}
  tended.mask|=1<<i
  try{localStorage.setItem(nurseryKey,JSON.stringify(tended))}catch{saved=false}
- const k=market(g,shop()).lines[i]
- sound('leaf');hud();note(k.name+' 已醒花 · 可保鲜 '+(k.life+(shop().cool?1:0))+' 天')
- putBatchAt(i)
+ sound('waterDrop');hud()
 }
 
 function siteReady(game,id){return !!areas[id]&&game.day>=(areas[id].day||1)}
@@ -2457,10 +2751,10 @@ function camera(){
  if(flowerDesk)return benchCamera()
  if(studio){center=[0,0,0];return planCamera()}
  const narrow=innerWidth<=700&&innerHeight>=innerWidth&&closeup<0
- const top=narrow?(choose?222:preparing()?213:275):innerWidth<680?110:68,bottom=narrow?(choose?115:sorting()?173:92):innerWidth<680?144:sorting()?175:96
+ const top=narrow?(choose?168:preparing()?120:150):innerWidth<680?110:68,bottom=narrow?(choose?115:sorting()?173:92):innerWidth<680?144:sorting()?175:96
  const extra=openBays()*bayWidth
  const tracking=narrow&&order()&&!frameShop
- const span=tracking?Math.min(12,Math.max(9,innerWidth/39)):12.8+extra
+ const span=tracking?Math.min(12,Math.max(9,innerWidth/39)):(narrow?11.8:12.8)+extra
  scale=Math.min((innerWidth-(narrow?26:extra?Math.min(190,innerWidth*.18):44))/(span*c+8.1*Math.abs(s)),(innerHeight-top-bottom)/(h*(8.45*c+(12.1+extra)*Math.abs(s))+3.65*f))*zoom
  scale=Math.max(scale,extra?12:18)
  if(!narrow&&closeup<0&&[2,4].includes(areas[choose?slot:shop().area]?.venue))scale*=.949
@@ -2471,7 +2765,7 @@ function camera(){
   center[0]+=(lens.x-center[0])*k;center[2]+=(lens.z-center[2])*k
   scale+=(Math.min(innerWidth/6.9,innerHeight/5.45)*zoom-scale)*k
   scale*=1+lens.detail*.31
-  floorY+=((innerHeight+(narrow?75:0))*.5+1.03*f*scale-floorY)*k
+  floorY+=((innerHeight+(narrow?(shift?.stage===DELIVERED?74:25):0))*.5+1.03*f*scale-floorY)*k
  }
  if(closeup>=0){scale=Math.min(innerWidth/3.28,innerHeight/2.93)*zoom;floorY=hh+36}
  X=[scale*c/hw,0,-scale*s/hw,0]
@@ -3932,6 +4226,20 @@ function bouquet(id,size=1,bare=false){
     for(const d of [-1,1])box(.057*d,.115,.079,.021,.18,.009,'#f5e8d2',0,.58*d)
    })
   }
+  if(bare){
+   const stems=id===8?3:id===2||id===9||id===11||id===15?4:6
+   for(let j=0;j<stems;j++){
+    const a=TAU*j/stems,x=.046*cos(a),z=.046*sin(a),bottom=-.136+.017*cos(a*2+id)
+    rod(x,bottom,z,0,.092,0,.0075,foliage[j],5)
+    cyl(x,bottom,z,.0075,.0075,.005,'#c8cb8c',5)
+   }
+   material('linen',()=>{
+    cyl(0,.096,0,.024,.024,.028,'#c89460',8)
+    cyl(0,.101,0,.025,.025,.005,'#f0d8ac',8)
+    rod(.007,.093,.023,.043,.044,.039,.003,'#bd955c',4)
+   })
+   for(const d of [-1,1])blade(0,.232,.009,.133*d,.067,.088,.035,foliage[3+d],.05,.022)
+  }
   spray(id,0,.086,0,.142,.526,id===8?3:id===2||id===9||id===11||id===15?4:6,27+id,true)
  })
 }
@@ -4287,7 +4595,7 @@ function setDestination(x,z,i){
 function stepAcross(dx,dz,dt){
  const start=[hero.x,hero.z],goal=hero.goal
  if(goal){
-  let remaining=dt*(4.55+openBays()*.54)
+  let remaining=dt*(3.65+openBays()*.63)
   while(goal.path.length&&remaining>0){
    const [x,z]=goal.path[0],a=x-hero.x,b=z-hero.z,d=Math.hypot(a,b)
    if(d>.001)hero.rot=Math.atan2(a,b)
@@ -4307,6 +4615,7 @@ function stepAcross(dx,dz,dt){
   }
   hero.rot=Math.atan2(dx,dz)
  }
+ if(Math.floor((hero.phase+14*dt)/PI)!==Math.floor(hero.phase/PI)&&length2(start,[hero.x,hero.z])>.01)sound('footstep')
  hero.phase=length2(start,[hero.x,hero.z])>.001?hero.phase+14*dt:0
 }
 
@@ -4388,16 +4697,48 @@ function furniture(tier,index,area,annex=false){
   const glaze=plan.wood>=4||tier===2, c=glaze?(['#f0dabb','#769381','#acc4cb'][plan.wood-4]||'#d4c2ae'):['#ada999','#77796d','#d3c8b4','#909484'][style%4]
   group(x,y,z,0,1,()=>{
    shadow(0,0,r*1.57,r*1.39)
+   const measured=!choose&&!studio&&(annex||index<4)
+   const bunches=measured?rackQty(shop(),index):null
+   const full=!measured||bucketNo++<Math.min(6,Math.ceil(bunches*.75))
+   const rim=glaze?'#f8ebd6':'#ded9ca',ring=glaze?'#ae8e54':'#9e9f93'
+   const line=h*(full?.81:.785),radius=r*(full?.908:.897)
+   // 空心花桶：卷边、内壁与水面分层。水位低于桶口，取空后的桶也能看到水面。
+   function band(y0,r0,y1,r1,col,n=20){
+    let a=point(r0,y0,0),b=point(r1,y1,0)
+    for(let j=1;j<=n;j++){
+     const t=TAU*j/n,u=cos(t),v=sin(t)
+     const d=point(u*r0,y0,v*r0),e=point(u*r1,y1,v*r1)
+     face(a,b,e,d,col);a=d;b=e
+    }
+   }
    material(glaze?'stone':'metal',()=>{
-    cyl(0,h*.5,0,r*.726,r,h,c,22)
-    cyl(0,.017,0,r*.754,r*.754,.024,c,22)
-    cyl(0,h,0,r*1.03,r*1.03,.018,glaze?'#fff0d9':'#ddd6c3',28)
-    for(let k of [.14,.69,.8])cyl(0,h*k,0,r*(.759+k*.26),r*(.759+k*.26),.007,glaze?'#a88147':c,24)
+    band(0,r*.73,h,r,c)
+    band(.004,r*.754,.025,r*.754,ring)
+    band(h-.013,r*1.021,h+.009,r*1.021,rim)
+    band(h+.009,r*1.021,h+.009,r*.952,rim)
+    band(h+.009,r*.952,line,radius,glaze?'#897967':'#606658')
+    for(const k of [.17,.82])band(h*k-.003,r*(.743+.27*k),h*k+.004,r*(.743+.27*k),ring)
    })
-   cyl(0,h+.01,0,r*.948,r*.948,.005,'#394b43',24)
-   if(!choose&&!studio&&(annex||index<4)){
-    const bunches=rackQty(shop(),index)
-    if(!bunches||bucketNo++>=Math.min(6,Math.ceil(bunches*.75)))return
+   material('stone',()=>{
+    band(line,radius,line,0,full?'#3c5d56':'#668789')
+    band(line+.001,radius,line+.001,radius-.006,'#9aae9d')
+    for(let j=0;j<2;j++){
+     const a=1.38+.74*j+.09*sin(seed),b=a+.62,l=radius*(.78-.22*j)
+     const at=(t,d)=>point(cos(t)*d,line+.003,sin(t)*d)
+     face(at(a,l),at((a+b)*.5,l-.015),at(b,l),at((a+b)*.5,l+.002),'#c4ded4')
+    }
+   })
+   if(!glaze){
+    const mount=(a,y)=>point(r*.963*cos(a),h*.766-y*sin(a),r*.963*sin(a))
+    for(let j=0;j<10;j++){
+     const a=PI*j/10,b=PI*(j+1)/10
+     face(mount(a,.103),mount(b,.103),mount(b,.114),mount(a,.114),'#d5cebc')
+    }
+   }
+   if(!full)return
+   for(let i=0;i<4;i++){
+    const t=i*1.57+seed
+    rod(.042*cos(t),line-.002,.042*sin(t),.011*cos(t),h-.024,.011*sin(t),.006,foliage[i],4)
    }
    const count=[17,13,8,11,14,13,11,10,7,5,4,8,10,11,10,9,12,9,8,13,10,7,11,8,7,8,10,15,11,10,11,10,9,9,8,8,11,8,9,11][id]
    spray(id,0,h-.042,0,r*1.48,id===10?.67:.43+.115*rnd(),count,seed,index===closeup)
@@ -4439,12 +4780,11 @@ function furniture(tier,index,area,annex=false){
    for(let k=0;k<2;k++)bucket(id,(-.838+k*.691)*off,.372,.408,.183,.309,(tier+1)%4,j*14+28+k)
    bucket(id,.655*off,0,.435,.241,.429,0,89+j)
    const px=.056*off
-   rod(px,.442,.644,px,.819,.685,.007,brass)
-   box(px,.83,.687,.274,.15,.012,'#f5eee0',0,0,-.28)
-   box(px,.858,.697,.14,.009,.006,'#675c46')
-   for(const s of [-1,1])box(px+s*.122,.83,.696,.005,.137,.007,'#ba945a',0,0,-.28)
-   box(px,.826,.704,.189,.007,.006,'#887f6e')
-   box(px,.796,.714,.077,.01,.006,'#675c46')
+   rod(px,.442,.704,px,.819,.773,.008,brass)
+   group(px,.83,.796,0,1,()=>{
+    flowerTicket(id,choose||studio?null:rackQty(shop(),j),.28)
+    box(0,.091,-.023,.052,.039,.041,brass,0,0,-.28)
+   })
   })
  }
  if(annex)return
@@ -6177,6 +6517,124 @@ function loadBundle(job){
  if(ready)return {count:3+ready.size*2,accent:ready.accent,paper:ready.paper}
  return {count:0,accent:-1,paper:-1}
 }
+
+// 两张衬纸沿着花茎张开；手势只重建薄纸的网格，主花与配花保持不动。
+function paperMesh(d){
+ const f=d.fold
+ if(f.sheet)gl.deleteBuffer(f.sheet.v)
+ const [wrap,inner]=[['#c69b6a','#faf1da'],['#f9f0de','#e6d7be'],['#dca9ae','#fae6dd']][d.q.paper]
+ const size=d.job.wish.size
+ f.sheet=build(()=>material('linen',()=>{
+  for(let layer=0;layer<2;layer++)for(const side of [-1,1]){
+   const close=side<0?f.left:f.right
+   const opening=1-close
+   let prev
+   for(let j=0;j<=24;j++){
+    const t=j/24,a=PI-side*PI*t,bend=Math.max(0,(t-.28)/.72)
+    const angle=a+side*(opening*bend*1.97-.135*t*t)
+    const crease=cos(a*6+layer*2),peak=.426-.045*cos(a)+.041*cos(a*5+layer*3)-layer*.044
+    const edge=.232+size*.014+crease*.014+layer*.021,waist=.051+crease*.003
+    const points=[[.078,.035+.009*sin(3*a)],[waist,.181],[.117+layer*.016,.286],[edge,peak],[edge-.008,peak+.006]].map(([r,y],k)=>{
+     const arc=angle+.26*y,flap=opening*bend
+     const radius=r+.009*t*t*close*(side===1?1:0)
+     // 下缘留出紧握的位置，上缘向外展开；两侧合拢后，右边压住左边。
+     return point(sin(arc)*radius+side*flap*(k===1?.055:k===0?.126:k===2?.159:.19),
+      y+flap*(k<2?0:k===2?.011:.048),cos(arc)*radius+flap*.025)
+    })
+    if(prev)for(let k=0;k<4;k++){
+     const c=k===3?inner:layer||!k?wrap:inner
+     const ink=mixer(c,.055*(1-crease)+.021*layer,'#855f40')
+     if(side<0)face(prev[k],points[k],points[k+1],prev[k+1],ink)
+     else face(points[k],prev[k],prev[k+1],points[k+1],ink)
+    }
+    prev=points
+   }
+  }
+ }))
+ return f.sheet
+}
+function openPaper(d){
+ if(d.fold||d.locked||!order()||shift.stage!==AT_BENCH||d.job.key!==currentCommission().key||missingParts(d.job,d.q).length)return
+ releaseStems()
+ if(pointer)cancelBenchGesture()
+ const f=d.fold={left:0,right:0,side:'left',start:[cam,pitch,zoom]}
+ cam=0;pitch=.19;zoom=1
+ d.meshKey='';d.renderKey=null
+ const paper=flowerOptions[2].names[d.q.paper]
+ $('flowerBench').innerHTML='<div class="benchScene foldScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+paper+'</h2></div>'+
+  '<span class="paperCue" aria-hidden="true"></span></div><section class="benchPanel paperPanel">'+counterSteps(4)+
+  '<div class="between"><h2>收拢包装纸</h2><small>'+clientName()+' · '+paper+'</small></div>'+
+  '<div class="foldRail"><i></i><i></i></div><div class="foldTip" role="status"></div>'+
+  '<div class="row">'+button('foldBack','再调整')+button('foldSheet','收左侧','main')+'</div></section>'
+ const stage=$('flowerBench').querySelector('.foldScene')
+ f.root=stage
+ f.key=$('flowerBench').querySelector('[data-act=foldSheet]')
+ f.rail=[...$('flowerBench').querySelectorAll('.foldRail i')]
+ f.cue=stage.querySelector('.paperCue')
+ f.tip=$('flowerBench').querySelector('.foldTip')
+ function down(e){
+  if(!e.isPrimary||e.button!==0||f.busy||f.drag)return
+  stage.setPointerCapture(e.pointerId)
+  f.drag={id:e.pointerId,x:e.clientX,from:f[f.side]}
+ }
+ function move(e){
+  const a=f.drag
+  if(!a||e.pointerId!==a.id||f.busy)return
+  const k=(e.clientX-a.x)*(f.side==='left'?1:-1)/Math.min(146,stage.clientWidth*.31)
+  showFold(d,clamp(a.from+k,0,1))
+ }
+ function end(e){
+  if(!f.drag||e.pointerId!==f.drag.id)return
+  f.drag=null
+  if(f[f.side]>=.68)finishFold(d)
+ }
+ stage.addEventListener('pointerdown',down)
+ stage.addEventListener('pointermove',move)
+ stage.addEventListener('pointerup',end)
+ stage.addEventListener('lostpointercapture',()=>{f.drag=null})
+ showFold(d,0)
+ sound('rustle')
+}
+function showFold(d,progress){
+ const f=d.fold,left=f.side==='left'
+ f[f.side]=progress
+ d.renderKey=null
+ f.rail[left?0:1].style.setProperty('--amount',progress)
+ f.key.textContent=left?'收左侧':'收右侧'
+ f.cue.textContent=left?'→':'←'
+ f.cue.classList.toggle('right',!left)
+ f.cue.style.opacity=String(1-progress)
+ f.tip.textContent=left?'把左边的纸向右拢，或点「收左侧」':'再把右边向左折，压住纸边'
+}
+function finishFold(d){
+ const f=d.fold
+ if(!f||f.busy||f.drag)return
+ f.busy=true;f.key.disabled=true
+ const from=f[f.side],start=performance.now()
+ sound('wrap')
+ function turn(now){
+  if(flowerDesk!==d||d.fold!==f)return
+  const t=lessMotion.matches?1:clamp((now-start)/290,0,1)
+  showFold(d,1-(1-from)*(1-t)**3)
+  if(t<1)return requestAnimationFrame(turn)
+  if(f.side==='left'){
+   f.side='right';f.busy=false;f.key.disabled=false
+   showFold(d,0)
+  }else{
+   f.tip.textContent='包纸已收好，准备系丝带'
+   f.key.textContent='已包好'
+   setTimeout(()=>{if(flowerDesk===d&&d.fold===f)closeFlowerDesk(true)},210)
+  }
+ }
+ requestAnimationFrame(turn)
+}
+function unfold(d){
+ const f=d.fold
+ if(!f)return
+ if(f.sheet)gl.deleteBuffer(f.sheet.v)
+ ;[cam,pitch,zoom]=f.start
+ d.fold=null;d.meshKey='';showFlowerDesk()
+}
 function openFlowerDesk(){
  if(!order()||pointer||studio||flowerDesk||![AT_BENCH,3,AT_TILL].includes(shift.stage))return
  const job=currentCommission(),locked=shift.stage!==AT_BENCH
@@ -6196,7 +6654,7 @@ function missingParts(job,q){
 }
 function updateBundle(key,v){
  const {job,q,locked}=flowerDesk
- if(locked||shift?.stage!==AT_BENCH||job.key!==currentCommission().key)return
+ if(flowerDesk.fold||locked||shift?.stage!==AT_BENCH||job.key!==currentCommission().key)return
  if(key==='count'){
   if(![-1,1].includes(v)||q.count+v<0||q.count+v>7)return
   q.count+=v
@@ -6216,20 +6674,28 @@ function showFlowerDesk(){
  const {job,q,locked}=flowerDesk,f=flowers[job.id],price=visitorPrice(order().i)
  const count=locked?3+q.size*2:q.count,want=requestedCount(job),fee=studioFee(job.wish,job.tier)
  const errors=locked?[]:missingParts(job,q)
- const requirementLine=requirement(job).join(' · ')
- const marker=ok=>ok?'<em>✓</em>':''
- const flowersRow='<div class="cutStems"><div><b>主花 · '+f.name+'</b>'+marker(count===want)+'<small>按住「插一枝」可插到目标数</small></div>'+
+ 
+ const detail=job.wish
+ const tag=(n,success,error)=>'<span class="'+(success?'verified':error?'mismatch':'')+'">'+(success?'✓ ':error?'↺ ':'')+n+'</span>'
+ const ticket=tag(f.name+' '+want+' 枝',count===want,count>want)+flowerOptions.slice(1).map(opt=>{
+  const a=q[opt.key],b=detail[opt.key]
+  return tag(opt.names[b],a===b,a>=0&&a!==b)
+ }).join('')
+ const wrong=flowerOptions.slice(1).find(opt=>q[opt.key]>=0&&q[opt.key]!==detail[opt.key])
+ const message=wrong?wrong.names[q[wrong.key]]+'不符，换成'+wrong.names[detail[wrong.key]]:errors[0]
+ const bad=count>want||wrong
+ const flowersRow='<div class="cutStems"><div><b>主花 · '+f.name+'</b><small>'+(count<want?'按住「插一枝」可插到目标数':count===want?'主花数量正好':'点减号取下多余的花枝')+'</small></div>'+
    button('insert:-1','−','removeStem',count===0)+'<strong>'+count+' / '+want+'</strong>'+button('insert:1','＋ 插一枝','main',count>=7)+'</div>'
- const fields=flowerOptions.slice(1).map(opt=>'<fieldset><legend>'+opt.label+marker(q[opt.key]===job.wish[opt.key])+'</legend><div>'+
-  opt.names.map((n,j)=>'<button data-act="pick'+opt.key+':'+j+'" aria-pressed="'+(q[opt.key]===j)+'" '+(!count||opt.key==='paper'&&q.accent<0?'disabled':'')+'><i style="background:'+opt.colors[j]+'"></i>'+n+'</button>').join('')+'</div></fieldset>').join('')
+ const fields=flowerOptions.slice(1).map(opt=>'<fieldset><legend>'+opt.label+'</legend><div>'+
+  opt.names.map((n,j)=>'<button class="'+(q[opt.key]===j&&j!==detail[opt.key]?'wrongPick':'')+'" data-act="pick'+opt.key+':'+j+'" aria-pressed="'+(q[opt.key]===j)+'" '+(!count||opt.key==='paper'&&q.accent<0?'disabled':'')+'><i class="swatch '+opt.key+j+'" style="--material:'+opt.colors[j]+'"></i>'+n+'</button>').join('')+'</div></fieldset>').join('')
  const top=$('flowerBench').querySelector('.benchScroll')?.scrollTop||0
- $('flowerBench').innerHTML='<div class="benchScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+f.name+' · '+(locked?'已扎好':count+' 枝')+'</h2>'+(!locked&&count<7?'<span class="pailTip">轻点花桶，或把花拖到花托上</span>':'')+'</div>'+
+ $('flowerBench').innerHTML='<div class="benchScene"><div class="benchTitle"><small>FLEUR　/　ATELIER</small><h2>'+f.name+' · '+(locked?'已扎好':count+' 枝')+'</h2>'+(!locked&&count<want?'<span class="pailTip">轻点花桶，或把花拖到花托上</span>':'')+'</div>'+
   '<div class="benchOrbit">'+button('spinLeft','↶')+'<span>拖动旋转 · 双指缩放</span>'+button('spinRight','↷')+button('benchReset','复位','benchReset')+audioButton+'</div></div>'+
-  '<span id="bundleDrop" hidden></span><section class="benchPanel workPanel">'+counterSteps(locked?5:4)+'<div class="between"><h2>'+(locked?'成品回看':'按单扎花')+'</h2><small>第 '+(shift.at+1)+' 单 · '+clientName()+' · 已暂停</small></div>'+
-  '<div class="brief"><b>'+requirementLine+'</b><small>花款 '+yen(price)+' ＋ 设计费 '+yen(fee)+'</small></div>'+
+  '<span id="bundleDrop" hidden></span><section class="benchPanel workPanel">'+counterSteps(locked?5:4)+'<div class="between"><h2>'+(locked?'成品回看':'按单扎花')+'</h2><small>第 '+(shift.at+1)+' 单 · '+clientName()+' · '+yen(price+fee)+'</small></div>'+
+  '<div class="orderChit" aria-label="顾客要求">'+ticket+'</div>'+
   '<div class="benchScroll">'+(locked?button('shareBouquet','分享给好友','wide mini'):flowersRow+fields)+'</div>'+
-  '<div class="benchPay">'+(locked?'':'<div class="checkWork" role="status">'+(errors.length?errors[0]:'✓ 花材和包装符合要求，可以扎紧了')+'</div>')+
-  '<div class="row">'+button('backDesk',locked?'返回花店':'暂存离开')+(locked?'':button('makeBouquet','包好，去系花结','main',!!errors.length))+'</div></div></section>'
+  '<div class="benchPay">'+(locked?'':'<div class="checkWork'+(bad?' adjust':!errors.length?' complete':'' )+'" role="status">'+(errors.length?message:'已按单备齐，可以包花了')+'</div>')+
+  '<div class="row">'+button('backDesk',locked?'返回花店':'暂存离开')+(locked?'':button('makeBouquet','铺纸包花','main',!!errors.length))+'</div></div></section>'
  $('flowerBench').querySelector('.benchScroll').scrollTop=top
 }
 function closeFlowerDesk(apply){
@@ -6238,6 +6704,7 @@ function closeFlowerDesk(apply){
  if(apply&&(apply!==true||!order()||shift.stage!==AT_BENCH||job.key!==currentCommission().key||missingParts(job,q).length))return
  $('flowerBench').classList.remove('typing')
  if(flowerDesk.free)saveSketch()
+ if(flowerDesk.fold?.sheet)gl.deleteBuffer(flowerDesk.fold.sheet.v)
  for(const part of flowerDesk.parts||[])gl.deleteBuffer(part.v)
  if(mesh)gl.deleteBuffer(mesh.v)
  ;[cam,pitch,zoom]=angles
@@ -6272,7 +6739,10 @@ function deskAction(a,i){
  }
  if(a==='artBack'){flowerDesk.offer=null;$('modal').close();return}
  if(a==='insert')return updateBundle('count',i)
- if(a==='backDesk'||a==='makeBouquet')return closeFlowerDesk(a==='makeBouquet')
+ if(a==='foldSheet')return finishFold(flowerDesk)
+ if(a==='foldBack')return unfold(flowerDesk)
+ if(a==='makeBouquet')return openPaper(flowerDesk)
+ if(a==='backDesk')return closeFlowerDesk(false)
  if(a==='spinLeft'||a==='spinRight'){cam+=a==='spinLeft'?.53:-.53;return}
  if(flowerDesk.free)return artAction(a,i)
  if(a==='pickaccent'||a==='pickpaper')return updateBundle(a.slice(4),i)
@@ -6447,15 +6917,15 @@ function workInProgress(id,job,q){
  }
  const size=Math.max(job.wish.size,Math.min(2,Math.max(0,Math.ceil((q.count-3)/2))))
  if(q.count)group(left?.089:0,0,.036,0,left?.91:1,()=>{
-  arrangedBouquet(id,{...q,size})
-  if(q.paper<0)material('linen',()=>cyl(0,.174,0,.043,.046,.027,'#c7a67c',20))
+  arrangedBouquet(id,{...q,size,paper:-1})
+  material('linen',()=>cyl(0,.174,0,.043,.046,.027,'#c7a67c',20))
  })
 }
 function paintBouquet(){
  const d=flowerDesk,k=d.free?null:JSON.stringify(d.q)
  if(!d.free&&d.meshKey!==k){
   if(d.mesh)gl.deleteBuffer(d.mesh.v)
-  d.meshKey=k;d.mesh=build(()=>d.botany?sampleVase(d.job.id):d.q.stems?freeBouquet(d.q):d.plain?bouquet(d.job.id):d.q.count!==undefined?workInProgress(d.job.id,d.job,d.q):arrangedBouquet(d.job.id,d.q))
+  d.meshKey=k;d.mesh=build(()=>d.botany?sampleVase(d.job.id):d.q.stems?freeBouquet(d.q):d.plain?bouquet(d.job.id):d.fold?arrangedBouquet(d.job.id,{...d.q,paper:-1,size:d.job.wish.size}):d.q.count!==undefined?workInProgress(d.job.id,d.job,d.q):arrangedBouquet(d.job.id,d.q))
  }
  const stand=model('bouquet-stand',()=>{
   material('plaster',()=>cyl(0,-.128,0,.366,.353,.184,'#b5ab95',72))
@@ -6464,6 +6934,7 @@ function paintBouquet(){
   shadow(.01,.014,.166,.17,.001)
  })
  const scene=[[stand],...(d.free?artMeshes(d):[[d.mesh]])]
+ if(d.fold)scene.push([paperMesh(d)])
  if($('bundleDrop'))$('bundleDrop').hidden=true
  liftedStem(d,scene)
  paint(scene,0)
@@ -6829,12 +7300,14 @@ function closingReport(day,care=[]){
   '<div class="closeFoot">结余现金 '+yen(rec.cash)+'　'+(before?'利润较上日 '+delta(deltaProfit):'现金变动 '+delta(rec.net))+'</div></div>'
  const review=(reviews.length?meanStars(reviews)+' / 5':'暂无')
  const split='<div class="storeStats">'+statistic('售出花束',rec.sold+' 束')+statistic('定制交付',(s?.paid||0)+' 单')+statistic('顾客评分',review)+'</div>'
- const details='<div class="costRows">'+pair('已售花材和包装',yen(salesCost))+pair('报损 · '+rec.waste+' 束',yen(loss))+pair('租金、人工及服务费',yen(fees))+'</div>'
+ const details='<div class="costRows">'+pair('售出花材与包装',yen(salesCost))+pair('报损 · '+rec.waste+' 束',yen(loss))+pair('租金、人工及服务费',yen(fees))+'</div>'
  const news=(rec.win?'<p>连锁目标达成，至少三家店同时盈利！</p>':'')+unlockNews(day+1)+guestPostscript(day,s)
- popup('第 '+day+' 天 · 营业总结','<section class="ledger closeReport">'+focus+split+(care.length?'<p class="gardenThanks">花房小憩 · '+care.map(a=>areas[a].name).join('、')+'　养护口碑 +1，最高 100</p>':'')+details+registerReport(rec)+
+ const direct=(s?.base||0)+(s?.bonus||0)+art.revenue
+ const splitSales=s?'<div class="daySales">'+pair('亲手收银',yen(direct))+pair('店员及其他渠道',yen(rec.revenue-direct))+'</div>':''
+ popup('第 '+day+' 天 · 营业总结','<section class="ledger closeReport">'+focus+split+splitSales+(care.length?'<p class="gardenThanks">花房小憩 · '+care.map(a=>areas[a].name).join('、')+'　养护口碑 +1，最高 100</p>':'')+details+registerReport(rec)+
   (s?.unfilled?'<p>本日未交付定制单 '+s.unfilled+' 笔。</p>':'')+
   '<div class="closeActions">'+button('reportIncome:'+day,'营业明细')+button('visitLog:'+day,'顾客评价')+(canBuy?button('start','第 '+g.day+' 天进货','main'):button('close','返回花店','main'))+'</div>'+
-  (canBuy?shopProgress(shop()):'')+recap(rec)+news+'</section>')
+  '<details class="dayExtra"><summary>经营复盘与扩店</summary>'+(canBuy?shopProgress(shop()):'')+recap(rec)+news+'</details>'+'</section>')
 }
 function dashboard(tab='income',day=g.day){
  const rec=g.records.find(r=>r.day===day),sales=rec?rec.service:customSales(shop()||{})
@@ -6886,12 +7359,7 @@ function prepareStems(i){
  hero.goal=null;keys.clear()
  showStemCare(i,shelfIds(shop())[i])
 }
-function openSign(){
- const tag=document.createElement('div')
- tag.className='doorTag'
- tag.innerHTML='<small>F L E U R</small><b>营业中</b>'
- $('overlay').appendChild(tag);setTimeout(()=>tag.remove(),1480)
-}
+
 function bouquetThumb(q,id){
  const photo=flowerPhoto(q,id),canvas=document.createElement('canvas')
  canvas.width=canvas.height=224
@@ -6902,16 +7370,51 @@ function thankYou(q,stars){
  const words=visitorThanks(q,stars)
  return '<div class="thankLine">“'+words+'”</div>'
 }
+// 送货单以这次已确认的批次计价，开门只翻牌，不再次扣款。
+function arrivalSlip(s,m,amount){
+ const rows=m.lines.flatMap((k,i)=>s.buy[i]?[{id:k.id,n:s.buy[i],cost:k.cost}]:[])
+ if(m.stand)rows.push({id:m.stand.id,n:m.stand.quantity,cost:m.stand.cost})
+ const slip=rows.map(r=>'<li><span>'+flowers[r.id].name+'</span><b>'+r.n+' 份</b><span>'+yen(r.n*r.cost)+'</span></li>').join('')
+ $('labels').innerHTML=''
+ $('side').innerHTML='<article class="panel consignment"><div class="invoiceId">第 '+g.day+' 天　·　送货单</div><h3>'+areas[s.area].name+'　签收</h3><ol>'+slip+'</ol><div class="invoiceSum">'+(rows.length?amount+' 份　'+yen(m.spend):'今天使用店内存货')+'</div><small>营业费用 '+yen(m.total-m.spend)+' 已预留</small></article>'
+ $('bottom').innerHTML='<section class="panel workRoute unbolt">'+counterSteps(1)+'<div class="actions"><div class="goal"><b>'+(amount?amount+' 份花材送达':'库存已备好')+'</b><br><small>上滑或点门牌开店</small></div><button class="signButton" data-act="doors" aria-label="开门营业"><span><b>休息中</b><b>营业中</b></span><em>↑ 翻牌开店</em></button></div></section>'
+ const sign=$('bottom').querySelector('.signButton')
+ let hold=null
+ sign.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  hold={id:e.pointerId,y:e.clientY};sign.setPointerCapture(e.pointerId)
+ }
+ sign.onpointermove=e=>{
+  if(hold?.id!==e.pointerId)return
+  const k=clamp((hold.y-e.clientY)/70,0,1)
+  sign.style.setProperty('--turn',(-180*k)+'deg')
+ }
+ sign.onpointerup=e=>{
+  if(hold?.id!==e.pointerId)return
+  const move=hold.y-e.clientY;hold=null
+  if(move>32||Math.abs(move)<9)return turnDoorSign(sign)
+  sign.style.removeProperty('--turn');sign.dataset.ignore='yes'
+ }
+ sign.onlostpointercapture=()=>{hold=null;if(!sign.disabled)sign.style.removeProperty('--turn')}
+ sign.addEventListener('click',e=>{if(sign.dataset.ignore){e.stopPropagation();delete sign.dataset.ignore}})
+}
+function turnDoorSign(sign){
+ if(!sign||sign.disabled||shift?.stage!==DELIVERED)return
+ const sale=shift
+ sign.disabled=true;sign.classList.add('turning');sign.style.setProperty('--turn','-180deg')
+ sign.querySelector('em').textContent='已开门'
+ setTimeout(()=>{if(shift===sale&&sign.isConnected&&shift?.stage===DELIVERED)openDoors()},lessMotion.matches?0:280)
+}
 function openDoors(){
  if(shift?.stage!==DELIVERED)return
  const s=shop()
+ lens.mix=0;lens.detail=0
  const mask=s.buy.reduce((v,n,i)=>n?v|(1<<i):v,0)
  sound('door')
- petalAir('morning')
- if(!mask){openSign();return receiveVisitors()}
+ sound('rustle')
+ if(!mask){return receiveVisitors()}
  shift.stage=-mask
  selectBatch(batchList()[0])
- openSign()
  save()
 }
 function batchList(){
@@ -6966,16 +7469,16 @@ function stemCarePortrait(canvas,id){
 }
 function showStemCare(i,id){
  const f=flowers[id]
- const tasks=[['摘叶','向下轻抚，摘去水线以下的叶子','摘去底叶','leaf'],
+ const tasks=[['摘叶','沿底叶向下捋，去掉浸水的叶子','摘去底叶','leaf'],
   ['斜剪','沿虚线划过，斜剪枝脚','剪短枝脚','snip'],
-  ['补水','轻点花瓶，添一汪清水','注入清水','place']]
+  ['补水','按住花瓶，添水到刻度线','注入清水','waterDrop']]
  const lowerLeaf=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k} 1)">
   <path d="M0 0Q12 -7 24 -6Q56 -40 101 -16Q75 18 24 -3L0 3" fill="url(#scLeaf)"/>
   <path d="M22 -5Q57 -15 101 -16Q73 18 22 -5" fill="#264d36" opacity=".55"/>
   <path d="M2 0Q47 -11 98 -16M42 -9L59 -19M57 -12L72 -21M65 -12L77 -9M45 -10L66 -4" stroke="#d6d88b" stroke-width=".9" opacity=".68" fill="none"/>
  </g>`
  const drops=Array.from({length:16},(_,j)=>`<circle cx="${162+(j*59)%96}" cy="${258+(j*31)%52}" r="${1+j%4}" stroke="#f7ffff" fill="#d2ffff" fill-opacity=".32" opacity=".7"/>`).join('')
- popup(f.name+' · 醒花',`<section class="stemCare" data-step="0">
+ popup(f.name+' · '+shop().buy[i]+' 份',`<section class="stemCare" data-step="0">
  <div class="stemCareMat">
   <canvas aria-hidden="true"></canvas>
   <svg viewBox="0 0 420 340" aria-hidden="true">
@@ -7023,6 +7526,7 @@ function showStemCare(i,id){
       <g class="careBubble">${drops}</g>
      </g>
     </g>
+    <path d="M259 235h16m-12 12h10m-10 12h10m-14 12h14m-10 12h10m-10 12h10" stroke="#f9fff7" stroke-width="2.2"/>
     <path d="M150 212l9 92M157 224l3 39M268 225l-7 77M166 312q22 8 57 4" fill="none" stroke="#f6ffff" stroke-width="3.2" opacity=".69" stroke-linecap="round"/>
     <path d="M140 203Q210 225 280 203" fill="none" stroke="#f9fff5" stroke-width="3"/>
     <circle cx="210" cy="264" r="30" class="careTarget carePour careTool"/>
@@ -7036,7 +7540,7 @@ function showStemCare(i,id){
  <div class="stemCareAside">
   <div class="stemCareSteps">${tasks.map(t=>'<span>'+t[0]+'</span>').join('')}</div>
   <b aria-live="polite"></b>
-  <small>这批新花的保鲜期多一天</small>
+  <small>这批花处理好后，花期从 ${market(g,shop()).lines[i].life+(shop().cool?1:0)} 天延长到 ${market(g,shop()).lines[i].life+(shop().cool?1:0)+1} 天。</small>
   <div class="row"><button data-act="close">稍后再做</button><button class="main stemCareNext"></button></div>
  </div></section>`)
  const panel=$('modal').querySelector('.stemCare'),find=s=>panel.querySelector(s)
@@ -7050,7 +7554,7 @@ function showStemCare(i,id){
    node.classList.toggle('done',n<step)
    node.textContent=(n<step?'✓ ':'')+tasks[n][0]
   })
-  find('b').textContent=tasks[step]?.[1]||'花枝喝饱水了'
+  find('b').textContent=tasks[step]?.[1]||'水到刻度了，准备上架'
   next.textContent=tasks[step]?.[2]||'醒花完成'
  }
  function movePart(selector,frames,time,delay=0){
@@ -7066,6 +7570,7 @@ function showStemCare(i,id){
    movePart('.careBlade',[{transform:'rotate('+(15-12*fraction)+'deg)'},{transform:'rotate(0deg)'}],156)
    movePart('.careTails',[{transform:'translateY(0)'},{transform:'translateY(60px)',opacity:0}],212,138)
   }else{
+   if(fraction>=1)find('.carePool').style.transform='none';else find('.carePool').style.transform='';
    movePart('.careJet',[{opacity:fraction,strokeDashoffset:0},{opacity:1,offset:.2},{opacity:.98,offset:.81},{opacity:0,strokeDashoffset:-130}],650)
    movePart('.careBubble',[{transform:'translateY(24px)'},{transform:'translateY(-17px)',opacity:.16}],700)
    step++;refresh()
@@ -7079,29 +7584,59 @@ function showStemCare(i,id){
    }
    step++;refresh()
    busy=false;next.disabled=false
-  },step===3?840:342)
+  },step===3?680:342)
+ }
+ const local=e=>{
+  const r=mat.getBoundingClientRect()
+  return [(e.clientX-r.left)*420/r.width,(e.clientY-r.top)*340/r.height]
+ }
+ let water=0
+ const pool=find('.carePool')
+ function resetGesture(){
+  touch=null
+  if(busy)return
+  find('.careLeaves').style.transform=''
+  for(const b of panel.querySelectorAll('.careBlade'))b.style.transform='rotate(15deg)'
+  find('.careJet').style.opacity=0
+ }
+ function pour(now){
+  if(step!==2||!touch||!panel.isConnected||!$('modal').open||busy)return
+  water=clamp(water+clamp(now-touch.at,0,85)/950,0,1)
+  touch.at=now
+  pool.style.transform='translateY('+(100*(1-water))+'px)'
+  find('.careJet').style.opacity=.95
+  find('b').textContent='水位 '+Math.round(water*100)+'%　·　按住继续添水'
+  if(water>=1){touch=null;advance(1);return}
+  requestAnimationFrame(pour)
  }
  mat.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||busy)return
+  if(!e.isPrimary||e.button!==0||busy||touch)return
+  const [x,y]=local(e)
+  if(step===2&&(x<110||x>319||y<155)){
+   find('b').textContent='按住下面的玻璃瓶添水';return
+  }
   mat.setPointerCapture(e.pointerId)
-  touch={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.max(40,mat.clientWidth*.22),fraction:0}
+  touch={id:e.pointerId,x,y,at:performance.now(),fraction:0}
+  if(step===2){sound('waterDrop');requestAnimationFrame(pour)}
  })
- function preview(v){
-  if(step===0)find('.careLeaves').style.transform='translateY('+v*28+'px)'
-  if(step===1)for(const b of panel.querySelectorAll('.careBlade'))b.style.transform='rotate('+(15-12*v)+'deg)'
-  if(step===2)find('.careJet').style.opacity=v
+ const moveCut=e=>{
+  if(touch?.id!==e.pointerId||step>1||busy)return
+  const [x,y]=local(e),dx=x-touch.x,dy=y-touch.y
+  const f=touch.fraction=step===0?clamp(dy/58,0,1):clamp(Math.abs(dx)/112,0,1)
+  if(step===0)find('.careLeaves').style.transform='translateY('+f*28+'px)'
+  if(step===1)for(const b of panel.querySelectorAll('.careBlade'))b.style.transform='rotate('+(15-12*f)+'deg)'
  }
- mat.addEventListener('pointermove',e=>{
-  if(touch?.id!==e.pointerId)return
-  const d=step===1?Math.abs(e.clientX-touch.x):e.clientY-touch.y
-  preview(touch.fraction=clamp(d/touch.span,0,1))
- })
- mat.addEventListener('lostpointercapture',e=>{
-  if(touch?.id===e.pointerId){touch=null;preview(0)}
- })
+ mat.addEventListener('pointermove',moveCut)
+ mat.addEventListener('lostpointercapture',e=>{if(touch?.id===e.pointerId)resetGesture()})
  mat.addEventListener('pointerup',e=>{
   if(touch?.id!==e.pointerId)return
-  const v=touch.fraction;touch=null;advance(v)
+  if(step===2){resetGesture();return}
+  moveCut(e)
+  const [x,y]=local(e),a=touch,dx=x-a.x,dy=y-a.y
+  const hit=step===0?a.x>48&&a.x<335&&a.y>=148&&a.y<=270&&dy>=34&&Math.abs(dx)<dy*1.55:
+   Math.abs(dx)>=60&&Math.min(a.x,x)<213&&Math.max(a.x,x)>198&&Math.abs((a.y+y)/2-267)<43&&Math.abs(dy)<Math.abs(dx)*.78
+  if(hit){touch=null;advance(a.fraction)}
+  else{resetGesture();find('b').textContent=step===0?'从花枝下半段往下捋':'对准枝脚，沿虚线横划一剪'}
  })
  next.addEventListener('click',()=>{if(!touch)advance()})
  // 滑动手势结束后，部分触屏浏览器会吞掉紧随其后的合成 click。
@@ -7132,27 +7667,33 @@ function receiveVisitors(lastShelf){
 }
 function prepView(s){
  const m=market(g,s),delivery=shift.stage===DELIVERED,all=batchList()
- if(delivery)freshThumbnails(shelfIds(s))
+ if(delivery)freshThumbnails(shelfIds(s).concat(m.stand?[m.stand.id]:[]))
  const left=all.filter(inCrate)
  if(!delivery&&!inCrate(selectedBatch))selectedBatch=left[0]
  const i=selectedBatch
  const item=m.lines[i]
  const amount=s.buy.reduce((t,n)=>t+n,0)+(m.stand?.quantity||0)
+ if(delivery)return arrivalSlip(s,m,amount)
  $('labels').innerHTML=m.lines.map((k,j)=>'<button id="pin'+rackPlace(j)+'" data-act="walk:'+rackPlace(j)+'" class="shelfPin'+(!delivery&&inCrate(j)?' emptyRack':'')+(j===i&&!delivery?' hot':'')+'">'+k.name+(delivery?'':inCrate(j)?' ↑':s.buy[j]?' ✓':'')+'</button>').join('')
- $('side').innerHTML='<div class="panel shiftSide"><div class="badge">'+(delivery?'花市送达 · 已进货':'整理花材 · '+(all.length-left.length)+' / '+all.length)+'</div><h3>'+(delivery?amount+' 束到店':item.name+' × '+s.buy[i])+'</h3><small>'+
- (delivery?'本店已扣 '+yen(m.total)+'<br>花款 '+yen(m.spend)+' · 费用 '+yen(m.total-m.spend)+(m.stand?'<br>'+flowers[m.stand.id].name+' × '+m.stand.quantity+' · '+(m.stand.mode===indoorStand?'已放包装台':salesChannels[m.stand.mode]):''):
- '花期 '+(item.life+(s.cool?1:0))+' 天'+(item.expired?' · 临期 '+item.expired+' 束优先卖':'')+(s.deal&&item.dealQ?'<br>团购预留 '+item.dealQ+' 束':'')+'<br>把选好的花放到同名花架')+'</small></div>'
- if(delivery){
-  $('bottom').innerHTML='<div class="panel openCounter">'+counterSteps(1)+'<div class="paceTabs">'+button('pace:slow','舒心经营',gentleDay?'main':'')+button('pace:timed','计时挑战',gentleDay?'':'main')+'</div><div class="actions openSign"><div><b>'+amount+' 份新花到店</b><small>'+(gentleDay?'只算走动时间，随时停下歇一歇':'接单后开始计时，插花与系结时暂停')+'</small></div>'+button('doors','开门营业','gold')+'</div></div>'
-  return
- }
- const buttons=all.map(j=>'<button data-act="batch:'+j+'" aria-pressed="'+(j===i)+'" '+(inCrate(j)?'':'disabled')+'>'+flowerTile(m.lines[j])+'<span>'+m.lines[j].name+'<small>'+(inCrate(j)?s.buy[j]+' 束':'已上架 ✓')+'</small></span></button>').join('')
- $('bottom').innerHTML='<section class="panel receiving">'+counterSteps(2)+'<div class="crateHead"><b>到货箱</b><small id="how">拖到同名花架，或选花后点花架</small></div><div class="batchRow'+(all.length>4?' manyLots':'')+'">'+buttons+'</div>'+
-  '<div class="stemActions">'+button('care:'+i,isTended(g,s,i)?'已醒花 ✓':'醒花 · 保鲜 +1 天','shelfAction',!!isTended(g,s,i))+button('interact',item.name+'上架　›','main shelfAction')+'</div></section>'
+ const cared=isTended(g,s,i)
+ const stageLife=item.life+(s.cool?1:0)
+ $('side').innerHTML='<div class="panel shiftSide receivingTag"><div class="badge">整理花　'+(all.length-left.length)+' / '+all.length+'</div>'+
+  '<h3>'+item.name+'　'+s.buy[i]+' 份</h3><small>'+(cared?'已醒花 · ':'')+'花期 '+stageLife+' 天'+(item.expired?'<br>先用旧花 '+item.expired+' 份':'')+(s.deal&&item.dealQ?'<br>团购预留 '+item.dealQ+' 份':'')+'</small></div>'
+
+ const buttons=all.map(j=>'<button data-act="batch:'+j+'" aria-pressed="'+(j===i)+'" '+(inCrate(j)?'':'disabled')+'>'+flowerTile(m.lines[j])+'<span>'+m.lines[j].name+'<small>'+(inCrate(j)?isTended(g,s,j)?'已醒花':s.buy[j]+' 份':'已上架 ✓')+'</small></span></button>').join('')
+ $('bottom').innerHTML='<section class="panel receiving sortingPad">'+counterSteps(2)+'<div class="batchRow'+(all.length>4?' manyLots':'')+'">'+buttons+'</div>'+
+  '<div class="stemActions"><small id="how">'+(cared?'拖到'+item.name+'花架':'醒花多保鲜一天')+'</small>'+
+  (!cared?button('quickShelf:'+i,'直接上架','mini'):'')+button('interact',cared?'放上花架　›':'整理'+item.name+'　›','main shelfAction')+'</div></section>'
+}
+let freshPlacement=false
+function directShelf(i){
+ freshPlacement=true
+ try{putBatchAt(i)}finally{freshPlacement=false}
 }
 function putBatchAt(i){
  if(!sorting()||closeup>=0)return
  if(i!==selectedBatch||!inCrate(i)){sound('snip');return note('手里是'+names()[rackPlace(selectedBatch)]+'，请放到同名花架')}
+ if(!isTended(g,shop(),i)&&!freshPlacement){return prepareStems(i)}
  const target=rackPlace(i)
  setDestination(places[target][0],places[target][1],target)
  if($('how'))$('how').textContent='正在整理'+names()[rackPlace(i)]+'…'
@@ -7196,7 +7737,7 @@ function finishBatch(e){
  if(e.type!=='pointerup'||!inCrate(a.i))return
  const i=rackUnder(e.clientX,e.clientY)
  selectBatch(a.i)
- if(i>=0)putBatchAt(i)
+ if(i>=0)directShelf(i)
  else note('松手时对准花架或花名牌')
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])$('bottom').addEventListener(event,finishBatch)
@@ -7468,7 +8009,7 @@ function showVisitText(){
  const counter=v.phase==='counter'||v.phase==='ask'
  const phase={arrival:'进店',wander:'逛店',inspect:'赏花',counter:'选定',ask:'下单'}[v.phase]
  info.textContent=clientName()+' · '+phase+(f?'　'+f.name:'')
- $('strollSub').textContent=counter?'选好了，正准备下单':v.pointed?'推荐了'+flowers[v.ids[v.pick]].name+' · 可重新选':'点下方推荐，或让客人自己挑'
+ $('strollSub').textContent=counter?'选好了，正准备下单':v.pointed?'推荐了'+flowers[v.ids[v.pick]].name+' · 可重新选':'可推荐花材，或等客人选好'
  bubble.textContent=v.hello?v.reply:v.words
  const greet=$('tools').querySelector('[data-act="greet"]')
  if(greet){greet.disabled=!v.bell||v.phase==='ask'||v.hello>0;greet.textContent=v.hello?'听客人说':v.visitsMade?'再聊一句':'打个招呼'}
@@ -7486,9 +8027,9 @@ function browseHUD(s){
  $('tools').insertAdjacentHTML('afterbegin',button('greet','打个招呼'))
  $('side').innerHTML=''
  $('hint').textContent='点花架推荐 · E 快速接单'
- $('bottom').innerHTML='<section class="panel promenade"><div class="promTop"><div class="promNum">'+(shift.at+1)+'<small> / '+s.orders.length+'</small></div>'+
+ $('bottom').innerHTML='<section class="panel promenade picker6"><div class="promTop"><div class="promNum">'+(shift.at+1)+'<small> / '+s.orders.length+'</small></div>'+
   '<div class="promCopy"><b id="strollLine"></b><small id="strollSub"></small></div>'+
-  button('interact','快速接单','gold')+'</div><div class="promFlowers" style="--columns:'+rows.length+'">'+rows.map(i=>{
+  button('interact','看订单','gold')+'</div><div class="promFlowers" style="--columns:'+rows.length+'">'+rows.map(i=>{
     const id=v.ids[i],f=flowers[id]
     return '<button '+(i===specialSlot?'class="guestLimited" ':'')+'data-stem="'+i+'" data-act="recommend:'+i+'" aria-label="推荐'+f.name+'">'+flowerTile({...f,id})+'<span>'+f.name+'</span></button>'
   }).join('')+'</div></section>'
@@ -7509,22 +8050,40 @@ function placeBubble(){
 function gardenBreak(){
  if(!shop()||choose||closeup>=0||heldCash||preparing())return
  const ids=visitorIds(shop())
- const i=stroll&&stroll.i>=0?stroll.i:order()?.i??((g.day-1)%ids.length)
+ const i=stroll&&stroll.i>=0?stroll.i:order()?.i??((g.day-1)%shop().stock.length)
  showGardenPause(ids[i])
 }
 const lessMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const lens={x:0,z:0,mix:0,detail:0}
 function glideLens(dt){
- const v=stroll,following=v&&!frameShop&&closeup<0&&!lessMotion.matches&&(!depart||depart.age>=1.65)
- const ease=1-Math.exp(-dt*3.6)
- if(following){
+ const v=stroll,canFollow=closeup<0&&!lessMotion.matches
+ const following=v&&!frameShop&&canFollow&&(!depart||depart.age>=1.65)
+ const delivery=shift?.stage===DELIVERED&&canFollow&&shop().buy.some(Boolean)
+ const working=order()&&!v&&canFollow&&!frameShop
+ const ease=1-Math.exp(-dt*4.15)
+ let x,z,detail=0
+ if(delivery){
+  const count=shop().buy.filter(Boolean).length
+  x=3.45+(Math.min(3,count)-1)*.5;z=2.45
+  detail=1.16
+ }else if(following){
   const rack=v.i>=0&&['inspect','wander'].includes(v.phase)?places[rackPlace(v.i)]:null
-  const x=rack?v.x*.76+rack[2]*.24:v.x,z=rack?v.z*.67+rack[4]*.33:v.z
-  const weight=lens.mix<.01?1:1-Math.exp(-dt*5.4)
+  x=rack?v.x*.76+rack[2]*.24:v.x;z=rack?v.z*.67+rack[4]*.33:v.z
+  detail=v.phase==='inspect'?1:0
+ }else if(working){
+  const n=needs(),pt=places[n<0?5:n]
+  const toward=shift.stage===0?.85:.53
+  const t=hero.goal?.i!==undefined?clamp(1-Math.hypot(pt[0]-hero.x,pt[1]-hero.z)*.48,0,.52):toward
+  x=hero.x+(pt[2]-hero.x)*t;z=hero.z+(pt[4]-hero.z)*t
+  if(shift.stage===WAITING){x=pt[2];z=pt[4]}
+  detail=hero.goal?.i!==undefined?.17:.62
+ }
+ if(following||delivery||working){
+  const weight=lens.mix<.01?1:1-Math.exp(-dt*6)
   lens.x+=(x-lens.x)*weight;lens.z+=(z-lens.z)*weight
  }
- lens.mix+=((following?1:0)-lens.mix)*ease
- lens.detail+=((following&&v.phase==='inspect'?1:0)-lens.detail)*ease
+ lens.mix+=((following||delivery||working?1:0)-lens.mix)*ease
+ lens.detail+=(detail-lens.detail)*ease
 }
 function petalAir(type){
  if(lessMotion.matches)return
@@ -7548,11 +8107,14 @@ function showRequest(){
  if(!order()||shift.stage!==WAITING)return
  sealChoice();sound("rustle")
  const job=currentCommission(),v=guestJob(),s=shop(),price=visitorPrice(order().i,s),w=requirement(job),f=flowers[job.id]
+ const fee=studioFee(job.wish,job.tier),count=requestedCount(job)
+ const line=(label,text,col,kind)=>'<li><span>'+label+'</span><strong><i class="'+kind+'" style="--sample:'+col+'"></i>'+text+'</strong></li>'
  popup('顾客订单　'+(shift.at+1)+' / '+s.orders.length,
-  counterSteps(3)+'<div class="slip"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||v?.rank||visitorVoices[clientName()]?.role||'到店定制')+'</small><h3>'+(v?.title||visitorVoices[clientName()]?.title||occasions[job.id]||f.gift)+'</h3></div></div>'+
-  '<p>“'+customerWords('ask',clientName(),f.name)+job.brief+'”</p><div class="billLines">'+pair('主花',w[0])+pair('配花',w[1])+pair('包装纸',w[2])+'</div>'+
-  pair('花款 ＋ 设计费上限',yen(price+job.limit))+'<small>'+(gentleDay?'慢慢来，手作不限时。':'接单后开始计时。')+'每束用一包主花，含配花和包装。</small></div>'+
-  '<div class="row">'+button('close','先看看')+button('acceptOrder:'+shift.at,'接下订单','main')+'</div>')
+  counterSteps(3)+'<div class="slip ticket6"><div class="clientHead">'+bouquetThumb(job.wish,job.id)+'<div><small>'+clientName()+' · '+(v?.event||visitorVoices[clientName()]?.role||'到店定制')+'</small><h3>'+(v?.title||visitorVoices[clientName()]?.title||f.gift)+'</h3></div></div>'+
+  '<p>“'+customerWords('ask',clientName(),f.name)+job.brief+'”</p><ul>'+
+  line('主花',f.name+' × '+count+' 枝',f.color,'swFlower')+line('配花',w[1],flowerOptions[1].colors[job.wish.accent],'swLeaf')+line('包装纸',w[2],flowerOptions[2].colors[job.wish.paper],'swPaper')+'</ul>'+
+  '<div class="orderPrice"><small>花材 '+yen(price)+' ＋ 手工 '+yen(fee)+'</small><b>报价 '+yen(price+fee)+'</b></div></div>'+
+  '<div class="row">'+button('close','稍后接单')+button('acceptOrder:'+shift.at,'接下订单','main')+'</div>')
 }
 function takeRequest(i){
  if(!order()||shift.stage!==WAITING||shift.at!==i||order().served)return
@@ -7566,26 +8128,49 @@ function serviceHUD(s,o){
  const inStock=rackQty(s,o.i)
  const amount=visitorPrice(o.i,s)+studioFee(job.wish,job.tier)
  const ribbon='<div class="goal"><b>最后一道手工</b><br><small>拉动缎带，给花束系个蝴蝶结</small></div>'
- $('side').innerHTML='<section class="panel orderNote"><div class="badge guestBadge">'+stepName+'　'+(shift.at+1)+' / '+s.orders.length+' · '+clientName()+'</div>'+
-  '<h3>'+w[0]+'</h3><div>'+w[1]+' · '+w[2]+'</div><small>'+(step===0?'架上 '+inStock+' 包 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
-  (!waiting?(gentleDay?'':'<div class="time"><div id="patience" class="fill"></div></div>')+guestTicket():'')+
+ $('side').innerHTML='<section class="panel orderNote ticketBrief"><div class="badge guestBadge">'+stepName+'　'+(shift.at+1)+' / '+s.orders.length+' · '+clientName()+'</div>'+
+  '<h3>'+w[0]+'</h3><div>'+w[1]+' · '+w[2]+'</div><small>'+(step===0?'余 '+inStock+' 份 · ':'')+'花款和设计费 '+yen(amount)+'</small>'+
+  (!waiting?(gentleDay?'':'<div class="time"><div id="patience" class="fill"></div></div>')+'':'')+
   (step===3||step===AT_TILL?button('craft','查看成品','mini wide'):'')+'</section>'
  $('bottom').innerHTML='<div class="panel workRoute">'+counterSteps(step===3||step===AT_TILL?5:waiting||step===0?3:4)+'<div class="actions">'+(step===2?ribbon:
-  '<div class="goal"><b>'+stepName+'　·　'+w[0]+'</b><br><small id="how">'+(hero.goal?'店主正在移动…':waiting?'查看顾客的花材和包装要求':step===0?(o.i===specialSlot?'去包装台取限定花':'点花架取一包主花'):step===1||step===AT_BENCH?'按订单插花，再包好花束':'到收银台核对小票并收款')+'</small></div>')+
+  '<div class="goal"><b>'+stepName+'　·　'+w[0]+'</b><br><small id="how">'+(hero.goal?'店主正在移动…':waiting?'查看顾客的花材和包装要求':step===0?(o.i===specialSlot?'去包装台取限定花':'到对应花架取一份'):step===1||step===AT_BENCH?'按订单插花，再包好花束':'到收银台核对小票并收款')+'</small></div>')+
   button('interact',tip()+'　›','gold')+'</div></div>'
+}
+// 操作台只放正在做的事，其他功能从右上角进。
+function storePause(){
+ const inside=!choose&&!preparing()&&closeup<0
+ const todayButtons=choose?button('compare','选址测算'):shift?
+  button('finish','交班 / 打烊')+(!preparing()?button('follow',frameShop?'跟随操作':'全店视角'):''):
+  button('start','花市进货','main')+button('market','经营计划')+button('chain','门店管理')
+ const daily=todayButtons+(order()&&!stroll&&shift.stage!==WAITING?guestTicket():'')+button('home','重置视角')+button('mixer','音乐与音效')+button('help','六步玩法')
+ const extras=(inside?button('openArt','自由插花')+button('pauseGarden','花房小憩'):'')+
+  (!preparing()?button('design','设计花店')+button('near',closeup<0?'近看花材':'回全景'):'')+
+  (!choose?button('letters','花店手记'):'')+button('forecast','四季花历')+
+  (closeup>=0?button('catalogue','花材图鉴'):'')
+ popup('花店菜单','<section class="shopMenu"><small>第 '+g.day+' 天　'+(saved?'进度自动保存在本机':'本机存档不可用')+'</small>'+
+  (!choose?ledgerBar():'')+'<div class="pauseGrid">'+daily+'</div>'+
+  (shift?.stage===DELIVERED?'<div class="paceTabs">'+button('pace:slow','舒心经营',gentleDay?'main':'')+button('pace:timed','计时挑战',gentleDay?'':'main')+'</div>':'')+
+  '<details><summary>更多店务</summary><div class="pauseGrid">'+extras+button('reset','重新开局','red')+'</div></details>'+
+  '<div class="row">'+button('close','回到花店','main wide')+'</div></section>')
+}
+function dayHeader(s,d,balance){
+ const name=choose?'花间日记':areas[s.area].name
+ const when=choose?'选店址与定位':'第 '+g.day+' 天 · '+(shift?.stage===DELIVERED?'待开门':!shift?'未营业':sorting()?'整理中':watchNames[d.watch||0])+' '+d.w
+ const sales=shift&&!preparing()
+ $('heads').innerHTML='<div class="panel title shopTime"><div><h1>'+name+'</h1><small>'+when+'</small></div></div>'+
+ '<div class="panel stats shopWallet">'+(sales?'<button class="liveRegister" data-act="income"><small>今日收银</small><b>'+yen(todayIncome())+'</b></button>':'')+
+ '<div><small>'+(shift?'结余现金':'可用现金')+'</small><b>'+yen(balance)+'</b></div>'+
+ '<button class="mini" data-act="menu" aria-label="花店菜单">☰</button></div>'
+ $('tools').innerHTML=saved?'':'<span class="pill red">存档不可用</span>'
+ if(closeup>=0)$('tools').innerHTML+=button('catalogue','花材图鉴')
+ $('hint').textContent=''
 }
 function hud(){
  const s=preview(),a=areas[s.area],t=tiers[s.tier],d=sceneClimate(),o=order()
  enterWatch(d)
  const balance=liveCash()
- $('heads').innerHTML='<div class="title panel"><div class="flower">✿</div><div><h1>'+(choose?'花间日记 3D':a.name+' · '+t.name)+'</h1><small>'+(choose?'选择店址和经营路线':'第 '+g.day+' 天 '+(d.modern?seasons[d.season]+' · '+watchNames[d.watch]+d.w+' '+d.degrees+'°':'周'+d.week+' · '+d.w)+(d.festivalName?' · '+d.festivalName:''))+'</small></div></div>'+ledgerBar()+'<div class="stats panel"><span class="coin">¥</span><div><small>'+(shift?'开支扣除后现金':'可用现金')+'</small><div class="cash">'+yen(balance)+'</div></div>'+button('menu','☰','mini')+'</div>'
- $('tools').innerHTML=(closeup<0?(choose?button('compare','选址测算','main'):'')+button('design','设计花店',choose?'':'main')+button('openArt','自由插花')+button('letters','花店手记')+(d.modern?button('forecast','四季花历'):''):button('catalogue','花材图鉴','main'))+button('near',closeup<0?'近看花材':'回到全景')+button('home','重置视角')+button('help','？ 玩法')+(shift?button('finish','交班 / 打烊'):'')+(!saved?'<span class="pill red">存档不可用</span>':'')
- if(!choose&&closeup<0&&!preparing())$('tools').insertAdjacentHTML('afterbegin',button('pauseGarden','花房小憩'))
- $('tools').classList.remove('expanded')
- if(o&&closeup<0)$('tools').innerHTML+=button('follow',frameShop?'跟随操作':'全店视角')+button('fold','更多')
+ dayHeader(s,d,balance)
  if(preparing()){
-  $('tools').innerHTML=button('home','重置视角')+button('help','？ 玩法')
-  $('hint').textContent='拖动画面旋转 · 滚轮缩放'
   return prepView(s)
  }
  $('labels').innerHTML=names().map((n,i)=>'<button data-act="walk:'+i+'" id="pin'+i+'" class="'+(i===needs()?'hot':'')+'">'+(i===needs()?'◆ ':'')+n+'</button>').join('')
@@ -7594,19 +8179,19 @@ function hud(){
   $('bottom').innerHTML='<div class="panel row">'+button('prev','‹')+'<div style="min-width:106px;text-align:center"><b>'+names()[rackPlace(closeup)]+'</b><br><small>'+yen(s.prices[closeup])+' / 束</small></div>'+button('next','›')+button('home','返回店内','main')+'</div>'
   return
  }
- $('side').innerHTML='';$('hint').textContent=choose?'拖动画面旋转 · 滚轮缩放':'WASD 走动 · E 互动 · 拖动旋转'
+ $('side').innerHTML='';$('hint').textContent=''
  if(choose){
   const locked=!siteReady(g,slot),fitExtra=measure(plan).cost,available=g.cash-reserve(g)-setup(s)-fitExtra
   const choices=areas.map((v,i)=>'<option value="'+i+'" '+(slot===i?'selected':'')+(g.shops.some(k=>k.area===i)?' disabled':'')+'>'+v.name+' · '+(siteReady(g,i)?v.type:'第 '+v.day+' 天解锁')+'</option>').join('')
   const m=market(g,s)
   $('side').innerHTML='<div class="panel"><div class="badge">'+(locked?'试逛 · 第 '+a.day+' 天解锁':a.venue?a.type:'商圈考察')+'</div><h2>'+a.name+'</h2><small>'+a.note+'</small><div class="card" style="margin-bottom:0;font-size:13px">'+pair('日租',yen(a.rent))+pair('预计','约 '+m.traffic+' 束 / 天')+(fitExtra?pair('设计增项',yen(fitExtra)):'')+'</div></div>'
-  $('bottom').innerHTML='<div class="panel intro"><div><select aria-label="选择商圈" id="district">'+choices+'</select></div><div class="sep"></div><div class="chips">'+tiers.map((v,i)=>button('tier:'+i,v.name+'<small>¥'+storeRange(slot,i)+' / 束</small>',i===tier?'on':'')).join('')+'</div>'+button('open',locked?'第 '+a.day+' 天解锁':available<fixed(s)?'资金不足':'签约租店'+' '+yen(setup(s)+fitExtra),'gold openBtn',locked||available<fixed(s))+(g.shops.length?button('back','返回','mini'):'')+'</div>'
+  $('bottom').innerHTML='<div class="panel intro"><div><select aria-label="选择商圈" id="district">'+choices+'</select></div><div class="sep"></div><div class="chips">'+tiers.map((v,i)=>button('tier:'+i,v.name+'<small>¥'+storeRange(slot,i)+' / 束</small>',i===tier?'on':'')).join('')+'</div>'+button('open',locked?'第 '+a.day+' 天解锁':available<fixed(s)?'资金不足':'租店进货'+' '+yen(setup(s)+fitExtra),'gold openBtn',locked||available<fixed(s))+(g.shops.length?button('back','返回','mini'):'')+'</div>'
  }else if(o){
   serviceHUD(s,o)
  }else{
   const m=market(g,s)
-  $('side').innerHTML='<div class="panel"><div class="badge">准备进货 · '+g.shops.length+' 家店</div><h3>'+wingNames[wingCount(s)]+' · '+floorArea(s)+' ㎡</h3><small>预计零售 '+m.traffic+' 束'+(m.stand?'<br>'+salesChannels[m.stand.mode]+' · '+flowers[m.stand.id].name+' × '+m.stand.quantity:'')+'<br>本店支出 '+yen(m.total)+'<br>预计利润 '+yen(outlook(s).profit)+'</small><div style="margin-top:8px">'+button('market','经营计划','mini wide main')+'</div></div>'
-  $('bottom').innerHTML='<div class="panel actions"><div class="goal">全店预算 <b>'+yen(reserve(g))+'</b><br><small>其他分店由店员照看</small></div>'+button('chain','门店 '+g.shops.length+'/'+areas.length)+button('add','开分店','',!hasLot())+button('start','去进货','gold')+'</div>'
+  $('side').innerHTML=''
+  $('bottom').innerHTML='<section class="panel workRoute dawnWork">'+counterSteps(0)+'<div class="actions"><div class="goal"><b>去花市挑今天的花</b><br><small>'+s.stock.length+' 个花架 · 现存 '+s.stock.reduce((n,r)=>n+qty(r),0)+' 份</small></div>'+button('start','去进货　›','gold')+'</div></section>'
  }
 }
 function start(preferred){
@@ -7652,7 +8237,7 @@ function visit(i){
  if(closeup>=0)return
  if(!order())return
  if(shift.stage===WAITING)return stroll&&i===4&&stroll.liked.includes(specialSlot)?suggestStem(specialSlot):stroll&&i>=0&&rackSlot(i)>=0?suggestStem(rackSlot(i)):showRequest()
- if(i!==needs()){note('这位客人需要'+flowers[order().id].name+'，请'+tip());return}
+ if(i!==needs()){note(shift.stage===0?'订单要'+flowers[order().id].name+'，再看一下花架标签':'下一步，'+tip());return}
  if(shift.stage===2)return showTieDesk()
  setDestination(places[i][0],places[i][1],i)
  if($('how'))$('how').textContent='正在前往'+names()[i]+'…'
@@ -7661,7 +8246,7 @@ function tie(manual){
  if(shift.stage!==2||!readyBouquet())return
  shift.ribbon=manual===true
  if(shift.ribbon)shift.perfect++
- sound('ribbon');petalAir('wrapped');shift.stage=3;save();hud();note(shift.ribbon?'蝴蝶结系得漂亮！交付有额外奖励':'花束包好了，去收银台交给顾客')
+ sound('ribbon');shift.stage=3;save();hud();note('花束已包好，去收银台交花')
 }
 function perform(i){
  if(sorting())return stockShelf(rackSlot(i))
@@ -7748,10 +8333,90 @@ function restoreTill(){
  heldCash=null;saveTill()
  if(p.art&&flowerDesk?.free){flowerDesk.offer=null;note('作品或价格有变，请重新试卖。本次未入账。')}
 }
-function takeNotes(q){
- return '<div class="cashOffer"><div><b>'+esc(q.who)+' 递来 '+yen(q.paid)+'</b><small>'+(q.change?'收下后，从钱箱里点选零钱':'刚好付清，无需找零')+'</small></div><span class="tenderSlip"><i>✿</i>'+yen(q.paid)+'</span></div>'+
-  '<div class="row tillActions">'+button(q.art?'artBack':'close',q.art?'再调整':'返回')+button('money:take','收下 '+yen(q.paid),'main')+'</div>'
+
+// 花店票面按常见面额拆分，付款金额仍以本单收银报价为准。
+const handedNotes=new WeakMap()
+const flowerSeal='<svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<ellipse cy="-12" ry="18" rx="6" transform="rotate('+i*30+')"/>').join('')+'<circle r="10"/></svg>'
+function offerNotes(paid){
+ const list=[]
+ for(const v of [100,...tenderValues]){
+  const n=Math.floor(paid/v)
+  if(n){list.push([v,n]);paid-=n*v}
+ }
+ return list
 }
+const cashPrint=list=>list.map(([v,n])=>yen(v)+(n>1?'×'+n:'')).join(' ＋ ')
+const cashLeaf=v=>'<span class="moneyLeaf val'+v+'">'+flowerSeal+'<i>花<br>间</i><b>'+yen(v)+'</b></span>'
+function takeNotes(q){
+ const notes=offerNotes(q.paid),v=notes[0][0],stack=notes.length>1||notes[0][1]>1
+ return '<div class="cashOffer"><div><b>'+esc(q.who)+' 递来 '+yen(q.paid)+'</b>'+(stack?'<small class="issuedNotes">'+cashPrint(notes)+'</small>':'')+'<small>拖入钱箱，或点收款</small></div>'+
+  '<button class="tenderBundle val'+v+(stack?' stacked':'')+'" aria-label="接过 '+yen(q.paid)+'">'+cashLeaf(v)+'</button></div>'+
+  '<div class="row tillActions">'+button(q.art?'artBack':'close',q.art?'再调整':'返回')+button('money:take','收款 '+yen(q.paid),'main receiveSlot')+'</div>'
+}
+function fanNotes(){
+ const tray=$('changeTray'),notes=heldCash.notes
+ if(!notes.length){tray.textContent='点选面额，或拖到找零盘';return}
+ const list=notes.length>5?tenderValues.map(v=>[v,notes.filter(n=>v===n).length]).filter(([,n])=>n):notes.map(v=>[v,1])
+ tray.innerHTML=list.map(([v,n],i)=>'<button class="changePiece val'+v+(v===notes[notes.length-1]?' dropCash':'')+'" aria-label="放回一张 '+v+' 元" data-act="money:back'+v+'">'+yen(v)+(n>1?'<small>× '+n+'</small>':'')+'</button>').join('')
+}
+// 拖动只改变预览。完整释放在钱箱或找零盘时才提交原有收银操作。
+{
+ const m=$('modal')
+ let moving=null,skip=null
+ function endCashDrag(){
+  if(!moving)return
+  moving.el.classList.remove('cashLifted')
+  moving.drop.classList.remove('cashCatch')
+  moving.ghost?.remove()
+  moving=null
+ }
+ m.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||moving)return
+  skip=null
+  const el=e.target.closest('.till .tenderBundle,.till .noteKey')
+  if(!el||el.disabled)return
+  const offer=el.classList.contains('tenderBundle')
+  const drop=m.querySelector(offer?'.receiveSlot':'.changeTray')
+  if(!drop)return
+  moving={el,drop,offer,id:e.pointerId,x:e.clientX,y:e.clientY}
+  el.setPointerCapture(e.pointerId)
+ })
+ const insideTray=(drop,e)=>{
+  const r=drop.getBoundingClientRect()
+  return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+ }
+ m.addEventListener('pointermove',e=>{
+  const a=moving
+  if(!a||e.pointerId!==a.id)return
+  if(!a.ghost){
+   if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<6)return
+   a.ghost=document.createElement('div')
+   a.ghost.className='flyingNote'
+   a.ghost.innerHTML=a.offer?a.el.innerHTML:cashLeaf(Number(a.el.dataset.act.slice(7)))
+   a.el.classList.add('cashLifted')
+   m.append(a.ghost)
+  }
+  a.ghost.style.left=e.clientX+'px';a.ghost.style.top=e.clientY+'px'
+  a.drop.classList.toggle('cashCatch',insideTray(a.drop,e))
+ })
+ m.addEventListener('pointerup',e=>{
+  const a=moving
+  if(!a||a.id!==e.pointerId)return
+  endCashDrag()
+  if(!a.ghost)return
+  skip=a.el
+  if(m.open&&m.contains(a.el)&&m.contains(a.drop)&&insideTray(a.drop,e))
+   cashAction(a.offer?'take':a.el.dataset.act.slice(6))
+ })
+ m.addEventListener('click',e=>{
+  if(skip?.contains(e.target)&&e.detail){skip=null;e.preventDefault();e.stopImmediatePropagation();return}
+  if(e.target.closest('.tenderBundle'))cashAction('take')
+ },true)
+ for(const name of ['lostpointercapture','pointercancel'])m.addEventListener(name,e=>{if(moving?.id===e.pointerId)endCashDrag()})
+ m.addEventListener('close',endCashDrag)
+ window.addEventListener('blur',endCashDrag)
+}
+
 function showTieDesk(){
  if(!order()||shift.stage!==2||!readyBouquet()||flowerDesk||$('modal').open)return
  const sale=order(),job=currentCommission(),recipe=craftResult(job).recipe
@@ -7859,18 +8524,18 @@ function showBill(){
  const thumb=document.createElement('canvas')
  thumb.width=thumb.height=240;thumb.getContext('2d').drawImage(photo,0,0,240,240)
  popup('收银台',counterSteps(5)+'<section class="slip till" data-sale="'+q.id+'"><div class="clientHead"><img alt="本单成品" src="'+thumb.toDataURL('image/jpeg',.9)+'"><div><small>第 '+g.day+' 天 · '+esc(q.who)+' · 第 '+q.no+' 单</small><h3>'+q.name+'</h3>'+requirement(job).slice(1).join(' · ')+'</div></div>'+
-  '<div class="billLines">'+pair('主花包 × 1',yen(price))+pair('按单扎花 · 设计费',yen(result.fee))+
+  '<div class="billLines">'+pair(q.name,yen(price))+pair('扎花与包装',yen(result.fee))+
   (thanks?pair(guest.choice==='card'?'花卡酬谢':'专属手作酬谢',yen(thanks)):'')+'</div>'+
   pair('顾客应付','<strong class="billAmount">'+yen(q.due)+'</strong>')+
   (q.reward?'<small class="rewardLine">'+awards.join(' · ')+'，另计入账</small>':'')+
   takeNotes(q)+'</section>')
 }
 function showDrawer(q){
- const cards=tenderValues.map(v=>'<button class="noteKey val'+v+'" data-act="money:n'+v+'" aria-label="找 '+v+' 元"><small>花间</small><b>¥'+v+'</b><span id="notes'+v+'"></span></button>').join('')
- popup('收银台 · 找零','<section class="till drawer" data-sale="'+q.id+'">'+
+ const cards=tenderValues.map(v=>'<button class="noteKey val'+v+'" data-act="money:n'+v+'" aria-label="找 '+v+' 元">'+flowerSeal+'<i>花间</i><b>¥'+v+'</b><span id="notes'+v+'"></span></button>').join('')
+ popup(q.change?'收银台 · 找零':'收银台 · 交花','<section class="till drawer" data-sale="'+q.id+'">'+
   '<div class="tillGuest"><span>'+esc(q.who)+' · '+esc(q.name)+'</span><b>第 '+q.no+' 单</b></div>'+
   '<div class="tillDisplay"><div><small>顾客应付</small><b>'+yen(q.due)+'</b></div><div><small>已收现金</small><b>'+yen(q.paid)+'</b></div><div><small>应找零钱</small><b>'+yen(q.change)+'</b></div></div>'+
-  (q.change?'<div class="cashKeys">'+cards+'</div><div class="countBox"><div><small>已选零钱</small><strong id="cashCount"></strong></div><div>'+button('money:undo','撤回一张','mini')+button('money:clear','清空','mini')+'</div></div>'+
+  (q.change?'<div class="cashKeys">'+cards+'</div><div id="changeTray" class="changeTray" aria-label="找零盘，点纸钞放回"></div><div class="countBox"><div><small>盘中零钱</small><strong id="cashCount"></strong></div><div>'+button('money:undo','撤回一张','mini')+button('money:clear','清空','mini')+'</div></div>'+
   '<div id="amountHint" aria-live="polite"></div>':'<div class="exactNote">客人刚好付了 '+yen(q.due)+'，可以直接交花。</div>')+
   '<div class="row tillActions">'+button('money:return','退回现金')+button('money:finish',q.change?'找零 '+yen(q.change)+' 并交花':'确认交花','main')+'</div></section>',false)
  updateDrawer(q)
@@ -7887,10 +8552,11 @@ function updateDrawer(q){
   key('n'+v).classList.toggle('picked',!!count)
   key('n'+v).disabled=gap<=0
  }
+ fanNotes()
  $('cashCount').textContent=yen(n)
  key('undo').disabled=key('clear').disabled=!n
  $('amountHint').className=gap<0?'overCount':gap?'':'balanced'
- $('amountHint').textContent=gap<0?'多选了 '+yen(-gap)+'，撤回后再试':gap?'还差 '+yen(gap)+'，点面额取零钱':'✓ 找零正确，可以把花和零钱交给客人了'
+ $('amountHint').textContent=gap<0?'多了 '+yen(-gap)+'，点盘中纸钞放回':gap?'还差 '+yen(gap)+(n?' · 点纸钞可放回':''):'✓ 刚好，可以交花'
 }
 function cashAction(op){
  const q=cashQuote(),el=$('modal').querySelector('.till')
@@ -7908,11 +8574,17 @@ function cashAction(op){
  }
  if(op==='finish'){
   if(countedCash()!==q.change)return
+  handedNotes.set(q,tenderValues.map(v=>[v,heldCash.notes.filter(x=>x===v).length]).filter(([,n])=>n))
   if(q.art)acceptSale(q)
   else collectBill(q)
   return
  }
  if(op==='clear')heldCash.notes=[]
+ else if(op.startsWith('back')){
+  const i=heldCash.notes.lastIndexOf(Number(op.slice(4)))
+  if(i<0)return
+  heldCash.notes.splice(i,1)
+ }
  else if(op==='undo')heldCash.notes.pop()
  else if(op[0]==='n'&&tenderValues.includes(Number(op.slice(1)))&&countedCash()<q.change)heldCash.notes.push(Number(op.slice(1)))
  else return
@@ -7926,17 +8598,18 @@ function finishTender(q){
  saveTill()
 }
 function tenderReceipt(q){
+ const change=handedNotes.get(q)
  return '<div class="tenderReceipt"><div>收现 '+yen(q.paid)+'　−　找零 '+yen(q.change)+'　＝　净收 '+yen(q.due)+'</div>'+
+  (change?.length?'<small class="ticketCount">找回　'+cashPrint(change)+'</small>':'')+
   (q.reward?'<small>另计奖励 '+yen(q.reward)+'</small>':'')+'</div>'
 }
 function paidNotice(q,stars){
- const sky=sceneClimate(),remaining=rackQty(shop(),specialSlot)
+ 
  sound("stamp")
- popup('结算完成','<section class="paidSlip"><div class="paidStamp"><span>✓</span><div><b>'+esc(q.who)+' 已取花</b><small>'+esc(q.name)+' · '+starsText(stars)+'</small></div></div>'+
+ popup('收款小票','<section class="paidSlip"><div class="paidStamp"><span>✓</span><div><b>'+esc(q.who)+' 已取花</b><small>'+esc(q.name)+' · '+starsText(stars)+'</small></div></div>'+
   thankYou(q,stars)+tenderReceipt(q)+pair('本单入账','<strong class="billAmount">'+yen(q.total)+'</strong>')+
-  '<div class="todayStrip"><b>第 '+g.day+' 天 · 营业小结</b>'+pair('已完成定制 '+shift.at+' / '+shop().orders.length+' 单','累计入账 '+yen(todayIncome()))+
-  '<small>含橱窗成交。店员和分店的收入在打烊时结算。</small>'+(sky.modern?'<div class="tillSky">'+weatherIcon(sky.sky)+watchNames[sky.watch]+' · '+sky.w+' '+sky.degrees+'°'+(shop()[standChoice]===indoorStand?'　'+flowers[sky.flower].name+'余 '+remaining+' 束':'')+'</div>':'')+'</div>'+
-  '<div class="row tillActions">'+button('close','回花店')+button('nextGuest','接待下一位','main')+'</div></section>')
+  '<div class="todayStrip">'+pair('已交付 '+shift.at+' / '+shop().orders.length+' 单','今日收银 '+yen(todayIncome()))+'</div>'+
+  '<div class="row tillActions">'+button('close','回到店内')+button('nextGuest','接待下一位','main')+'</div></section>')
 }
 
 function collectBill(q){
@@ -7962,6 +8635,7 @@ function collectBill(q){
 }
 
 function press(){ 
+ if(shift?.stage===DELIVERED)return turnDoorSign($('bottom').querySelector('.signButton'))
  if(sorting())return putBatchAt(selectedBatch)
  if(!shift||!order())return
  if(shift.stage===WAITING)return showRequest()
@@ -8138,23 +8812,100 @@ function freshThumbnails(ids){
  }
 }
 const flowerTile=k=>marketPhotos.has(k.id)?'<img alt="" class="bloom" src="'+marketPhotos.get(k.id)+'">':bloom(k)
-function shippingBox(id){
+// 货签沿木夹倾角排字。仅为每个字生成一次墨迹轮廓，不给每桶单独贴图。
+const stockInk=new Map()
+function stockGlyph(ch){
+ if(stockInk.has(ch))return stockInk.get(ch)
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=20
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ if(!c)return []
+ c.font='600 17px "Microsoft YaHei", sans-serif'
+ c.textAlign='center';c.textBaseline='middle';c.fillText(ch,10,10)
+ const data=c.getImageData(0,0,20,20).data,bars=[]
+ for(let y=0;y<20;y++)for(let x=0;x<20;){
+  const start=x
+  while(x<20&&data[4*(20*y+x)+3]>=105)x++
+  if(start===x){x++;continue}
+  const last=bars.find(b=>b[0]===start&&b[2]===x&&b[3]===y)
+  if(last)last[3]++;else bars.push([start,y,x,y+1])
+ }
+ stockInk.set(ch,bars)
+ return bars
+}
+function flowerTicket(id,qty,angle,crate=false){
+ const f=flowers[id],dark=crate?'#52402c':'#284d40',c=cos(angle),s=sin(angle)
+ const ink=(x,y)=>point(x,y*c+.006*s,-y*s+.006*c)
+ function mark(x,y,w,h,col){
+  face(ink(x,y),ink(x+w,y),ink(x+w,y+h),ink(x,y+h),col)
+ }
+ function label(value,x,y,size,step){
+  const k=size/20
+  for(const ch of value){
+   for(const [a,b,u,v] of stockGlyph(ch))mark(x+k*a,y-k*v,k*(u-a),k*(v-b),dark)
+   x+=step
+  }
+ }
+ box(0,-.011*s,-.011*c,.47,.194,.009,crate?'#896341':'#3c584b',0,0,-angle)
+ box(0,-.002*s,-.002*c,.45,.174,.008,'#ffefd0',0,0,-angle)
+ mark(-.21,-.072,.052,.144,f.color)
+ mark(-.137,-.01,.339,.004,'#cba87c')
+ label(f.name,-.14,.068,.075,.068)
+ if(qty!=null){
+  for(let i=0;i<6;i++)mark(-.129+i*.017,-.063,i%2?.01:.005,.039,dark)
+  const left=String(qty)+'份'
+  label(left,.191-.043*left.length,-.015,.061,.043)
+ }
+}
+function shippingBox(id,n=1){
  shadow(0,0,.72,.55)
  material('oak',()=>{
   box(0,.071,0,.94,.13,.59,'#765337')
-  for(let a of [-1,1]){
-   for(let b of [-1,1])box(a*.442,.245,b*.26,.044,.46,.057,'#955e34')
+  for(const a of [-1,1]){
+   for(const b of [-1,1])box(a*.427,.244,b*.246,.063,.462,.058,'#8b5c35')
    for(let k=0;k<3;k++){
-    box(0,.144+k*.122,a*.29,.958,.101,.034,['#b28351','#ba915e','#af7a46'][k])
-    box(a*.464,.144+k*.122,0,.021,.105,.54,'#ad804c')
+    box(0,.144+k*.122,a*.29,.958,.1,.034,['#b28351','#c59868','#b78650'][k])
+    box(a*.464,.144+k*.122,0,.023,.102,.54,'#ad804c')
    }
+   box(0,.454,a*.283,.95,.032,.056,'#d3a46c')
+   box(a*.454,.454,0,.048,.032,.519,'#c8945e')
   }
  })
- box(0,.268,.313,.25,.167,.016,'#fdf0d2')
- box(0,.274,.325,.178,.026,.009,flowers[id].color)
- for(const x of [-.22,.22]){
-  material('linen',()=>cyl(x,.46,0,.093,.17,.207,'#caa66a',12))
-  spray(id,x,.46,0,.115,.247,3,id+Math.round(x*50)+19)
+ material('metal',()=>{
+  for(const d of [-1,1])for(const x of [-.43,.43]){
+   for(const y of [.144,.388])box(x,y,.309*d,.018,.018,.005,'#675844',0,.33)
+  }
+ })
+ // 麻绳沿两道板缝压住护纸。下方留出花材的收货标签。
+ material('linen',()=>{
+  for(const d of [-1,1]){
+   const x=.343*d
+   for(const z of [-.313,.313])rod(x,.013,z,x+.005,.474,z,.008,'#dac08a',5)
+   rod(x+.005,.474,-.313,x+.005,.474,.313,.008,'#e4c68e',5)
+   box(x,.398,.321,.026,.029,.018,'#b99561',0,d*.36)
+   rod(x,.392,.326,x+.036*d,.33,.347,.005,'#d4b380',4)
+  }
+ })
+ group(0,.269,.327,0,1,()=>flowerTicket(id,n,0,true))
+ const bundles=n>12?3:n===1?1:2
+ for(let j=0;j<bundles;j++){
+  const x=bundles===3?(j-1)*.276:bundles===2?j*.422-.211:0
+  const z=bundles===3?(j===1?.092:-.067):0
+  const phase=id*.64+j
+  material('linen',()=>{
+   const fold=(i,t,push=0)=>{
+    const a=TAU*i/14+.12*j
+    const r=.068+(.097+.009*cos(7*a))*t+push
+    const h=.208+.031*cos(3*a+phase)-.05*sin(a+.4)
+    return point(x+r*cos(a),.332+h*t,z+r*sin(a))
+   }
+   for(let i=0;i<14;i++){
+    face(fold(i,0),fold(i,1),fold(i+1,1),fold(i+1,0),i%2?'#dfc598':'#edd6ae')
+    face(fold(i,.68,.004),fold(i,.735,.004),fold(i+1,.735,.004),fold(i+1,.68,.004),'#916039')
+    face(fold(i,.958,.001),fold(i,1,.001),fold(i+1,1,.001),fold(i+1,.958,.001),'#fff0cb')
+   }
+  })
+  spray(id,x,.437,z,.118,.264,Math.ceil(6/bundles),id+29+j*13)
  }
 }
 function trailingVine(x,y,z,l,seed){
@@ -8340,7 +9091,7 @@ function render3d(){
   const all=batchList(),ids=shelfIds(shop())
   all.forEach((i,j)=>{
    if(inCrate(i)||shift.stage===DELIVERED)
-    scene.push([model('freshBox:'+ids[i],()=>shippingBox(ids[i])),3.45+j%3,0,3.53-.67*Math.floor(j/3)])
+    scene.push([model('freshBox:'+ids[i]+':'+shop().buy[i],()=>shippingBox(ids[i],shop().buy[i])),3.45+j%3,0,3.53-.67*Math.floor(j/3)])
   })
  }
  const booth=!choose&&shop()[standChoice],sky=sceneClimate()
@@ -9229,7 +9980,7 @@ function planRead(){
 }
 // 进货和详细经营计划共用同一份草稿，确认前都不占用现金。
 function counterSteps(stage){
- return '<div class="counterSteps">'+['进货','开店','整理花','接单','扎花','结账'].map((n,i)=>'<span class="'+(i===stage?'current':i<stage?'complete':'')+'">'+n+'</span>').join('')+'</div>'
+ return '<div class="counterSteps">'+['进货','开店','整理花','订单','扎花','结账'].map((n,i)=>'<span class="'+(i===stage?'current':i<stage?'complete':'')+'">'+n+'</span>').join('')+'</div>'
 }
 
 // 扩建是单店的一次性投资。花廊沿用原有的进价、批次库存、报损和销售计算。
@@ -9312,19 +10063,12 @@ function mainFlower(s,m){
  return m.lines[i]?i:m.stand?.mode===indoorStand?specialSlot:wingCount(s)&&g.day%2===0?4+(Math.floor(g.day/2)-1)%wingCount(s):m.trend.pick
 }
 function featureMessage(s,m){
- if(mainFlower(s,m)===specialSlot){
-  const o=m.stand,job=commission(g.day,s.area,s.tier,0,o.id,guestFor(g.day,s))
-  $('leadOrder').textContent='限定首单 · '+requirement(job).join(' · ')
-  $('cartMargin').textContent='限定花在包装台取 · 未售当晚报损'
-  return
- }
- const j=mainFlower(s,m),k=m.lines[j],free=k.have+s.buy[j]-(s.deal?k.dealQ:0)
- const ready=free>0&&customerCount(g,s,k)>0
- const wish=commission(g.day,s.area,s.tier,0,k.id,guestFor(g.day,s))
- const lead=$('leadOrder')
- lead.textContent=ready?'首单意向 · '+requirement(wish).join(' · '):'这款暂无可接订单，首单将改用有货且有需求的花材'
- const margin=s.buy.reduce((t,q,i)=>t+q*(s.prices[i]-m.lines[i].cost),0)
- $('cartMargin').textContent='新货按标价售罄毛利 '+yen(margin)
+ const i=mainFlower(s,m),special=i===specialSlot
+ const k=special?m.stand:m.lines[i]
+ const ready=special||((k.have+s.buy[i]-(s.deal?k.dealQ:0))>0&&customerCount(g,s,k)>0)
+ const total=s.buy.reduce((n,x)=>n+x,0)+(m.stand?.quantity||0)
+ $('leadOrder').textContent=ready?'今日主推　'+flowers[k.id].name:'这款暂无可接单的花，可点其他花换主推'
+ $('cartMargin').textContent=total+' 份 · '+yen(m.spend)
 }
 function buyFlowers(){
  if(shift||choose||!shop())return
@@ -9335,19 +10079,23 @@ function morningMarket(){
  const s=deskPlan.stores[deskPlan.index],m=market(g,s),d=today(g.day)
  freshThumbnails(shelfIds(s).concat(d.modern?[d.flower]:[]))
  const rows=m.lines.map((k,i)=>{
-  const ordered=s.deal?k.dealQ:0
-  const want=needed(s,k,i,1)
-  const btn=(v,label)=>'<button aria-label="'+label+k.name+'一束" data-act="crate:'+v+i+'">'+(v==='p'?'＋':'−')+'</button>'
-  return '<div class="crateLine"><button class="heroFlower" data-act="feature:'+i+'" aria-label="主推'+k.name+'" aria-pressed="'+(mainFlower(s,m)===i)+'">'+flowerTile(k)+'</button><div class="crateDesc"><b>'+k.name+'</b><span>进 '+yen(k.cost)+' · 售 '+yen(s.prices[i])+' · '+(k.life+(s.cool?1:0))+' 天</span><small>存 '+k.have+' · 预计售 '+k.demand+(ordered?' · 团购 '+ordered:k.expired?' · 临期 '+k.expired:'')+'</small></div>'+
-   '<div class="crateQty">'+btn('m','少进')+'<input type="number" min="0" max="120" required step="1" inputmode="numeric" aria-label="'+k.name+'进货量" id="crate'+i+'" value="'+s.buy[i]+'">'+btn('p','多进')+'<small>建议进 '+want+' 束</small></div><b id="subtotal'+i+'"></b></div>'
+  const want=needed(s,k,i,1),life=k.life+(s.cool?1:0)
+  const btn=(v,label)=>'<button aria-label="'+label+k.name+'一份" data-act="crate:'+v+i+'">'+(v==='p'?'＋':'−')+'</button>'
+  const badge=(life===1?'当日花':life+' 天')+(k.expired?' · '+k.expired+' 份临期':s.deal&&k.dealQ?' · 预留 '+k.dealQ:'')
+  return '<div class="crateLine supplyRow"><button class="heroFlower" data-act="feature:'+i+'" aria-label="主推'+k.name+'" aria-pressed="'+(mainFlower(s,m)===i)+'">'+flowerTile(k)+'</button>'+
+   '<div class="crateDesc"><b>'+k.name+'</b><span>进 '+yen(k.cost)+' · 售 '+yen(s.prices[i])+'</span><small class="'+(life===1||k.expired?'shortLife':'')+'">余 '+k.have+' 份 · '+badge+'</small></div>'+
+   '<div class="crateQty">'+btn('m','少进')+'<input type="number" min="0" max="120" required step="1" inputmode="numeric" aria-label="'+k.name+'进货量" id="crate'+i+'" value="'+s.buy[i]+'">'+btn('p','多进')+'<small id="needTag'+i+'">建议 '+want+' 份</small></div><b id="subtotal'+i+'"></b></div>'
  }).join('')
- popup('花市进货','<section id="morning">'+counterSteps(0)+'<div class="marketSky">'+weatherIcon(d.sky)+'<div><strong>第 '+g.day+' 天 · '+areas[s.area].name+'　'+d.w+' '+d.degrees+'℃</strong><small>'+(d.festivalName?d.festivalName+' · ':'')+'热销 '+m.lines[m.trend.pick].name+' · '+footText(m.foot)+'</small></div></div>'+
-  dayRibbon(d)+shopProgress(s,true)+limitedCart(s,d)+'<div class="crateHead"><b>点花选今日主推</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div><div id="leadOrder"></div>'+
-  '<div class="morningLots">'+rows+'</div><div id="cartMargin"></div><div class="marketMoney"><span id="crateCost"></span><b id="crateTotal"></b></div><small id="crateHint" role="status"></small>'+
-  '<div class="marketActions">'+button('crate:more','定价与经营计划')+button('crate:buy','确认进货','main')+'</div></section>')
+ const more='<details class="extraStock" '+(m.stand||d.festivalName?'open':'')+'><summary>'+(d.festivalName?d.festivalName+'限定 · '+flowers[d.flower].name:'限定花材与扩店')+'</summary>'+limitedCart(s,d)+shopProgress(s,true)+'</details>'
+ popup('花市进货','<section id="morning" class="wholesale">'+counterSteps(0)+
+  '<div class="crateHead"><b>第 '+g.day+' 天 · '+areas[s.area].name+'</b><div>'+button('crate:none','清空','mini')+button('crate:fill','按需补货','mini')+'</div></div>'+
+  '<div class="tradeCaption"><span>点花选主推</span><b id="leadOrder"></b></div>'+
+  '<div class="morningLots">'+rows+'</div>'+more+
+  '<div class="tradeFoot"><div class="marketMoney"><span>进货单</span><b id="cartMargin"></b></div><div class="marketMoney overhead"><span id="crateCost"></span><b id="crateTotal"></b></div>'+
+  '<small id="crateHint" role="status"></small><div class="marketActions">'+button('crate:more','调价与预算')+button('crate:buy','确认进货','main')+'</div></div></section>')
  priceCart()
  const lots=$('morning').querySelector('.morningLots'),pick=lots.querySelector('[aria-pressed=true]')
- if(pick&&pick.getBoundingClientRect().bottom>lots.getBoundingClientRect().bottom)lots.scrollTop=lots.scrollHeight
+ if(pick&&pick.getBoundingClientRect().bottom>lots.getBoundingClientRect().bottom)lots.scrollTop=pick.offsetTop-lots.offsetTop-12
 }
 function priceCart(){
  if(!deskPlan||!$('morning'))return false
@@ -9356,18 +10104,25 @@ function priceCart(){
  if(valid)s.buy=inputs.map(el=>el.valueAsNumber)
  const m=market(g,s),{budget,message}=planStatus()
  if(valid)featureMessage(s,m)
- const problem=valid?message:'进货数量请填 0 到 120 之间的整数'
+ const retail=m.lines.some((k,i)=>k.have+s.buy[i]>(s.deal?k.dealQ:0)&&customerCount(g,s,k)>0)
+ const none=!retail&&m.stand?.mode!==indoorStand
+ const problem=!valid?'请填写 0 到 120 之间的整数':message||(none?'还没有能接单的花，请进货或点「按需补货」':'')
  const other=budget-m.total
  m.lines.forEach((k,i)=>{
   $('subtotal'+i).textContent=valid?yen(s.buy[i]*k.cost):'—'
+  const tag=$('needTag'+i),want=needed(s,k,i,1)
+  const gap=s.buy[i]-want
+  tag.textContent=valid?(gap?((gap>0?'超建议 ':'少于建议 ')+Math.abs(gap)+' 份'):'建议 '+want+' 份'):'检查数量'
+  tag.classList.toggle('shortLife',valid&&gap>0&&(k.life===1||k.expired>0))
   const box=inputs[i].parentElement
   box.firstElementChild.disabled=inputs[i].valueAsNumber<=0
   box.querySelector('button:last-of-type').disabled=inputs[i].valueAsNumber>=120
  })
- $('crateCost').textContent=valid?'花款 '+yen(m.spend)+' ＋ 固定及服务费 '+yen(m.total-m.spend):''
- $('crateTotal').textContent=valid?'本店 '+yen(m.total):'待确认'
+ if(!valid)$('cartMargin').textContent='待核对'
+ $('crateCost').textContent=valid?'租金、人工等 '+yen(m.total-m.spend):''
+ $('crateTotal').textContent=valid?'本店共 '+yen(m.total):''
  $('crateHint').className=problem?'bad':''
- $('crateHint').textContent=problem||((m.stand?'含'+salesChannels[m.stand.mode]+'花款。':'')+(other?'其他店预留 '+yen(other)+'。':'')+'全店扣款后还剩 '+yen(g.cash-budget)+'。一份主花包做一束，含配花和包装。')
+ $('crateHint').textContent=problem||((other?'其他店预留 '+yen(other)+' · ':'')+'剩余现金 '+yen(g.cash-budget)+'　每份可扎一束')
  $('morning').querySelector('[data-act="crate:buy"]').disabled=!!problem
  return !problem
 }
@@ -9396,7 +10151,7 @@ function changeCart(op){
   m.lines.forEach((k,i)=>$('crate'+i).value=op==='fill'?needed(s,k,i,1):0)
  }else if(/^[pm][0-6]$/.test(op)){
   const el=$('crate'+op[1])
-  el.value=clamp((Number(el.value)||0)+(op[0]==='p'?1:-1),0,120)
+  el.value=clamp((Number(el.value)||0)+(op[0]==='p'?1:-1),0,120);sound("leaf")
  }
  priceCart()
 }
@@ -9769,7 +10524,8 @@ function chain(){
  popup('我的连锁花店','<p>在任意三个商圈开店，让所有门店在同一天盈利。'+(g.won?'已完成！':'')+'</p>'+button('network','查看连锁总览','wide')+g.shops.map((s,i)=>'<div class="card">'+pair(areas[s.area].name,tiers[s.tier].name)+pair('口碑 '+s.rep+' · 累计利润',delta(s.total))+pair('设计投入',yen(s.layout?.spent||0))+pair('本店预算 / 预估利润',yen(market(g,s).total)+' / '+delta(outlook(s).profit))+'<div class="row">'+button('visit:'+i,i===active?'当前门店':'去这家店','mini')+button('branchPlan:'+i,'经营计划','mini main')+button('transfer:'+i,'转让','mini')+'</div></div>').join('')+button('add','＋ 选址开分店','wide',!hasLot()))
 }
 function help(){
- popup('怎么玩','<p><b>亲手经营一天。</b> 每家店累计营业 1、3、6 天后，可以在花市花游戏币扩建，每次多一架新花。签约租店后，在花市调整进货量，点「确认进货」再开门。在花市点花选今日主推，合适的首位客人会订这一款。开门后可给新花摘叶、斜剪、补水，延长一天花期。也可直接拖到同名花架，或选中花材再点花架。摆好花才会有客人进店。</p><p><b>接单和扎花。</b> 看订单，点「接下订单」。去花架取一份主花包，再到包装台逐枝插花、选配花和包装纸。按单配齐后包好，轻拉缎带或点三下，慢慢系好蝴蝶结。去收银台核对小票，收下现金后点钱箱里的面额找零。可撤回、清空，也可退回现金重新收。找对后交花，才计入收入。客人付整款时直接交花。最后一单完成后自动显示当天营业总结。每单消耗一份主花包，辅材已含。三单全中另有奖励。</p><p><b>花店手记。</b>亲自营业时，首单点「聊一聊」听客人的来意。系蝴蝶结前可选花卡或专属手作。手作三项全中才有额外酬谢。节日当天酬谢三倍，店员代营不会代接约定。回「顾客评价」给熟客回信，在「花店手记」查预约、来信和最近的来访。</p><p><b>先选地段和定位。</b> 点「选址测算」比较不同商圈的成本和利润。社区和大学城适合大众花束，商街和写字楼适合精品，澜庭湾和星港广场适合高端花艺。</p><p><b>四季花历。</b> 每 7 天换季，点「四季花历」查看未来五天。雨雪影响到店客流，同城订单变多。酷暑让常规新货的花期缩短一天，最短一天。带「季」的花进价降低 11%，需求提高 13%。</p><p><b>限定花摊。</b> 春樱花枝、夏荷花、秋金桂、冬红山茶。开门前在经营计划选花摊、花车或同城预订，也可不开摊。每天单独选，卖不完按进价报损，花摊不占常规库存，也不受冷藏和推广影响。自由插花可用当季花，换季后可一键换掉草稿里的过季花。</p><p><b>定价与经营计划。</b> 按门店调整进货和售价，比较利润与现金。库存优先留给团购，推广只增加零售客流，冷藏只延长新货花期。团购有配送包装费，推广成本按店型计算。试价按钮会按新售价同步调整进货，可撤回。保存时会一起应用各店计划，并回到当前选中的店。</p><p><b>每日挑战。</b> 观察当天商圈行情和主推花。完成目标可让本店次日零售需求增加 8%，连续两天增加 12%，三天及以上增加 16%。定制、团购和店员销售都算入主推花束数。缺货、报损和评价会改变口碑，口碑影响后续客流。</p><p><b>选择经营方式。</b> 「店员代营」直接结算所有门店。选「确认进货」后开门可在当前店赚定制奖励、卖橱窗作品，其他门店照常由店员经营。中途想结束时可点「交班 / 打烊」交给店员。</p><p><b>设计花店。</b> 开店前或营业中都能设计。点「保存当前布局」给设计命名，到「方案」页随时套用或更新。方案保存在当前浏览器，分店通用，每家店按已有家具和材质单独算差价。移动家具免费，材质和摆件首次购置使用游戏币，费用从现金中扣除，不计入日常经营利润。编辑时营业暂停，点击应用才生效。平均动线按四组花架各走一次，计算收银、取花、包装、收银的平均距离。</p><p>点花架、包装台或收银台可自动走过去。也可用 WASD 或方向键移动，按 E 互动、空格系结。看订单和扎花时暂停计时，手作速度和花结会影响奖励。店员会处理其余散客。</p><p><b>自由插花。</b> 拖花头换位置，搭配花纸、缎带或花盒。营业时每天最多试卖 3 束，谈妥后计入花款与材料成本。点顾客心愿查看主花、花型和包装，三项全部满足后成交会多收设计费。可在顾客评价里回复游戏顾客，或制作花束卡分享给好友。</p><p><b>次日营业前</b>可以改售价、进货量，选择亲自经营哪一家，或开新店。其他门店同步营业。周末、雨天、节日、口碑都会改变需求。</p><p>拖动旋转视角，滚轮缩放。点菜单「音乐与音效」或花艺台的 ♫ 可分别调音量。点顶部收入、评价或连锁总览可暂停查看经营看板，最近 30 天的报表自动保存在当前浏览器。</p>'+button('close','继续游戏','main wide'))
+ const steps=[['进货','看花期、存货和进价，点花选主推，用 ＋ 和 − 调整份数。'],['开店','核对到货单，上滑翻开门牌。'],['整理花','捋去底叶，斜剪枝脚，补水后拖到同名花架。'],['订单','记下主花枝数、配花和包装纸。接单后到对应花架取花。'],['扎花','去包装台逐枝插好，核对要求，折好花纸，拉紧缎带。'],['结账','收现金，按面额找零，再把花交给顾客。最后一单结束后看当天对账单。']]
+ popup('花店的一天','<div class="shiftGuide">'+steps.map(([n,t],i)=>'<div><b>0'+(i+1)+'　'+n+'</b><span>'+t+'</span></div>').join('')+'</div><small>日常零售由店员处理，亲手接的定制单逐笔收银。点右上角菜单查看店务和账本。</small><div class="row">'+button('close','回到花店','main')+'</div>')
 }
 function books(){
  dashboard('income',shift?g.day:g.records[0]?.day||g.day)
@@ -9778,6 +10534,21 @@ const resale=s=>Math.floor(areas[s.area].entry*.5+tiers[s.tier].fit*.2+s.stock.f
 document.addEventListener('change',e=>{
  if(e.target.id==='ledgerDay')return dashboard(ledgerTab,Number(e.target.value))
  if(e.target.id==='district'){slot=Number(e.target.value);stageView()}
+})
+// 拖动花材后，部分触屏会漏掉下一次轻点。仅补发仍在原批次、尚未触发的操作。
+$('bottom').addEventListener('pointerup',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary||!sorting()||dragBatch||hero.goal||$('modal').open)return
+ const control=e.target.closest('.sortingPad .stemActions [data-act]')
+ if(!control||!control.contains(document.elementFromPoint(e.clientX,e.clientY)))return
+ const i=selectedBatch,session=shift
+ let clicked=false
+ const received=()=>{clicked=true}
+ control.addEventListener('click',received,{once:true})
+ setTimeout(()=>{
+  control.removeEventListener('click',received)
+  if(clicked||!control.isConnected||hero.goal||shift!==session||i!==selectedBatch||!inCrate(i)||$('modal').open||document.hidden)return
+  control.click()
+ },120)
 })
 // 有些触屏浏览器在拉动丝带后只发 pointerup，吞掉紧接着的一次 click。
 // 若已开始走动、切换订单或打开别的界面，绝不再次发起交花动作。
@@ -9800,6 +10571,7 @@ document.addEventListener('click',e=>{
  if(heldCash)return
  if(a==='mixer'&&!pointer)return floristAudio.panel()
  if(a==='sound')return floristAudio.toggle()
+ if(b.closest('.shopMenu'))m.close()
  if(a==='listen')return sound(['place','wrap','cash'][i])
  if(a==='close'){m.close();return}
  if(a.startsWith('gift'))return giftAction(a)
@@ -9818,6 +10590,7 @@ document.addEventListener('click',e=>{
  case 'fold':b.textContent=$('tools').classList.toggle('expanded')?'收起':'更多';return
  case 'forecast':return openCalendar()
  case 'pace':return choosePace(no)
+ case 'quickShelf':return directShelf(i)
  case 'care':return prepareStems(i)
  case 'seasonSample':m.close();return showSpecimen(i)
  case 'seasonArt':m.close();return openArt()
@@ -9833,7 +10606,7 @@ document.addEventListener('click',e=>{
  case 'shareOrder':case 'shareArt':return shareReview(a==='shareArt',i)
  case 'craft':return openFlowerDesk()
  case 'design':return designOpen()
- case 'menu':return popup('游戏暂停','<p>第 '+g.day+' 天 · '+g.shops.length+' 间门店 · '+(saved?'本机自动存档':'无法写入存档')+'</p><div class="pauseGrid">'+button('help','玩法')+button('letters','花店手记')+button('books','经营看板')+button('mixer','♫ 音乐与音效')+button('reset','重开','red')+'</div><div class="row">'+button('close','继续游戏','main')+'</div>')
+ case 'menu':return storePause()
  case 'help':return help()
  case 'books':return books()
  case 'income':case 'ratings':case 'network':return dashboard(a)
@@ -9865,7 +10638,7 @@ document.addEventListener('click',e=>{
  case 'pauseGarden':return gardenBreak()
  case 'greet':return greetVisitor()
  case 'acceptOrder':return takeRequest(i)
- case 'doors':return openDoors()
+ case 'doors':return turnDoorSign(b)
  case 'batch':return selectBatch(i)
  case 'walk':
   if(choose)return note('先选商圈和档次，签约后就能进货')
@@ -9899,6 +10672,7 @@ document.addEventListener('click',e=>{
 if(order()&&[2,3,AT_TILL].includes(shift.stage)&&!readyBouquet()){
  shift.stage=1;shift.ribbon=false
 }
+if(sorting())selectedBatch=batchList().find(i=>inCrate(i)&&isTended(g,shop(),i))??selectedBatch
 stageView();restoreTill()
 if(shift?.stage===WAITING&&order()){beginBrowse();hud()}
 if(shift&&!preparing()&&!order())settleDay()
