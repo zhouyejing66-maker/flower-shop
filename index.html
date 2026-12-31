@@ -2014,6 +2014,47 @@ button[data-act='insert:1']{touch-action:none;-webkit-touch-callout:none;user-se
 .promFlowers button.suggested small{color:#1f5336}
 @media(max-height:600px){.promFlowers button small{display:none}}
 @media(max-width:370px){.promCopy small{font-size:10px}.promFlowers button small{font-size:10px}}
+#overlay #tools .viewTabs{display:flex;order:-4;align-items:center;background:#fffcf2f7;border:1px solid #f2e9d6;border-radius:24px;padding:3px;box-shadow:0 3px 12px #30231425}
+#overlay #tools .viewTabs button[data-act]{display:block!important;border:none;background:transparent;box-shadow:none;border-radius:20px;min-height:34px;font-size:13px;padding:6px 14px;color:#4c594b}
+#overlay #tools .viewTabs button[aria-pressed=true]{background:#304f40;color:#fffcf2}
+#overlay #tools:has(.viewTabs){align-items:center;gap:8px;max-width:96vw}
+#overlay #tools:has(.viewTabs) button[data-act=greet]{border-radius:24px;background:#fffcf2f7;color:#304f40;border-color:#efe8d6}
+#bottom .promenade.picker6{width:min(620px,94vw)}
+.promTop .roamCtl{display:flex;gap:6px;align-items:center}
+.roamCtl button{white-space:nowrap;min-height:41px;border-radius:10px;padding:8px 12px}
+.roamCtl button[hidden]{display:none!important}
+.roamCtl [data-act=roam]{color:#2d5343;background:#e6eddf;border-color:#c6d6c4}
+.roamCtl [data-act=putStem]{background:none;color:#785634;border-color:#dacbb6}
+.picker6 .promCopy{min-width:0}
+.picker6 .promCopy b,.picker6 .promCopy small{line-height:1.45}
+#tap{box-shadow:0 0 0 3px #50694f70,0 0 10px #fff8da91;background:#fdf7e959}
+@media(max-width:610px){
+ .picker6 .promNum{display:none}
+ .picker6 .promTop{gap:4px}
+ .roamCtl button{padding:7px 9px;font-size:13px}
+ #overlay #tools .viewTabs button[data-act]{padding:6px 13px}
+}
+@media(max-width:392px),(max-height:490px){
+ .roamCtl button{padding:6px 7px;font-size:12px;min-height:38px}
+ .promTop .roamCtl{gap:4px}
+ .picker6 .promCopy b{font-size:13px}
+ .picker6 .promCopy small{font-size:11px}
+}
+@media(max-width:360px){
+ .picker6 .promCopy b{font-size:12px}
+ .picker6 .promCopy small{font-size:10px}
+ .picker6 .promTop:has([data-act=putStem]:not([hidden])){flex-wrap:wrap}
+ .picker6 .promTop:has([data-act=putStem]:not([hidden])) .promCopy{display:flex;align-items:baseline;justify-content:space-between;flex-basis:100%}
+ .picker6 .promTop:has([data-act=putStem]:not([hidden])) .roamCtl{width:100%}
+ .picker6 .roamCtl button{flex:1}
+}
+@media(max-height:470px){
+ #bottom .promenade.picker6{width:min(96vw,790px)}
+ .picker6 .promNum,.picker6 .promCopy small{display:none}
+ .picker6 .promFlowers{flex:1}
+ .picker6 .promTop{flex:1.2}
+ #strollWord{max-width:min(205px,47vw)}
+}
 </style></head><body>
 <canvas id="view" aria-label="三维花店，点击地面走动，点击花架、包装台和收银台操作"></canvas>
 <div id="overlay"><div id="labels"></div><div id="heads"></div><div id="tools"></div><div id="side"></div><div id="bottom"></div><div id="hint">拖动旋转 · 滚轮缩放</div><div id="tap" hidden></div></div><canvas id="blueprint" hidden></canvas><div id="designer" hidden></div><div id="toast" hidden></div>
@@ -2505,6 +2546,8 @@ function prog(vertex,fragment){
  return p
 }
 const sunShader=`
+uniform vec2 facing;
+vec3 turn(vec3 p){return vec3(p.x*facing.x+p.z*facing.y,p.y,p.z*facing.x-p.x*facing.y);}
 uniform vec4 sunFocus;
 vec3 lightSpace(vec3 a){
  a-=sunFocus.xyz;
@@ -2520,7 +2563,7 @@ varying vec3 coord;
 varying vec3 place;
 `+sunShader+`
 void main(){
- vec4 a=vec4(pos+shift,1.);
+ vec4 a=vec4(turn(pos)+shift,1.);
  gl_Position=vec4(dot(hor,a),dot(ver,a),dot(dep,a),1.+dot(dep,a)*1.5);
  coord=lightSpace(a.xyz)*.5+.5;
  paint=pigment;
@@ -2532,6 +2575,8 @@ varying vec4 paint;
 varying vec3 coord;
 varying vec3 place;
 uniform sampler2D sun;
+uniform sampler2D movingSun;
+uniform bool movingOn;
 uniform sampler2D grain;
 uniform float dusk,viewMode,lightMode,venue,shopEdge;
 uniform vec4 climate;
@@ -2544,6 +2589,7 @@ float shade(vec2 p){
  vec2 d=texture2D(sun,p).xy;
  return step(d.x+d.y/255.+(sunFocus.w<1.?.00051:sunFocus.w<4.?.00031:.00104),coord.z);
 }
+float personShade(vec2 p){vec2 d=texture2D(movingSun,p).xy;return step(d.x+d.y/255.+.00145,coord.z);}
 float rectDist(vec2 p,vec2 c,vec2 r){return length(max(abs(p-c)-r,0.));}
 void main(){
  if(viewMode>.5&&dot(place.xz-furnishing[0].xy,furnishing[0].zw)>1.59&&place.y>.06)discard;
@@ -2559,6 +2605,11 @@ void main(){
   shadow=shade(coord.xy+e)+shade(coord.xy-e)+shade(coord.xy+vec2(-e.x,e.y))+shade(coord.xy+vec2(e.x,-e.y));
   shadow+=shade(coord.xy+vec2(0.,e.y))+shade(coord.xy-vec2(0.,e.y))+shade(coord.xy+vec2(e.x,0.))+shade(coord.xy-vec2(e.x,0.));
   shadow=(shadow+2.*shade(coord.xy))*(1.-smoothstep(.4,.492,edge))*.1;
+  if(movingOn&&height<2.46&&place.z> -4.){
+   vec2 o=vec2(.00053,.00053);
+   float soft=(personShade(coord.xy+o)+personShade(coord.xy-o)+personShade(coord.xy+vec2(o.x,-o.y))+personShade(coord.xy+vec2(-o.x,o.y)))*.25;
+   shadow=max(shadow,soft*(1.-smoothstep(.4,.492,edge)));
+  }
  }
  vec2 q=uv+vec2(.45,-.65)*height;
  float sunPatch=smoothstep(.09,.26,abs(fract((q.x+.21*q.y)*.22)-.5));
@@ -2824,7 +2875,7 @@ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
 gl.activeTexture(gl.TEXTURE0)
 gl.useProgram(mainP);gl.uniform1i(gl.getUniformLocation(mainP,'grain'),1)
-const depthP=prog('attribute vec3 pos;uniform vec3 shift;'+sunShader+'void main(){gl_Position=vec4(lightSpace(pos+shift),1.);}',
+const depthP=prog('attribute vec3 pos;uniform vec3 shift;'+sunShader+'void main(){gl_Position=vec4(lightSpace(turn(pos)+shift),1.);}',
  'precision highp float;void main(){float v=gl_FragCoord.z*255.;gl_FragColor=vec4(floor(v)/255.,fract(v),0.,1.);}')
 const depthFb=gl.createFramebuffer(),texture=gl.createTexture(),renderBuf=gl.createRenderbuffer(),res=2048
 gl.bindFramebuffer(gl.FRAMEBUFFER,depthFb)
@@ -2945,24 +2996,36 @@ function build(fn){
  return {v,count,extra}
 }
 let frameShop=false,trackingX=0
+let guestView=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1
+function syncViews(){
+ const view=guestView
+ $('tools').querySelectorAll('.viewTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(view===i)))
+}
+function changeView(i){
+ if(!stroll||![0,1,2].includes(i))return
+ guestView=i;syncViews()
+ if(lessMotion.matches)glideLens(3)
+}
 let closeup=-1,center=[0,0,0],environment,cam=.135,pitch=.49,zoom=1.075,scale=1,floorY=0,hw,hh,X,Y,Z
+let walkTime=0,walkFrames=0,walkQuality=1
 function camera(){
  const c=cos(cam),s=sin(cam),h=sin(pitch),f=cos(pitch)
  hw=innerWidth/2;hh=innerHeight/2
  const detail=flowerDesk||closeup>=0
- const pix=Math.min(detail?2:1.75,Math.max(devicePixelRatio,detail?1.35:1.18),Math.sqrt((detail?3160000:2680000)/(innerWidth*innerHeight)))
+ const basePix=Math.min(detail?2:1.75,Math.max(devicePixelRatio,detail?1.35:1.18),Math.sqrt((detail?3160000:2680000)/(innerWidth*innerHeight)))
+ const pix=stroll&&!studio&&!detail?Math.max(Math.min(1,basePix),basePix*walkQuality):basePix
  if(cv.width!==Math.round(innerWidth*pix)||cv.height!==Math.round(innerHeight*pix)){cv.width=Math.round(innerWidth*pix);cv.height=Math.round(innerHeight*pix)}
  if(flowerDesk)return benchCamera()
  if(studio){center=[0,0,0];return planCamera()}
  const narrow=innerWidth<=700&&innerHeight>=innerWidth&&closeup<0
  const top=narrow?(choose?168:preparing()?120:150):innerWidth<680?110:68,bottom=narrow?(choose?115:sorting()?173:92):innerWidth<680?144:sorting()?175:96
  const extra=openBays()*bayWidth
- const tracking=narrow&&order()&&!frameShop
- const span=tracking?Math.min(12,Math.max(9,innerWidth/39)):(narrow&&frameShop?12.75:narrow?11.8:12.8)+extra
+ const tracking=narrow&&order()&&!(stroll?guestView===0:frameShop)
+ const span=tracking?Math.min(12,Math.max(9,innerWidth/39)):(narrow&&(stroll?guestView===0:frameShop)?12.75:narrow?11.8:12.8)+extra
  scale=Math.min((innerWidth-(narrow?26:extra?Math.min(190,innerWidth*.18):44))/(span*c+8.1*Math.abs(s)),(innerHeight-top-bottom)/(h*(8.45*c+(12.1+extra)*Math.abs(s))+3.65*f))*zoom
  scale=Math.max(scale,extra?12:18)
  if(!narrow&&closeup<0&&[2,4].includes(areas[choose?slot:shop().area]?.venue))scale*=.949
- floorY=(top+innerHeight-bottom)/2+1.55*f*scale-(narrow&&frameShop&&order()?innerHeight*.047:0)
+ floorY=(top+innerHeight-bottom)/2+1.55*f*scale-(narrow&&(stroll?guestView===0:frameShop)&&order()?innerHeight*.047:0)
  center=closeup<0?[tracking?trackingX:extra*.5,0,0]:[rackAnchor(closeup).x,1.18,rackAnchor(closeup).z]
  if(closeup<0&&lens.mix>.001&&!studio&&!flowerDesk){
   const k=lens.mix
@@ -2970,6 +3033,12 @@ function camera(){
   scale+=(Math.min(innerWidth/(stroll?7.6:6.9),innerHeight/(stroll?6.8:5.45))*zoom-scale)*k
   scale*=1+lens.detail*.31
   floorY+=((innerHeight+(narrow?(shift?.stage===DELIVERED?74:25):0))*.5+1.03*f*scale-floorY)*k
+  if(lens.near>.001){
+   const height=innerHeight,low=narrow&&height<751,focus=Math.min(innerWidth/1.92,height/(height<500?3.55:3.24))*clamp(zoom,.86,1.22)
+   const size=low?Math.min(focus,Math.max(95,(height-(innerWidth<=360?355:333))/2.04)):focus
+   scale+=(size-scale)*lens.near
+   floorY+=(height*.5-(low?9:narrow?32:height<500?43:60)+1.04*f*size-floorY)*lens.near
+  }
  }
  if(closeup>=0){scale=Math.min(innerWidth/3.28,innerHeight/2.93)*zoom;floorY=hh+36}
  X=[scale*c/hw,0,-scale*s/hw,0]
@@ -2985,34 +3054,88 @@ function ground(x,y){
  const b=(y-hh)/scale,h=sin(pitch),f=cos(pitch),t=1.5/44
  const p=(b-(floorY-hh)/scale)/(h+b*f*t)
  const a=(x-hw)*(1-f*p*t)/scale
- return [center[0]+a*cos(cam)+p*sin(cam),p*cos(cam)-a*sin(cam)]
+ return [(studio?0:center[0])+a*cos(cam)+p*sin(cam),(studio?0:center[2])+p*cos(cam)-a*sin(cam)]
 }
-function paint(scene,dusk){
+// 店里固定陈列只烘焙一次阴影，人物和随身花材单独投影。
+const uniforms=new Map()
+function locationFor(p,key){
+ let names=uniforms.get(p)
+ if(!names)uniforms.set(p,names=new Map())
+ if(!names.has(key))names.set(key,gl.getUniformLocation(p,key))
+ return names.get(key)
+}
+const movingRes=1024
+function movingShadows(){
+ const fb=gl.createFramebuffer(),tex=gl.createTexture(),depth=gl.createRenderbuffer()
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,movingRes,movingRes,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)
+ for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0)
+ gl.bindRenderbuffer(gl.RENDERBUFFER,depth)
+ gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,movingRes,movingRes)
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth)
+ const ready=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0)
+ gl.useProgram(mainP);gl.uniform1i(locationFor(mainP,'movingSun'),ready?2:0)
+ return ready?fb:null
+}
+const actorFb=movingShadows()
+let sunLayout=null
+function sameLayout(scene,n){
+ if(!sunLayout||sunLayout.length!==n)return false
+ for(let j=0;j<n;j++){
+  const a=scene[j],b=sunLayout[j]
+  if(a[0]!==b[0]||a[1]!==b[1]||a[2]!==b[2]||a[3]!==b[3])return false
+ }
+ return true
+}
+function onCamera(x,y,z,r){
+ const w=1+1.5*(x*Z[0]+y*Z[1]+z*Z[2]+Z[3])+r*.035
+ return Math.abs(x*X[0]+z*X[2]+X[3])<=w+r*scale/hw&&Math.abs(x*Y[0]+y*Y[1]+z*Y[2]+Y[3])<=w+r*scale/hh
+}
+function paint(scene,dusk,staticEnd=0){
  const focus=flowerDesk?[0,.37,0,.86]:closeup>=0?[...center,3.12]:[openBays()*bayWidth*.5,0,0,10.6+openBays()*1.42]
- const draw=(p,alpha=false)=>{
-  gl.uniform4fv(gl.getUniformLocation(p,'sunFocus'),focus)
-  let u=gl.getUniformLocation(p,'shift')
-  for(let [o,x=0,y=0,z=0] of scene){
-   if(alpha&&!o.extra)continue
+ const draw=(p,alpha=false,from=0,to=scene.length)=>{
+  gl.uniform4fv(locationFor(p,'sunFocus'),focus)
+  const u=locationFor(p,'shift'),turn=locationFor(p,'facing')
+  let lastAngle=null
+  for(let j=from;j<to;j++){
+   const [o,x=0,y=0,z=0,angle=0]=scene[j]
+   if(alpha?!o.extra:!o.count)continue
+   if(staticEnd&&p===mainP&&j>0&&o.count&&!onCamera(x,y+1,z,j<staticEnd?2.85:1.95))continue
+   if(lastAngle!==angle){gl.uniform2f(turn,cos(angle),sin(angle));lastAngle=angle}
    gl.uniform3f(u,x,y,z);gl.bindBuffer(gl.ARRAY_BUFFER,o.v)
    gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0)
    if(p===mainP)gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,12)
    gl.drawArrays(gl.TRIANGLES,alpha?o.count:0,alpha?o.extra:o.count)
   }
  }
- gl.bindFramebuffer(gl.FRAMEBUFFER,depthFb);gl.viewport(0,0,res,res);gl.clearColor(1,1,1,1)
- gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(depthP);gl.disableVertexAttribArray(1);draw(depthP)
+ const split=actorFb&&staticEnd>0&&!flowerDesk&&!studio&&closeup<0
+ gl.clearColor(1,1,1,1);gl.useProgram(depthP);gl.disableVertexAttribArray(1)
+ if(!split||!sameLayout(scene,staticEnd)){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,depthFb);gl.viewport(0,0,res,res)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  draw(depthP,false,0,split?staticEnd:scene.length)
+  sunLayout=split?scene.slice(0,staticEnd):null
+ }
+ if(split){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,actorFb);gl.viewport(0,0,movingRes,movingRes)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  draw(depthP,false,staticEnd)
+ }
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height)
  const sky=sceneClimate()
  gl.clearColor(...(flowerDesk?[.86,.864,.766]:[[.86,.864,.766],[.79,.82,.79],[.65,.73,.77],[.54,.63,.7],[.86,.89,.91],[.92,.864,.716]][sky.sky]),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- gl.useProgram(mainP);gl.uniform4fv(gl.getUniformLocation(mainP,'hor'),X);gl.uniform4fv(gl.getUniformLocation(mainP,'ver'),Y);gl.uniform4fv(gl.getUniformLocation(mainP,'dep'),Z);gl.uniform1f(gl.getUniformLocation(mainP,'dusk'),dusk)
- gl.uniform1f(gl.getUniformLocation(mainP,'viewMode'),flowerDesk||closeup<0?0:1)
- gl.uniform1f(gl.getUniformLocation(mainP,'lightMode'),plan.light)
- gl.uniform1f(gl.getUniformLocation(mainP,'venue'),areas[choose?slot:shop().area]?.venue||0)
- gl.uniform1f(gl.getUniformLocation(mainP,'shopEdge'),6.12+openBays()*bayWidth)
- gl.uniform4f(gl.getUniformLocation(mainP,'climate'),sky.season||0,sky.sky,gameTime,sky.light)
- gl.uniform2f(gl.getUniformLocation(mainP,'layoutGrid'),studio?gridStep:0,Math.min(.03,1.06/scale))
- if(studio)gl.uniform4fv(gl.getUniformLocation(mainP,'layoutBounds'),room)
+ gl.useProgram(mainP);gl.uniform4fv(locationFor(mainP,'hor'),X);gl.uniform4fv(locationFor(mainP,'ver'),Y);gl.uniform4fv(locationFor(mainP,'dep'),Z);gl.uniform1f(locationFor(mainP,'dusk'),dusk)
+ gl.uniform1i(locationFor(mainP,'movingOn'),split?1:0)
+ gl.uniform1f(locationFor(mainP,'viewMode'),flowerDesk||closeup<0?0:1)
+ gl.uniform1f(locationFor(mainP,'lightMode'),plan.light)
+ gl.uniform1f(locationFor(mainP,'venue'),areas[choose?slot:shop().area]?.venue||0)
+ gl.uniform1f(locationFor(mainP,'shopEdge'),6.12+openBays()*bayWidth)
+ gl.uniform4f(locationFor(mainP,'climate'),sky.season||0,sky.sky,gameTime,sky.light)
+ gl.uniform2f(locationFor(mainP,'layoutGrid'),studio?gridStep:0,Math.min(.03,1.06/scale))
+ if(studio)gl.uniform4fv(locationFor(mainP,'layoutBounds'),room)
  const locs=(studio?.hover||plan).items.slice(0,6).flatMap((o,i)=>{
   const q=footprint(studio?.hover||plan,i)
   return [o.x,o.z,(q[2]-q[0])*.467,(q[3]-q[1])*.467]
@@ -3021,7 +3144,7 @@ function paint(scene,dusk){
   const a=rackAnchor(closeup)
   locs.splice(0,4,a.x,a.z,sin(a.r*PI/2),cos(a.r*PI/2))
  }
- gl.uniform4fv(gl.getUniformLocation(mainP,'furnishing[0]'),locs)
+ gl.uniform4fv(locationFor(mainP,'furnishing[0]'),locs)
  gl.enableVertexAttribArray(1);draw(mainP)
  gl.depthMask(false);gl.enable(gl.BLEND);draw(mainP,true);gl.disable(gl.BLEND);gl.depthMask(true)
 }
@@ -4751,7 +4874,11 @@ function actor(style,walk,time,holding,work,bare=false,recipe=null){
     }
   }
   group(0,0,0,0,stature,()=>{
-    const hip=-.027*walk*walk+.003*Math.sin(time*2+style), sample=posing&&!apron&&bare, gripY=sample?1.02+.202*work:1.007+active*.085, gripZ=sample?.32-.076*work:.31+.058*active
+    const hip=-.027*walk*walk+.003*Math.sin(time*2+style), sample=posing&&!apron&&bare, 
+      lift=sample?Math.max(0,Math.min(1,work)):0,smell=lift*lift,
+      gripY=sample?1.124+.10*lift-.031*Math.sin(Math.PI*lift):1.007+active*.085,
+      gripZ=sample?.535-.293*lift+.039*smell:.31+.058*active,
+      gripX=sample?.025-.061*lift:0
     const shoulder=male?.202:.176
     for(const d of [-1,1]){
       const step=walk*d, sx=d*(.091+.012*(1-Math.abs(walk))),sy=.054*Math.max(0,-step),sz=step*.251+d*.019
@@ -4808,6 +4935,30 @@ function actor(style,walk,time,holding,work,bare=false,recipe=null){
       })
       lathe([[1.395,.061,.051],[1.467,.048,.047,.004],[1.532,.055,.058,.004]],skin,10)
       for(const d of [-1,1]){
+        if(sample){
+          // 以两只手各自的握点反推肘部，手臂折起时保持骨段长度。
+          const sx=d*shoulder,sy=1.365
+          const hx=gripX+d*.024,hy=gripY+d*.039,hz=gripZ-d*.002
+          const dx=hx-sx,dy=hy-sy,dz=hz,l=Math.hypot(dx,dy,dz)
+          const upper=.302,lower=.34,t=(upper*upper-lower*lower+l*l)/(2*l*l)
+          const b=(d*.46*dx-dy)/(l*l),u=d*.46-dx*b,v=-1-dy*b,w=-dz*b
+          const bend=Math.sqrt(Math.max(0,upper*upper-t*t*l*l))/Math.hypot(u,v,w)
+          const ex=sx+t*dx+u*bend,ey=sy+t*dy+v*bend,ez=t*dz+w*bend
+          const wrist=(f,r)=>[ex+f*(hx-ex),ey+f*(hy-ey),ez+f*(hz-ez),r]
+          linen(()=>{
+            sweep([[sx,1.406,0,.021],[sx,sy,0,.069,.074],[(sx+ex)*.5,(sy+ey)*.5,ez*.5,.06],[ex,ey,ez,.052],wrist(.16,.053),wrist(.28,.047),wrist(.65,.041),wrist(.71,.037),wrist(.72,.028)],shirt)
+            sweep([wrist(.65,.042),wrist(.705,.042),wrist(.725,.038)],accent,7)
+          })
+          sweep([wrist(.68,.034),wrist(.81,.027),wrist(.92,.031),wrist(1,.025)],skin,8)
+          if(d===-1)sweep([wrist(.77,.032),wrist(.816,.031)],'#b69457',8)
+          ball(hx,hy,hz,.026,.037,.029,skin,8)
+          for(let j=0;j<4;j++){
+            const y=hy+.02-.013*j
+            sweep([[hx+d*.006,y,hz+.008,.008],[gripX+d*.016,y,hz+.022,.0078],[gripX-d*.004,y-.002,hz+.018,.007],[gripX-d*.009,y-.003,hz+.01,.004]],skin,5)
+          }
+          sweep([[hx,hy+.011,hz-.015,.013],[gripX+d*.01,hy+.023,hz-.014,.011],[gripX-d*.01,hy+.015,hz-.009,.007]],skin,6)
+          continue
+        }
         const swing=-d*walk, reach=posing?1:apron?active:0
         const wave=!apron&&!posing&&d===1?work:0
         const hx=d*(.225-.018*walk*walk)*(1-reach)+d*(posing?(bare?.042:.064):.104)*reach+wave*.16
@@ -4828,14 +4979,14 @@ function actor(style,walk,time,holding,work,bare=false,recipe=null){
         if(posing||wave)ball(hx-d*.019,hy+.024,hz+.013,.017,.021,.032,skin,5)
         if(d===-1)sweep([toward(.739,.039),toward(.791,.036)],'#a88a62',8)
       }
-      group(.002,0,.02,Math.sin(time*.91+style)*.081+(sample?-work*.155:0),1,()=>{
+      group(.002-.009*smell,-.014*smell,.02+.014*smell,sample?.092-.32*lift:Math.sin(time*.91+style)*.081,1,()=>{
         // Contoured jaw, cheekbones and temples. Eyes remain at human scale.
         lathe([[1.471,.019,.029,.045],[1.485,.044,.06,.03],[1.513,.064,.075,.016],
           [1.551,.076,.091,.006],[1.591,.079,.097],[1.633,.078,.091,-.002],
           [1.66,.064,.078,-.009],[1.681,.017,.036,-.014]],skin,14)
         for(const d of [-1,1]){
           ball(.077*d,1.546,-.003,.013,.024,.014,skin,6)
-          ball(.031*d,1.565,.089,.011,.004,.003,'#453028',6)
+          ball(.031*d,1.565-.002*lift,.089,.011,.004-.0023*smell,.003,'#453028',6)
           rod(.018*d,1.578,.096,.046*d,1.581,.08,.0026,hair,4)
           if(!male)ball(.08*d,1.524,.001,.005,.008,.005,'#d2ad72',5)
         }
@@ -4860,13 +5011,21 @@ function actor(style,walk,time,holding,work,bare=false,recipe=null){
           rod(-.07,1.592,-.144,.061,1.651,-.128,.004,'#b89763',5)
         }
       })
-      if(sample)group(0,gripY,gripZ,0,1,()=>{
-        const y=.323,z=-.055,r=.105
-        const tip=stemEnd(holding,0,y,z,r,1.25,.28)
-        rod(0,-.175,.04,...tip,.005,'#5b8241',6)
-        blade(0,.091,-.018,.11,.078,.018,.032,'#598840',.012)
-        blade(0,.135,-.022,-.094,.094,-.018,.03,'#4d753f',.009)
-        material('petal',()=>flowerHead(holding,0,y,z,r,1.25,.28,426,1))
+      if(sample)group(gripX,gripY,gripZ,0,1,()=>{
+        // 试花时转动花梗，让花心先朝外，举近后稍微偏向客人。
+        const x=.045-.075*lift,y=.314,z=.054-.07*lift
+        const r=holding===2||holding===14||holding===38?.119:.102
+        const theta=.27-2.11*lift,tilt=.59-.22*lift
+        const tip=stemEnd(holding,x,y,z,r,theta,tilt)
+        material('leaf',()=>{
+          const a=[0,.072,-.003],b=[tip[0]*.34,.171,tip[2]*.31]
+          sweep([[.011,-.199,.024,.006],[.002,-.068,.003,.006],[...a,.0057],[...b,.005],[...tip,.005]],'#4e713c',7)
+          blade(...a,.112,.071,.037,.026,'#648749',.022,.009)
+          blade(...b,-.103,.071,.016,.029,'#476a38',.021,.011)
+          blade(...b,.065,.086,-.038,.018,'#87a366',.012,.006)
+          for(let j=0;j<5;j++)blade(...tip,.034*Math.sin(j*1.257),.03,.034*Math.cos(j*1.257),.011,'#637e40',.009)
+        })
+        material('petal',()=>flowerHead(holding,x,y,z,r,theta,tilt,426,1))
       })
       else if(posing)group(0,gripY-.148,gripZ,0,1,()=>recipe&&!bare?group(0,0,0,0,.84,()=>arrangedBouquet(holding,recipe,false)):bouquet(holding,bare?.88:.86,bare))
     })
@@ -5805,8 +5964,8 @@ function surroundings(tier,area){
    const a=j*2.4,d=r*Math.sqrt(j/14),w=r*(.31+leaf()*.15)
    const u=x+d*cos(a),v=z+d*sin(a),h=y+r*.43-d*.49+leaf()*.22
    const tint=colors[Math.floor(leaf()*7)]
-   ball(u,h,v,w,w*.85,w,tint,8)
-   for(let k=0;k<28;k++){
+   ball(u,h,v,w,w*.85,w,tint,z< -10?5:7)
+   for(let k=0;k<(z< -10?10:22);k++){
     const b=a+k*2.4,t=w*(.41+leaf()*.76)
     const ox=u+cos(b)*t,oz=v+sin(b)*t,oy=h+.76*w-.45*t+leaf()*.14
     const c=colors[(k+j)%7],off=.05+leaf()*.089
@@ -9067,15 +9226,113 @@ function nextDisplay(v){
  v.hold=-1;v.reach=0
  guestPath(v,shelfSpot(v.map,v.i,[v.x,v.z],walkIn?.i===v.i?.6:v.side,walkIn),'wander',v.pointed?'听你的，去看看'+f.name+'。':v.seen?'咦，那边还有'+f.name+'。':v.words)
 }
+// 试看期间只记住手里的那一枝和原花架。到柜台后再沿用订单的库存分配。
+const atCounter=v=>v.phase==='counter'||v.phase==='ask'
+const returningStem=v=>v.phase==='back'||v.phase==='lower'
+function pauseBrowse(v){
+ v.manual=true;v.hello=v.wave=0;v.picked=false
+}
+function browseRest(v){
+ v.paths=[];v.phase='idle';v.step=v.age=0;v.present=cam+.34
+ if(v.hold<0)v.i=-1
+ v.words=v.hold<0?'我想自己逛一逛。':'这里亮些，看得更清楚了。'
+ showVisitText()
+}
+function directVisitor(v,to){
+ const routeTo=shopRoute(v.map,[v.x,v.z],to,[hero,walkIn])
+ if(!routeTo)return note('这里走不过去，点店内的空地试试')
+ pauseBrowse(v)
+ v.paths=routeTo;v.phase='free';v.age=0
+ if(v.hold<0)v.i=-1
+ v.words=v.hold<0?'去那边瞧一瞧。':'换个角度看看这枝'+flowers[v.hold].name+'。'
+ showVisitText()
+}
+function walkVisitor(x,z){
+ const v=stroll
+ if(!v||atCounter(v)||returningStem(v))return
+ if(!canStand(v.map,x,z)||[hero,walkIn].some(p=>p&&Math.hypot(p.x-x,p.z-z)<.5))return note('点店内的空地走动，点花架拿花')
+ if(v.phase==='arrival'){pauseBrowse(v);v.destination=[x,z];showVisitText();return}
+ directVisitor(v,[x,z])
+}
+function resumeBrowse(v){
+ v.manual=false;v.pointed=false;v.picked=false;v.destination=null
+ v.visits=v.liked.filter(i=>i!==v.pick&&!v.looked.includes(i)).slice(0,1).concat(v.pick)
+ if(v.phase==='arrival')showVisitText()
+ else nextDisplay(v)
+}
+function switchRoam(){
+ const v=stroll
+ if(!v||atCounter(v)||returningStem(v))return
+ if(v.manual)return putStem('auto')
+ pauseBrowse(v)
+ if(v.phase==='arrival'||v.phase==='inspect')showVisitText()
+ else browseRest(v)
+}
+function tryStem(v,i){
+ const spot=shelfSpot(v.map,i,[v.x,v.z],walkIn?.i===i?.6:v.side,walkIn)
+ const paths=shopRoute(v.map,[v.x,v.z],spot,[hero,walkIn])
+ if(!paths){browseRest(v);note('花架前被挡住了，换一架看看');return}
+ v.phase='wander';v.age=v.reach=0;v.i=i;v.paths=paths;v.pointed=true
+ v.words='我想试试这枝'+flowers[v.ids[i]].name+'。'
+ showVisitText()
+}
+function afterReturn(v,next){
+ if(next==='auto')return resumeBrowse(v)
+ if(next>=0)return tryStem(v,next)
+ browseRest(v)
+}
+function putStem(next=-1){
+ const v=stroll
+ if(!v||atCounter(v)||returningStem(v))return
+ v.hello=v.wave=0
+ if(v.hold<0)return afterReturn(v,next)
+ const paths=shopRoute(v.map,[v.x,v.z],v.fromRack,[hero,walkIn])
+ if(!paths)return note('暂时走不到花架旁，换个位置试试')
+ pauseBrowse(v)
+ v.after=next;v.phase='back';v.paths=paths;v.age=0
+ v.words='轻轻放回原来的花桶里。';showVisitText()
+}
 function suggestStem(i){
  const v=stroll
- if(!v||v.o!==order()||['counter','ask'].includes(v.phase))return
- if(!v.liked.includes(i)){note('这一架没有可用的散客余量，换一架试试');return}
- v.hello=0;v.wave=0;v.picked=false;v.pointed=true;v.pick=i;v.visits=[i]
- sound('pickBloom')
- if(v.phase==='arrival'){
-  v.words='好呀，去看看'+flowers[v.ids[i]].name+'。';showVisitText()
- }else nextDisplay(v)
+ if(!v||v.o!==order()||atCounter(v))return
+ if(!v.liked.includes(i)){note('这架花已经订完了，换一架试试');return}
+ pauseBrowse(v)
+ if(returningStem(v)){v.after=i;showVisitText();return}
+ if(v.phase==='arrival'){v.destination=i;v.words='先去看看'+flowers[v.ids[i]].name+'。';showVisitText();return}
+ if(v.hold>=0){
+  if(v.i!==i)return putStem(i)
+  v.phase='inspect';v.paths=[];v.step=0;v.age=.5;v.present=cam+.42*v.direction;v.words=customerWords('look');showVisitText();return
+ }
+ tryStem(v,i)
+}
+function chooseSample(){
+ const v=stroll
+ if(!v||atCounter(v)||(!v.manual&&v.hold<0))return showRequest()
+ if(returningStem(v))return
+ if(v.hold<0){
+  if(v.phase==='wander'||v.phase==='inspect'||(v.phase==='arrival'&&Number.isInteger(v.destination)))return note('等客人拿起这枝花，再选定')
+  return showRequest()
+ }
+ v.pick=v.i;v.picked=true;v.hello=v.wave=0
+ sound('pickBloom');petalAir('choice')
+ guestPath(v,guestTill(),'counter',customerWords('pick',clientName(),flowers[v.hold].name))
+}
+function steerVisitor(v,dx,dz,dt){
+ if(atCounter(v)||returningStem(v)||v.phase==='arrival'||pointer)return
+ if(v.phase!=='steer'){
+  pauseBrowse(v);v.paths=[];v.phase='steer'
+  if(v.hold<0)v.i=-1
+  v.words='走走看看。';showVisitText()
+ }
+ const f=2.36*dt/Math.hypot(dx,dz),x=v.x+dx*f,z=v.z+dz*f
+ const clear=(x,z)=>canStand(v.map,x,z)&&clearLine(v.map,[v.x,v.z],[x,z])&&
+   [hero,walkIn].every(p=>!p||Math.hypot(x-p.x,z-p.z)>=Math.min(.55,Math.hypot(v.x-p.x,v.z-p.z)))
+ const a=clear(x,v.z)?x:v.x,b=clear(a,z)?z:v.z
+ const d=Math.hypot(a-v.x,b-v.z)
+ if(d<.0001){v.step=0;return}
+ nudgeGuest(v,Math.atan2(a-v.x,b-v.z),dt)
+ v.x=a;v.z=b;v.step+=d*4.2;v.feet+=d
+ if(v.feet>.89){sound('footstep');v.feet=0}
 }
 function visitTick(dt){
  const v=stroll
@@ -9083,7 +9340,7 @@ function visitTick(dt){
  if(v.nav!==nav){stroll=null;beginBrowse();hud();return}
  if(v.hello>0&&v.bell){
   v.hello=Math.max(0,v.hello-dt)
-  nudgeGuest(v,-cam+.12,dt)
+  nudgeGuest(v,cam+.12,dt)
   v.step=0
   v.wave=v.hold<0?clamp(Math.min(1.7-v.hello,v.hello)*3,0,1):0
   if(!v.hello)showVisitText()
@@ -9095,25 +9352,50 @@ function visitTick(dt){
   if(!v.bell){v.bell=true;sound('enterShop');showVisitText()}
   v.z=Math.max(pedestrianEntrance[1],v.z-dt*2.2)
   v.step+=dt*8
-  if(v.z===pedestrianEntrance[1])nextDisplay(v)
+  if(v.z===pedestrianEntrance[1]){
+   if(!v.manual)return nextDisplay(v)
+   const dest=v.destination;v.destination=null
+   browseRest(v)
+   if(Array.isArray(dest))directVisitor(v,dest)
+   else if(Number.isInteger(dest))tryStem(v,dest)
+  }
+  return
+ }
+ if(v.phase==='idle'){
+  if(v.hold>=0){nudgeGuest(v,v.present,dt);v.reach=.61+.13*sin(v.age*2)}
+  return
+ }
+ if(v.hold>=0&&v.phase!=='inspect'&&v.phase!=='lower')v.reach+=(.47-v.reach)*(1-Math.exp(-dt*7))
+ if(v.phase==='steer')return
+ if(v.phase==='lower'){
+  const a=places[rackPlace(v.i)]
+  nudgeGuest(v,Math.atan2(a[2]-v.x,a[4]-v.z),dt)
+  v.reach=v.lift*clamp((.72-v.age)/.45,0,1)
+  if(v.age>.73){
+   sound('leaf');v.hold=-1;v.reach=0;v.seen=true
+   afterReturn(v,v.after)
+  }
   return
  }
  if(v.phase==='inspect'){
   const t=v.age,a=places[rackPlace(v.i)]
   const turn=Math.atan2(a[2]-v.x,a[4]-v.z)
-  nudgeGuest(v,turn+(t>.42?2.16*v.direction:0),dt)
-  const deciding=!v.visits.length
-  if(t>=.24&&v.hold<0){v.hold=v.ids[v.i];sound('smell')}
-  v.reach=clamp(Math.min((t-.18)/.55,(1.68-t)/.39),0,1)
-  if(t>=.96&&deciding&&!v.picked){
+  const deciding=!v.manual&&!v.visits.length
+  const puttingBack=!v.manual&&!deciding&&t>1.7
+  nudgeGuest(v,t<.44||puttingBack?turn:v.present,dt)
+  if(t>=.28&&v.hold<0){
+   v.hold=v.ids[v.i];v.present=cam+.42*v.direction;v.fromRack=[v.x,v.z];sound('smell');showVisitText()
+  }
+  v.reach=t<1.14?clamp((t-.28)/.69,0,1):puttingBack?clamp((2.34-t)/.56,0,.82):.78+.22*cos((t-1.14)*2.6)
+  if(v.manual)return
+  if(t>=1.21&&deciding&&!v.picked){
    v.picked=true;sound('pickBloom')
    v.words=customerWords('pick',clientName(),flowers[v.ids[v.i]].name)
    showVisitText();petalAir('choice')
   }
-  if(t>(deciding?2.02:1.93)){
+  if(t>(deciding?2.43:2.38)){
    v.seen=true;v.side=-v.side
-   if(!deciding)return nextDisplay(v)
-   v.reach=0
+   if(!deciding){sound('leaf');return nextDisplay(v)}
    guestPath(v,guestTill(),'counter',v.words)
   }
   return
@@ -9123,20 +9405,22 @@ function visitTick(dt){
   if(v.age>.48)showRequest()
   return
  }
- if(!strollStep(v,dt,v.pace))return
+ if(!strollStep(v,dt,v.manual?2.43:v.pace))return
+ if(v.phase==='free')return browseRest(v)
+ if(v.phase==='back'){v.phase='lower';v.lift=v.reach;showVisitText();return}
  if(v.phase==='counter'){
   v.phase='ask';v.words=customerWords('ask',clientName(),flowers[v.ids[v.pick]].name)
  }else{
   v.phase='inspect';v.picked=false
    if(!v.looked.includes(v.i))v.looked.push(v.i)
   const f=flowers[v.ids[v.i]]
-  v.words=visitorLook(v,f)
+  v.words=v.manual?(v.looked.length===1?customerWords('look'):['这枝'+f.name+'的颜色真好看。','换一枝，闻闻花香。','这枝'+f.name+'好像更衬我。'][v.looked.length%3]):visitorLook(v,f)
  }
  showVisitText()
 }
 function greetVisitor(){
  const v=stroll
- if(!v||!v.bell||v.hello||v.phase==='ask')return
+ if(!v||!v.bell||v.hello||atCounter(v)||returningStem(v))return
  v.reply=visitorHello(v)
  v.visitsMade=(v.visitsMade||0)+1
  v.hello=2.1;showVisitText();sound('leaf')
@@ -9145,18 +9429,28 @@ function showVisitText(){
  const v=stroll,info=$('strollLine'),bubble=$('strollWord')
  if(!v||!info||!bubble)return
  const f=flowers[v.ids[v.i]]
- const counter=v.phase==='counter'||v.phase==='ask'
- const phase={arrival:'进店',wander:'逛店',inspect:'赏花',counter:'选定',ask:'下单'}[v.phase]
- info.textContent=clientName()+' · '+phase+(f?'　'+f.name:'')
- $('strollSub').textContent=counter?'选好了，正准备下单':v.pointed?'推荐了'+flowers[v.ids[v.pick]].name+' · 可重新选':'自选中 · '+(v.looked.length?'逛过 '+v.looked.length+' 个花架':'随意看看')+' · 点花推荐'
- bubble.textContent=v.hello?v.reply:v.words
+ const counter=atCounter(v),back=returningStem(v),holding=v.hold>=0&&!back
+ const phase={arrival:'进店',wander:'选花',inspect:'赏花',free:'散步',steer:'散步',idle:'自由逛',back:'归还',lower:'归还',counter:'选定',ask:'下单'}[v.phase]
+ const waiting=v.manual&&!holding&&!back&&(v.phase==='wander'||v.phase==='inspect'||(v.phase==='arrival'&&Number.isInteger(v.destination)))
+ const pick=back?v.after:v.phase==='arrival'?v.destination:v.i
+ info.textContent=clientName()+' · '+(f&&!back?f.name:phase)
+ $('strollSub').textContent=counter?'选好了，去柜台下单':back?(v.after>=0?'放回后换'+flowers[v.ids[v.after]].name:'送回原来的花架'):
+  waiting?'走近花架，拿起试看':holding&&v.manual?'点地面走 · 点花换一枝':v.manual?'点地面走 · 点花试看':'自动逛店 · 点花可试看'
+ const bar=$('bottom').querySelector('.roamCtl')
+ const roam=bar.querySelector('[data-act=roam]'),place=bar.querySelector('[data-act=putStem]'),ok=bar.querySelector('[data-act=interact]')
+ roam.textContent=v.manual?'自动逛':'自由逛';roam.hidden=counter;roam.disabled=back
+ place.hidden=!v.manual||!holding||counter
+ ok.textContent=counter?'看订单':back?'放回中':waiting?'取花中':holding?'选这枝':'先看订单'
+ ok.disabled=waiting||back
+ const words=v.hello?v.reply:v.words
+ if(bubble.textContent!==words){bubble.textContent=words;v.bubbleSize=0}
  const greet=$('tools').querySelector('[data-act="greet"]')
- if(greet){greet.disabled=!v.bell||v.phase==='ask'||v.hello>0;greet.textContent=v.hello?'听客人说':v.visitsMade?'再聊一句':'打个招呼'}
+ if(greet){greet.disabled=!v.bell||counter||back||v.hello>0;greet.textContent=v.hello?'听客人说':v.visitsMade?'再聊一句':'打个招呼'}
  for(const chip of $('bottom').querySelectorAll('[data-stem]')){
   const i=Number(chip.dataset.stem)
-  chip.classList.toggle('inspecting',v.i===i)
+  chip.classList.toggle('inspecting',pick===i)
   chip.classList.toggle('seenRack',v.looked.includes(i))
-  chip.classList.toggle('suggested',v.pick===i&&(v.pointed||counter||v.picked))
+  chip.classList.toggle('suggested',holding&&v.i===i)
   chip.disabled=counter
  }
 }
@@ -9164,14 +9458,15 @@ function browseHUD(s){
  const v=stroll,rows=v.liked.slice().sort((a,b)=>a-b)
  freshThumbnails(v.ids)
  $('labels').innerHTML='<div id="strollWord" hidden></div>'
- $('tools').insertAdjacentHTML('afterbegin',button('greet','打个招呼')+button('follow',frameShop?'跟着客人':'看全店'))
+ $('tools').insertAdjacentHTML('afterbegin','<div class="viewTabs" role="group" aria-label="逛店视角">'+['全店','跟随','特写'].map((t,i)=>button('view:'+i,t)).join('')+'</div>'+button('greet','打个招呼'))
+ syncViews()
  $('side').innerHTML=''
- $('hint').textContent='客人会自主选花 · E 提前接单'
+ $('hint').textContent='点地面或用方向键走动 · 点花架试看 · 拖动画面转视角'
  $('bottom').innerHTML='<section class="panel promenade picker6"><div class="promTop"><div class="promNum">'+(shift.at+1)+'<small> / '+s.orders.length+'</small></div>'+
   '<div class="promCopy"><b id="strollLine"></b><small id="strollSub"></small></div>'+
-  button('interact','先看订单','gold')+'</div><div class="promFlowers" style="--columns:'+rows.length+'">'+rows.map(i=>{
+  '<div class="roamCtl">'+button('roam','自由逛')+button('putStem','放回')+button('interact','先看订单','gold')+'</div>'+'</div><div class="promFlowers" style="--columns:'+rows.length+'">'+rows.map(i=>{
     const id=v.ids[i],f=flowers[id]
-    return '<button '+(i===specialSlot?'class="guestLimited" ':'')+'data-stem="'+i+'" data-act="recommend:'+i+'" aria-label="推荐'+f.name+'">'+flowerTile({...f,id})+'<span>'+f.name+'</span><small>'+yen(visitorPrice(i))+'/束</small></button>'
+    return '<button '+(i===specialSlot?'class="guestLimited" ':'')+'data-stem="'+i+'" data-act="recommend:'+i+'" aria-label="拿起试看'+f.name+'">'+flowerTile({...f,id})+'<span>'+f.name+'</span><small>'+yen(visitorPrice(i))+'/束</small></button>'
   }).join('')+'</div></section>'
  showVisitText()
 }
@@ -9181,7 +9476,12 @@ function placeBubble(){
  const [x,y]=project(v.x,1.95,v.z)
  bubble.hidden=!v.bell||closeup>=0||x<0||x>innerWidth||y<0||y>innerHeight||!!studio
  if(!bubble.hidden){
-  const left=clamp(x,Math.min(innerWidth/2,bubble.offsetWidth/2+8),Math.max(innerWidth/2,innerWidth-bubble.offsetWidth/2-8))
+  if(!v.bubbleSize||v.width!==innerWidth||v.height!==innerHeight||v.label!==bubble){
+   v.label=bubble;v.width=innerWidth;v.height=innerHeight
+   v.bubbleSize=bubble.offsetWidth/2+8
+  }
+  const edge=Math.min(innerWidth/2,v.bubbleSize)
+  const left=clamp(x,edge,innerWidth-edge)
   bubble.style.left=left+'px'
   bubble.style.top=(y-6+sin(gameTime*2.6)*2)+'px'
   bubble.style.setProperty('--tip',clamp(x-left,-65,65)+'px')
@@ -9194,10 +9494,12 @@ function gardenBreak(){
  showGardenPause(ids[i])
 }
 const lessMotion=matchMedia('(prefers-reduced-motion: reduce)')
-const lens={x:0,z:0,mix:0,detail:0}
+const lens={x:0,z:0,mix:0,detail:0,near:0}
 function glideLens(dt){
+ if(stroll&&pointer)return
  const v=stroll,canFollow=closeup<0&&!lessMotion.matches
- const following=v&&!frameShop&&canFollow&&(!depart||depart.age>=1.65)
+ const following=v&&closeup<0&&guestView>0&&(!depart||depart.age>=1.65)
+ const near=following&&guestView===2
  const delivery=shift?.stage===DELIVERED&&canFollow&&shop().buy.some(Boolean)
  const working=order()&&!v&&canFollow&&!frameShop
  const ease=1-Math.exp(-dt*4.15)
@@ -9207,7 +9509,7 @@ function glideLens(dt){
   x=3.45+(Math.min(3,count)-1)*.5;z=2.45
   detail=1.16
  }else if(following){
-  const rack=v.i>=0&&['inspect','wander'].includes(v.phase)?places[rackPlace(v.i)]:null
+  const rack=!near&&v.i>=0&&['inspect','wander'].includes(v.phase)?places[rackPlace(v.i)]:null
   x=rack?v.x*.76+rack[2]*.24:v.x;z=rack?v.z*.67+rack[4]*.33:v.z
   detail=v.phase==='inspect'?.57:0
  }else if(working){
@@ -9224,6 +9526,7 @@ function glideLens(dt){
  }
  lens.mix+=((following||delivery||working?1:0)-lens.mix)*ease
  lens.detail+=(detail-lens.detail)*ease
+ lens.near+=((near?1:0)-lens.near)*ease
 }
 function petalAir(type){
  if(lessMotion.matches)return
@@ -9336,7 +9639,7 @@ function serviceHUD(s,o){
 function storePause(){
  const inside=!choose&&!preparing()&&closeup<0
  const todayButtons=choose?button('compare','选址测算'):shift?
-  button('finish','交班 / 打烊')+(!preparing()?button('follow',frameShop?'跟随操作':'全店视角'):''):
+  button('finish','交班 / 打烊')+(!preparing()?button('follow',(stroll?!guestView:frameShop)?'跟随操作':'全店视角'):''):
   button('start','花市进货','main')+button('market','经营计划')+button('chain','门店管理')
  const daily=todayButtons+(order()&&!stroll&&shift.stage!==WAITING?guestTicket():'')+button('home','重置视角')+button('mixer','音乐与音效')+button('help','六步玩法')
  const extras=(inside?button('openArt','自由插花')+button('pauseGarden','花房小憩'):'')+
@@ -9432,7 +9735,13 @@ function visit(i){
  if(sorting())return putBatchAt(rackSlot(i))
  if(closeup>=0)return
  if(!order())return
- if(shift.stage===WAITING)return stroll&&i===4&&stroll.liked.includes(specialSlot)?suggestStem(specialSlot):stroll&&i>=0&&rackSlot(i)>=0?suggestStem(rackSlot(i)):showRequest()
+ if(shift.stage===WAITING){
+  if(!stroll||i<0)return chooseSample()
+  if(i===4&&stroll.liked.includes(specialSlot))return suggestStem(specialSlot)
+  if(rackSlot(i)>=0)return suggestStem(rackSlot(i))
+  if(!stroll.manual||atCounter(stroll))return showRequest()
+  return note('点花架拿花，选定后会去柜台下单')
+ }
  if(i!==needs()){note(shift.stage===0?'订单要'+flowers[order().id].name+'，再看一下花架标签':'下一步，'+tip());return}
  if(shift.stage===2)return showTieDesk()
  setDestination(places[i][0],places[i][1],i)
@@ -9830,7 +10139,7 @@ function press(){
  if(shift?.stage===DELIVERED)return turnDoorSign($('bottom').querySelector('.signButton'))
  if(sorting())return putBatchAt(selectedBatch)
  if(!shift||!order())return
- if(shift.stage===WAITING)return showRequest()
+ if(shift.stage===WAITING)return chooseSample()
  if(shift.stage===2)return showTieDesk()
  const i=needs(),[x,z]=places[i]
  if(Math.hypot(hero.x-x,hero.z-z)<.94)visit(i)
@@ -9849,6 +10158,11 @@ function move(dt){
  }
  const held=(a,b)=>+(keys.has(a)||keys.has(b))
  const ax=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),az=held('KeyS','ArrowDown')-held('KeyW','ArrowUp')
+ if(stroll){
+  if(ax||az)steerVisitor(stroll,ax*cos(cam)+az*sin(cam),az*cos(cam)-ax*sin(cam),dt)
+  else if(stroll.phase==='steer')browseRest(stroll)
+  return
+ }
  if(ax||az)hero.goal=null
  stepAcross(ax*cos(cam)+az*sin(cam),az*cos(cam)-ax*sin(cam),dt)
 }
@@ -9869,12 +10183,14 @@ function hit(px,py){
   if(dist<v){v=dist;best=i}
  }
  if(sorting()&&best>=0)return putBatchAt(rackSlot(best))
+ if(stroll&&best>=0&&rackSlot(best)<0&&!(best===4&&stroll.liked.includes(specialSlot)))best=-1
  if(shift&&best>=0)return visit(best)
- if(shift&&(needs()===5||shift.stage===WAITING)){
+ if(!stroll&&shift&&(needs()===5||shift.stage===WAITING)){
   const [x,y]=project(places[5][2],1,places[5][4]+1.2)
   if(Math.hypot(px-x,py-y)<scale)return visit(5)
  }
  const [a,b]=ground(px,py)
+ if(stroll)return walkVisitor(a,b)
  walkTo(a,b)
 }
 cv.addEventListener('pointerdown',e=>{
@@ -10258,13 +10574,13 @@ function render3d(){
 
  const cx=places[5][2],cz=places[5][4]+1.12
  function person(style,x,z,rot,walk,id=-1,working=0,height=0,recipe=null,sample=false){
-  const r=Math.round(rot*10)/10,w=Math.round(walk*3)/3,k=Math.round(working*4)/4
+  const w=Math.round(walk*4)/4,k=sample?Math.round(working*8)/8:Math.round(working*4)/4
   const bare=sample||style===0&&shift&&![3,AT_TILL].includes(shift.stage)
-  const m=model([style,r,w,id,k,bare,recipe?.size,recipe?.accent,recipe?.paper,recipe?.outer,recipe?.ribbon,recipe?.layout?JSON.stringify(recipe.layout):''].join(','),()=>group(0,0,0,r,1,()=>{
+  const m=model(['guest',style,w,id,k,bare,recipe?.size,recipe?.accent,recipe?.paper,recipe?.outer,recipe?.ribbon,recipe?.layout?JSON.stringify(recipe.layout):''].join(','),()=>{
    shadow(0,0,.58,.43)
    actor(style,w,1,id,k,bare,recipe)
-  }))
-  scene.push([m,x,height,z])
+  })
+  scene.push([m,x,height,z,rot])
  }
  if(studio){
   const walker=designWalk()
@@ -10290,6 +10606,7 @@ function render3d(){
  const booth=!choose&&shop()[standChoice],sky=sceneClimate()
  if(booth===indoorStand&&sky.modern)displayLimited(scene,shop(),sky.flower)
   else if(booth&&sky.modern)scene.push([model('stand:'+booth+':'+sky.flower,()=>seasonalDisplay(booth,sky.flower)),-2.48,-.317,4.49])
+ const staticEnd=scene.length
  person(0,hero.x,hero.z,hero.rot,sin(hero.phase),sorting()||[1,2,3,AT_BENCH,AT_TILL].includes(shift?.stage)?f:-1,shift?.stage===2?.5+sin(gameTime*5)*.45:0,0,[3,AT_TILL].includes(shift?.stage)&&order()?chosenRecipe(currentCommission()):null)
  if(shift&&!preparing()){
   if(depart){
@@ -10316,7 +10633,7 @@ function render3d(){
   if(sky.rain||sky.sky===4)scene.push([model('canopy:'+j,()=>streetUmbrella(4+j)),x+side*.262,-.317,5.45+j*.28])
  }
  streetWeather(scene,sky)
- paint(scene,sky.rain?.78:0)
+ paint(scene,sky.rain?.78:0,staticEnd)
  if(stroll)placeBubble()
  for(let i=0;i<places.length;i++){
   let el=$('pin'+i)
@@ -10332,9 +10649,10 @@ function render3d(){
   if(show){el.style.left=clamp(x,34,innerWidth-34)+'px';el.style.top=sy+'px'}
  }
  const a=$('tap')
- a.hidden=!hero.goal
- if(hero.goal){
-  const [x,y]=project(hero.goal.x,.04,hero.goal.z)
+ const target=stroll?.phase==='free'?stroll.paths.at(-1):null
+ a.hidden=!hero.goal&&!target
+ if(hero.goal||target){
+  const [x,y]=target?project(target[0],.04,target[1]):project(hero.goal.x,.04,hero.goal.z)
   a.style.left=x+'px';a.style.top=y+'px'
  }
 }
@@ -10585,7 +10903,7 @@ function showGardenPause(id){
 function frame(now){
  if(gardenTicker){try{gardenTicker(now)}catch(error){gardenTicker=null;console.error(error)}}
  requestAnimationFrame(frame)
- if(now-last<1000/55)return
+ if(now-last<1000/64)return
  const dt=Math.min(.16,(now-last)/1000);last=now
  if(!$('modal').open&&!document.hidden){
   if(flowerDesk){
@@ -10596,6 +10914,14 @@ function frame(now){
   }
   if(studio){render3d();return}
   gameTime+=dt
+  // 连续慢帧才降低逛店时的绘制分辨率，保留文字、花束台和特写花材的原始精度。
+  if(stroll&&closeup<0){
+   walkTime+=dt;walkFrames++
+   if(walkTime>1.4){
+    if(walkFrames/walkTime<32&&walkQuality>.72)walkQuality=Math.max(.72,walkQuality-.14)
+    walkTime=walkFrames=0
+   }
+  }else walkTime=walkFrames=0
   glideLens(dt)
   if(order()){
    const goal=needs(),target=places[goal>=0?goal:5]
@@ -11722,7 +12048,7 @@ function chain(){
  popup('我的连锁花店','<p>在任意三个商圈开店，让所有门店在同一天盈利。'+(g.won?'已完成！':'')+'</p>'+button('network','查看连锁总览','wide')+g.shops.map((s,i)=>'<div class="card">'+pair(areas[s.area].name,tiers[s.tier].name)+pair('口碑 '+s.rep+' · 累计利润',delta(s.total))+pair('设计投入',yen(s.layout?.spent||0))+pair('本店预算 / 预估利润',yen(market(g,s).total)+' / '+delta(outlook(s).profit))+'<div class="row">'+button('visit:'+i,i===active?'当前门店':'去这家店','mini')+button('branchPlan:'+i,'经营计划','mini main')+button('transfer:'+i,'转让','mini')+'</div></div>').join('')+button('add','＋ 选址开分店','wide',!hasLot()))
 }
 function help(){
- const steps=[['进货','看花期、存货和进价，点花选主推，用 ＋ 和 − 调整份数。'],['开店','核对到货单，上滑翻开门牌。'],['整理花','捋去底叶，斜剪枝脚，补水后拖到同名花架。'],['订单','客人会自己逛店挑花，也可点花架推荐。订单可预选加花，按枝计价。'],['扎花','主花够数后可继续加花，换花按新单价重算。选包装纸并收拢，拉紧丝带。'],['结账','收现金，按面额找零，再把花交给顾客。最后一单结束后看当天对账单。']]
+ const steps=[['进货','看花期、存货和进价，点花选主推，用 ＋ 和 − 调整份数。'],['开店','核对到货单，上滑翻开门牌。'],['整理花','捋去底叶，斜剪枝脚，补水后拖到同名花架。'],['订单','客人会自己逛店。点空地或用方向键走动，点花架拿花试看。可放回、换花或选定，右上角能换视角。订单加花按枝计价。'],['扎花','主花够数后可继续加花，换花按新单价重算。选包装纸并收拢，拉紧丝带。'],['结账','收现金，按面额找零，再把花交给顾客。最后一单结束后看当天对账单。']]
  popup('花店的一天','<div class="shiftGuide">'+steps.map(([n,t],i)=>'<div><b>0'+(i+1)+'　'+n+'</b><span>'+t+'</span></div>').join('')+'</div><small>日常零售由店员处理，亲手接的定制单逐笔收银。点右上角菜单查看店务和账本。</small><div class="row">'+button('close','回到花店','main')+'</div>')
 }
 function books(){
@@ -11784,7 +12110,7 @@ document.addEventListener('click',e=>{
   deskPlan.feature=i;sound('leaf');priceCart()
   document.querySelectorAll('.heroFlower').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));return
  }
- case 'follow':frameShop=!frameShop;hud();return
+  case 'follow':if(stroll){changeView(guestView?0:1);return}frameShop=!frameShop;hud();return
  case 'fold':b.textContent=$('tools').classList.toggle('expanded')?'收起':'更多';return
  case 'forecast':return openCalendar()
  case 'pace':return choosePace(no)
@@ -11832,6 +12158,9 @@ document.addEventListener('click',e=>{
  case 'reportIncome':return dashboard('income',i)
  case 'dayReport':return closingReport(i)
  case 'nextGuest':m.close();if(!stroll)showRequest();return
+ case 'roam':return switchRoam()
+ case 'putStem':return putStem()
+ case 'view':return changeView(i)
  case 'recommend':return suggestStem(i)
  case 'pauseGarden':return gardenBreak()
  case 'greet':return greetVisitor()
@@ -11843,7 +12172,7 @@ document.addEventListener('click',e=>{
   if(choose)return note('先选商圈和档次，签约后就能进货')
   if(!shift)return buyFlowers()
   return visit(i)
- case 'interact':return visit(sorting()?rackPlace(selectedBatch):needs())
+ case 'interact':return stroll?chooseSample():visit(sorting()?rackPlace(selectedBatch):needs())
  case 'start':if(m.querySelector('.closeReport'))sound('newDay');return buyFlowers()
  case 'finish':return closeOptions()
  case 'handoff':return handoff()
