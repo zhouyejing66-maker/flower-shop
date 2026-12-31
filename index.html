@@ -8419,6 +8419,18 @@ document.addEventListener('change',e=>{
  if(e.target.id==='ledgerDay')return dashboard(ledgerTab,Number(e.target.value))
  if(e.target.id==='district'){slot=Number(e.target.value);stageView()}
 })
+// 有些触屏浏览器在拉动丝带后只发 pointerup，吞掉紧接着的一次 click。
+// 若已开始走动、切换订单或打开别的界面，绝不再次发起交花动作。
+document.addEventListener('pointerup',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary||shift?.stage!==3||!order()||hero.goal||flowerDesk||studio||closeup>=0||$('modal').open)return
+ const control=e.target.closest('[data-act="interact"],[data-act="walk:5"]')
+ if(!control||!control.contains(document.elementFromPoint(e.clientX,e.clientY)))return
+ const sale=order()
+ setTimeout(()=>{
+  if(!control.isConnected||hero.goal||order()!==sale||shift.stage!==3||flowerDesk||studio||closeup>=0||$('modal').open||document.hidden)return
+  visit(5)
+ },120)
+})
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]')
  if(!b||b.disabled)return
